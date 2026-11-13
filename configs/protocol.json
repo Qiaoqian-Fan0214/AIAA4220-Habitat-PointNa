@@ -1,0 +1,51 @@
+{
+  "experiment": "AIAA4220 Track 5 collision recovery",
+  "hypothesis": "PointGoal-based blocked-motion recovery improves SPL and Success relative to the fixed reactive baseline, with possible additional detour and action costs.",
+  "config": "benchmark/nav/pointnav/pointnav_habitat_test.yaml",
+  "primary_metric": "spl",
+  "secondary_metrics": [
+    "success",
+    "distance_to_goal",
+    "collisions",
+    "action_count",
+    "soft_spl",
+    "oracle_gap"
+  ],
+  "split_seed": 20261112,
+  "dev_count": 30,
+  "dev_source_split": "train",
+  "test_source_split": "test",
+  "scene_balance": "15 development episodes per scene; 25 episodes per scene in each test set",
+  "test_set_count": 3,
+  "test_per_set": 50,
+  "max_episode_steps": 500,
+  "stop_distance": 0.2,
+  "heading_threshold_deg": 15.0,
+  "primary_methods": [
+    "baseline",
+    "recovery"
+  ],
+  "additional_methods": [
+    "oracle",
+    "ablation"
+  ],
+  "dev_selection": "Choose highest mean development SPL; break ties by Success then fewer actions. Freeze before test.",
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 20261112,
+  "inference_scope": "Fixed test scenes and episode sampling only; not unseen-scene generalization.",
+  "no_training": true,
+  "policy_inputs": [
+    "pointgoal_with_gps_compass",
+    "previous actions",
+    "finite internal memory"
+  ],
+  "privileged_logging": "Positions/maps/shortest paths are evaluation-only. Oracle is a separate upper-bound method.",
+  "dev_candidates": [
+    "turn60_walk8",
+    "turn90_walk8",
+    "turn90_walk16",
+    "turn120_walk12"
+  ],
+  "ablation": "Remove forward commitment only from the selected configuration",
+  "reproduction_plan": "Repeat all 50 episodes in test_a for both primary methods and compare all deterministic metrics at absolute tolerance 1e-8"
+}

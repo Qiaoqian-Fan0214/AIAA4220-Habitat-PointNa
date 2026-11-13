@@ -1,0 +1,12 @@
+.env/
+.conda_pkgs/
+.downloads/
+vendor/
+data/
+__pycache__/
+*.pyc
+*.egg-info/
+logs/
+results/
+deliverables/
+.pytest_cache/

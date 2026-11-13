@@ -1,0 +1,9 @@
+{
+  "stop_distance_m": 0.2,
+  "alignment_threshold_deg": 15.0,
+  "blocked_displacement_m": 0.03,
+  "blocked_steps": 3,
+  "recovery_turn_deg": 90,
+  "recovery_forward_steps": 8,
+  "initial_turn": "left"
+}

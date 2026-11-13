@@ -1,0 +1,39 @@
+{
+  "selection_rule": "maximum dev SPL, then Success, then minimum actions, then candidate name",
+  "selected": "turn90_walk8",
+  "candidates": [
+    {
+      "candidate": "turn90_walk8",
+      "n": 30,
+      "spl": 0.8857389899238134,
+      "success": 0.9666666666666667,
+      "actions": 56.46666666666667,
+      "result_sha256": "11819e87e78c7db10aa13f077198f9ea985ca6067eae89c1b2cab6a40a41885d"
+    },
+    {
+      "candidate": "turn60_walk8",
+      "n": 30,
+      "spl": 0.8728597842026043,
+      "success": 0.9333333333333333,
+      "actions": 67.66666666666667,
+      "result_sha256": "debc442c0ca6c5ee32bd39a77ca30cef448bfded29ee7690222b1232c61e7d8e"
+    },
+    {
+      "candidate": "turn120_walk12",
+      "n": 30,
+      "spl": 0.8666633109669241,
+      "success": 0.9666666666666667,
+      "actions": 60.166666666666664,
+      "result_sha256": "4259aafb6e0a08062b56586572b253ace0fa7cb34feb9d0a243b323774d3b35a"
+    },
+    {
+      "candidate": "turn90_walk16",
+      "n": 30,
+      "spl": 0.8160286719394867,
+      "success": 0.9,
+      "actions": 86.0,
+      "result_sha256": "c4e8b2a8d8dd2aca42fa56a34db7d7841a2dedd96494e88d47529ee82eb7afda"
+    }
+  ],
+  "test_data_used": false
+}

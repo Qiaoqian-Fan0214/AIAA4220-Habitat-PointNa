@@ -1,0 +1,83 @@
+# AIAA4220 Habitat PointNav collision recovery
+
+This project compares the course's fixed reactive PointGoal controller with one bounded modification: recovery after repeated inferred motion stalls. No policy training is used. All reported performance must come from the saved episode CSVs.
+
+## Start here
+
+The server project lives at `/Knowin_2/demo/leyi/aiaa4220_habitat` on `knowin_A800_1`. The project has its own `.env`, dependency cache and output folders. It does not modify the other projects in `/Knowin_2/demo/leyi`.
+
+Read `deliverables/ACCEPTANCE_ZH.md` for the completed run's results and artifact inventory. Read the report for interpretation, and `configs/protocol.json` for the experimental design.
+
+## Install
+
+Use Linux with a compatible NVIDIA graphics driver for video rendering. Numerical evaluation disables image sensors, while demonstration videos use a separate RGB-enabled evaluation run. No learned model is downloaded.
+
+```bash
+cd /Knowin_2/demo/leyi/aiaa4220_habitat
+AIAA_CONDA=/root/miniconda3/bin/conda bash scripts/setup.sh
+```
+
+The documented Habitat-Lab `stable` ref currently resolves to tag v0.3.4 at `cdbb4880519505adf45fba0f0c0c3a3fd18a2a55`. Habitat-Sim 0.3.3 is the available stable headless Python 3.9 Conda build. Exact resolved packages are saved in `configs/conda-explicit.txt` and `configs/pip-freeze.txt`. Consult the course Canvas troubleshooting notice before substituting the course environment or metrics.
+
+## Commands
+
+Run the deterministic controller and statistical integrity tests:
+
+```bash
+bash scripts/run_python.sh -m unittest discover -s tests -v
+```
+
+Create frozen, disjoint development and test episode lists (do not recreate them when reproducing the submitted results):
+
+```bash
+bash scripts/run_python.sh scripts/evaluate.py prepare
+```
+
+Run the predefined development candidates and select the primary configuration using development SPL only, with the documented tie breaks:
+
+```bash
+bash scripts/run_development.sh
+```
+
+Run a fresh reproduction of the frozen test comparison and regenerate figures:
+
+```bash
+HABITAT_GPU_ID=2 bash scripts/reproduce.sh results/reproduction
+```
+
+Run either primary method alone:
+
+```bash
+bash scripts/run_python.sh scripts/evaluate.py run --method baseline --controller-config configs/selected_controller.json --output results/new_baseline.csv
+bash scripts/run_python.sh scripts/evaluate.py run --method recovery --controller-config configs/selected_controller.json --output results/new_recovery.csv
+```
+
+Regenerate the statistical figures from the saved raw CSV:
+
+```bash
+bash scripts/run_python.sh scripts/analyze.py --input results/test/test_episodes.csv --output results/test/analysis
+```
+
+## Experimental boundary
+
+The baseline stops below 0.2 m, turns toward the target when absolute bearing exceeds 15 degrees, and otherwise moves forward. It receives only `pointgoal_with_gps_compass`.
+
+The recovery policy receives the same observation. After a forward action, the difference between successive ego-centric goal vectors estimates translation. Translation below 0.03 m on consecutive forward attempts triggers a finite turn-and-forward detour. The controller stores action/observation history, never absolute position or a map. The selected recovery turn and commitment length are recorded in `configs/selected_controller.json`.
+
+The `ablation` method removes forward commitment from the selected recovery configuration. It is a controlled ablation, not a second primary contribution. The `oracle` is Habitat's `ShortestPathFollower`, reported separately as a privileged upper bound. Neither experimental controller uses its actions.
+
+The evaluator accesses pose and geodesic distance only for logging and metric verification. It independently reconstructs SPL and checks agreement with Habitat on every episode. Raw gzipped traces contain actions, sensor values, observed positions and collision events for auditing.
+
+## Interpretation
+
+Report Success and SPL together. A lower collision count does not itself imply reaching the goal. SPL measures translated path length, so turns and zero-motion collisions can consume actions without directly increasing path length. Failed episodes remain in every aggregate denominator.
+
+Bootstrap confidence intervals resample paired episodes within each of three fixed sets. They describe uncertainty conditional on this small set of scenes, not transfer to unseen buildings or real robots. The three sets are not neural-network random seeds.
+
+## Course handoff
+
+The provided handbook has conflicting presentation limits (8+2 minutes in Section 1, 12+3 minutes in Section 4). The deck includes a concise core narrative and supporting material. Verify the current Canvas limit before presenting.
+
+The actual course PPT/report templates and separate grading rubrics were not provided. The artifacts follow the handbook's required content order and remain editable. Team names and personal contribution records cannot be inferred by an AI assistant; the team must complete these accurately before submission. The AI-use appendix explicitly records substantial assistance with implementation, experiments, analysis and writing.
+
+This repository is an experimental deliverable, not a claim that any team member has already performed or understood the work. Every presenter should review the code and reproduce a small evaluation before submission.
