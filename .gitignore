@@ -10,3 +10,6 @@ logs/
 results/
 deliverables/
 .pytest_cache/
+artifacts/build/
+MANIFEST.sha256
+configs/final_artifact_manifest.json

@@ -1,0 +1,213 @@
+{
+  "verified_real_results": true,
+  "test_n": 150,
+  "selected_config": {
+    "stop_distance_m": 0.2,
+    "alignment_threshold_deg": 15.0,
+    "blocked_displacement_m": 0.03,
+    "blocked_steps": 3,
+    "recovery_turn_deg": 90,
+    "recovery_forward_steps": 8,
+    "initial_turn": "left"
+  },
+  "abstract": "This project reproduces a reactive PointGoal controller in Habitat and tests one bounded collision-recovery modification. The modified policy infers motion stalls from consecutive relative-goal observations and temporarily commits to a detour. Neither experimental policy receives maps, depth, simulator coordinates or oracle actions. Parameters are selected on 30 separate development episodes, then frozen. Evaluation uses 150 paired test episodes across three disjoint lists. Mean SPL changed from 0.727 to 0.867 (paired difference +0.141, 95% CI [+0.083, +0.198]). Success changed from 74.0% to 96.7% (+22.7 percentage points, 95% CI [+15.3, +30.0]). The interval supports a positive SPL improvement on these episodes. The analysis reports all failures, interaction costs, a no-commitment ablation and an oracle reference, while restricting conclusions to the evaluated scenes.",
+  "baseline_evidence": [
+    [
+      "Thresholds and action convention",
+      "Stop below 0.2 m; align beyond 15 degrees; positive bearing turns left"
+    ],
+    [
+      "Software checks",
+      "26 controller and analysis tests passed before final evaluation"
+    ],
+    [
+      "Complete evaluation",
+      "150 frozen test episodes; 111 successes; all failures retained"
+    ],
+    [
+      "Metric cross-check",
+      "Per-episode SPL reconstructed from recorded traveled distance"
+    ],
+    [
+      "Repeat run",
+      "All 50 test_a episodes rerun for each primary method; 10 deterministic metrics agree within 1e-8"
+    ]
+  ],
+  "baseline_slide_evidence": "26 tests passed. 150 complete baseline episodes. Independent SPL reconstruction. 50-episode rerun matches 10 metrics within 1e-8.",
+  "parameter_rows": [
+    [
+      "Stopping distance",
+      "< 0.2 m"
+    ],
+    [
+      "Alignment threshold",
+      "15 degrees"
+    ],
+    [
+      "Stall displacement",
+      "< 0.03 m"
+    ],
+    [
+      "Consecutive blocked forwards",
+      "3"
+    ],
+    [
+      "Recovery turn",
+      "90 degrees"
+    ],
+    [
+      "Committed forward actions",
+      "8"
+    ],
+    [
+      "Simulator turn increment",
+      "10 degrees"
+    ],
+    [
+      "Simulator forward increment",
+      "0.25 m"
+    ]
+  ],
+  "protocol_text": "The experiment uses the course configuration benchmark/nav/pointnav/pointnav_habitat_test.yaml with the official Habitat test scenes and PointNav dataset. The split seed is 20261112. 30 development episodes come from the official train split, without training a policy. Test episodes are sampled from the official test split. Development sampling excludes test keys and identical start, rotation and goal tuples. The 150 test episodes are allocated to three lists with sizes 50, 50, 50. Each list balances the 2 scenes. Four development candidates vary only the recovery turn and committed forward distance. The 90-degree turn with 8 committed forwards achieved development SPL 0.886 and Success 29/30. The other candidates achieved SPL 0.873 (60 degrees, 8 forwards), 0.867 (120 degrees, 12 forwards) and 0.816 (90 degrees, 16 forwards). The selected source and configuration were committed before test evaluation.",
+  "results_lead": "Mean SPL changed from 0.727 to 0.867 (paired difference +0.141, 95% CI [+0.083, +0.198]). Success changed from 74.0% to 96.7% (+22.7 percentage points, 95% CI [+15.3, +30.0]).",
+  "main_table": {
+    "headers": [
+      "Method",
+      "Success % [CI]",
+      "SPL [CI]",
+      "Collisions",
+      "Actions"
+    ],
+    "rows": [
+      [
+        "Baseline",
+        "74.0 [67.3, 80.7]",
+        "0.727 [0.658, 0.795]",
+        "135.1",
+        "160.1"
+      ],
+      [
+        "Recovery",
+        "96.7 [93.3, 99.3]",
+        "0.867 [0.830, 0.902]",
+        "12.1",
+        "65.7"
+      ],
+      [
+        "No commitment",
+        "70.7 [63.3, 78.0]",
+        "0.698 [0.626, 0.770]",
+        "34.5",
+        "171.2"
+      ],
+      [
+        "Oracle",
+        "99.3 [98.0, 100.0]",
+        "0.991 [0.976, 0.998]",
+        "0.0",
+        "42.4"
+      ]
+    ]
+  },
+  "set_table": {
+    "headers": [
+      "Set",
+      "Episodes",
+      "Success B / R %",
+      "SPL B / R",
+      "SPL difference"
+    ],
+    "rows": [
+      [
+        "test_a",
+        50,
+        "76.0 / 94.0",
+        "0.751 / 0.869",
+        "+0.118"
+      ],
+      [
+        "test_b",
+        50,
+        "76.0 / 98.0",
+        "0.741 / 0.851",
+        "+0.110"
+      ],
+      [
+        "test_c",
+        50,
+        "70.0 / 98.0",
+        "0.689 / 0.882",
+        "+0.194"
+      ]
+    ]
+  },
+  "main_results_figure": "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/main_results.png",
+  "trajectory_figure": "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectories_overview.png",
+  "paired_text": "The interval supports a positive SPL improvement on these episodes. Mean final geodesic distance falls from 1.975 m to 0.464 m, while SoftSPL changes from 0.737 to 0.837. The oracle achieves SPL 0.991, leaving a recovery-to-oracle gap of 0.123. This is a privileged reference, not a same-information policy comparison.",
+  "cases_intro": "Two recovery successes and two failures are selected after evaluation using the documented deterministic rule. Successes prioritize rescued baseline failures. Failures include a regression and a persistent hard failure. All four selected examples are from Skokloster Castle. These illustrations explain behavior; the entire test set determines performance.",
+  "case_texts": [
+    "Episode 14 (rescued failure). Recovery uses one attempt and finishes 0.15 m from the goal. Recovery starts at action 36 after a zero-motion stall and breaks the baseline's prolonged blockage.",
+    "Episode 29 (rescued failure). Recovery uses one attempt and finishes 0.04 m from the goal. The first recovery starts at action 14; one committed detour is sufficient to escape the initial blockage.",
+    "Episode 142 (regression). Recovery uses 20 attempts and finishes 9.03 m from the goal. At action 15, displacement of 0.018 m falls below the stall threshold. The baseline continues sliding and succeeds in 52 actions, while the diversion leads to repeated recoveries. Slow progress can therefore be misclassified as a stall.",
+    "Episode 71 (persistent failure). Recovery uses 20 attempts and finishes 16.76 m from the goal. The policy alternates local recovery attempts without a route around the obstruction. It travels 23.08 m yet finishes farther from the goal than its initial geodesic distance. The oracle succeeds on this same task."
+  ],
+  "collision_text": "Across all test episodes, mean collision flags change from 135.1 to 12.1 and mean actions from 160.1 to 65.7. These measures are reported together because fewer collisions alone do not imply successful navigation. Mean longest collision streak falls from 118.09 to 4.54. However, the no-commitment ablation also limits streaks (4.62) while achieving only 70.7% Success. Reducing repeated collision flags is insufficient without useful displacement.",
+  "ablation_text": "Removing only the committed forward detour yields Success 70.7% and SPL 0.698, compared with 96.7% and 0.867 for full recovery. The descriptive SPL difference is +0.170. The no-commitment variant can undo its escape turn when goal alignment resumes, whereas the full routine maintains movement away from the obstacle before resuming alignment. Its lower Success and SPL support the importance of forward commitment within this controller. This is one controlled ablation, not a claim that the selected parameters are globally optimal.",
+  "environment_text": "Experiments ran on 13 November 2026 on Linux with an Intel Xeon Platinum 8336C CPU and an NVIDIA A800-SXM4-80GB GPU (driver 535.129.03). Python was 3.9.23, Habitat-Sim 0.3.3, Habitat-Lab package 0.3.3, NumPy 1.26.4, Gym 0.23.0 and Pillow 10.4.0. Habitat-Lab used the stable tag at commit cdbb4880519505adf45fba0f0c0c3a3fd18a2a55. The experiment source commit was 39cc5b0d5424f9c745b71894d51ee9f02124cc62. Full dependency locks and dataset hashes are included.",
+  "reproducibility_text": "A native crash during sensorless scene switching was resolved by constructing a fresh Habitat environment for each contiguous scene block, preserving the frozen episodes and metrics. Evaluation writes source hashes, configurations, per-episode CSV and step traces. All 50 episodes in test_a were rerun for both primary methods; all 10 checked deterministic metrics agreed within absolute tolerance 1e-8. Wall time is excluded from this comparison. This verifies the rerun subset, not every unrerun episode.",
+  "conclusion": "Mean SPL changed from 0.727 to 0.867 (paired difference +0.141, 95% CI [+0.083, +0.198]). The interval supports a positive SPL improvement on these episodes. The experiment isolates the effect of a small memory-based recovery routine and documents its limitations through paired failures and the oracle gap.",
+  "references": [
+    "[1] Savva, M., et al. Habitat: A Platform for Embodied AI Research. ICCV, 2019. https://arxiv.org/abs/1904.01201",
+    "[2] Habitat-Lab contributors. Habitat-Lab source and PointNav quickstart. https://github.com/facebookresearch/habitat-lab and https://aihabitat.org/docs/habitat-lab/quickstart.html. Exact source commit is recorded with the experiment.",
+    "[3] Anderson, P., et al. On Evaluation of Embodied Navigation Agents. arXiv:1807.06757, 2018. https://arxiv.org/abs/1807.06757",
+    "[4] AIAA4220 Embodied AI. Final Simulation Project Handbook. Fall 2026, Track 5. Course-supplied document.",
+    "[5] Habitat-Sim contributors. Habitat-Sim software and dataset downloader. https://github.com/facebookresearch/habitat-sim. Exact package version and dataset hashes are recorded with the experiment."
+  ],
+  "deck_takeaway": "SPL 0.727 to 0.867\nSuccess 74.0% to 96.7%",
+  "protocol_slide_rows": [
+    [
+      "Development",
+      "30 episodes for parameter selection"
+    ],
+    [
+      "Held-out test",
+      "150 paired episodes in 3 disjoint lists"
+    ],
+    [
+      "Fixed budget",
+      "500 actions per episode, identical starts and goals"
+    ],
+    [
+      "Policy inputs",
+      "PointGoal only plus finite internal memory"
+    ]
+  ],
+  "deck_result_sentence": "Paired SPL difference +0.141\n95% CI [+0.083, +0.198]",
+  "cost_chart": {
+    "collisions": [
+      135.1,
+      12.1,
+      34.5
+    ],
+    "action_count": [
+      160.1,
+      65.7,
+      171.2
+    ]
+  },
+  "cost_sentence": "SPL measures traveled distance. In-place turns and zero-motion collisions do not directly increase path length.",
+  "success_figures": [
+    "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectory_01_rescued_failure.png",
+    "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectory_02_rescued_failure.png"
+  ],
+  "failure_figures": [
+    "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectory_03_regression.png",
+    "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectory_04_persistent_failure.png"
+  ],
+  "successes_figure": "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectories_successes.png",
+  "failures_figure": "/Users/leyiwu/Documents/Codex/2026-11-12/ni/work/habitat_project/results/test/analysis/trajectories_failures.png",
+  "success_case_sentence": "Episodes 14 and 29 each need one recovery. The baseline times out in both. These post-hoc examples explain the mechanism; all 150 tasks determine performance.",
+  "failure_case_sentence": "Episode 142 misclassifies slow sliding as a stall. Episode 71 repeats local detours without reaching a viable route. Both exhaust 500 actions after 20 recoveries.",
+  "ablation_slide_sentence": "No-commitment ablation SPL: 0.698; full recovery: 0.867",
+  "reproducibility_slide": "Python 3.9.23; Habitat-Sim/Lab 0.3.3. Both primary policies rerun on all 50 test_a episodes: 10 metrics agree within 1e-8. Raw results and source hashes are retained."
+}

@@ -33,7 +33,8 @@ with imageio.get_writer(target, fps=fps, codec="libx264", quality=8, macro_block
         token = hashlib.sha256(episode_key.encode()).hexdigest()[:16]
         streams = {}
         for method in ("baseline", "recovery"):
-            streams[method] = list(imageio.get_reader(Path(a.video_dir) / f"{method}_{token}.mp4"))
+            with imageio.get_reader(Path(a.video_dir) / f"{method}_{token}.mp4") as reader:
+                streams[method] = [frame for frame in reader]
         for t in range(fps * seconds):
             canvas = Image.new("RGB", (1024, 480), "#111827")
             draw = ImageDraw.Draw(canvas)

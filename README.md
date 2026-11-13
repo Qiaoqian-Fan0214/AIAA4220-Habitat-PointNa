@@ -8,6 +8,8 @@ The server project lives at `/Knowin_2/demo/leyi/aiaa4220_habitat` on `knowin_A8
 
 Read `deliverables/ACCEPTANCE_ZH.md` for the completed run's results and artifact inventory. Read the report for interpretation, and `configs/protocol.json` for the experimental design.
 
+The `submission_bundle.zip` contains source, frozen configurations, all saved development/test/repeat rollouts and traces, analysis figures, logs, video cases and final documents. Installed dependencies and downloaded scene assets remain on the server and are excluded from the archive. After unpacking, run `sha256sum -c MANIFEST.sha256` from the project root on Linux to verify every included file. `configs/final_artifact_manifest.json` records the final source commit and file hashes without replacing the original pretest provenance.
+
 ## Install
 
 Use Linux with a compatible NVIDIA graphics driver for video rendering. Numerical evaluation disables image sensors, while demonstration videos use a separate RGB-enabled evaluation run. No learned model is downloaded.
@@ -42,7 +44,7 @@ bash scripts/run_development.sh
 Run a fresh reproduction of the frozen test comparison and regenerate figures:
 
 ```bash
-HABITAT_GPU_ID=2 bash scripts/reproduce.sh results/reproduction
+HABITAT_GPU_ID=4 bash scripts/reproduce.sh results/reproduction
 ```
 
 Run either primary method alone:
@@ -81,3 +83,17 @@ The provided handbook has conflicting presentation limits (8+2 minutes in Sectio
 The actual course PPT/report templates and separate grading rubrics were not provided. The artifacts follow the handbook's required content order and remain editable. Team names and personal contribution records cannot be inferred by an AI assistant; the team must complete these accurately before submission. The AI-use appendix explicitly records substantial assistance with implementation, experiments, analysis and writing.
 
 This repository is an experimental deliverable, not a claim that any team member has already performed or understood the work. Every presenter should review the code and reproduce a small evaluation before submission.
+
+## Deployment notes
+
+Habitat-Sim requires Pillow 10.4.0; this exact version is pinned. Sensorless cross-scene reconfiguration triggered a native crash in the first development attempt. The evaluator now recreates the environment for each contiguous scene block, preserving episode identities and budgets. The partial attempt is retained under results/attempt_scene_switch and excluded from all reported results. Official test scenes do not contain semantic annotations; the simulator logs a semantic-descriptor warning, while this experiment uses no semantic sensors or metrics.
+
+Regenerate trajectory figures from saved traces and optional post-hoc maps:
+
+```bash
+bash scripts/run_python.sh scripts/trajectories.py --baseline-traces results/test/baseline_traces --recovery-traces results/test/recovery_traces --oracle-traces results/test/oracle_traces --maps-dir results/videos/maps --output results/test/analysis
+```
+
+The frozen pretest code commit is `39cc5b0d5424f9c745b71894d51ee9f02124cc62`. Later revisions only adjust figure layout, add video packaging and complete documentation. Detailed verification receipts are in `results/acceptance_audit.json`.
+
+The editable report and slide builders under `artifacts/` were run using the Codex bundled document/presentation runtimes on macOS. Those authoring runtimes are not required for Habitat evaluation. The final DOCX/PPTX files can be edited in Word/PowerPoint, and PDF versions are included for immediate review.

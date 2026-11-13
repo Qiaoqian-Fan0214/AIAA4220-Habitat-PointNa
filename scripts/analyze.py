@@ -291,7 +291,9 @@ def plot_results(frame: pd.DataFrame, result: Dict[str, Any], output: Path) -> N
         ax.grid(axis="y", color="#E3E7EA", linewidth=0.7)
         ax.set_ylim(bottom=0)
         top = max(ordered[f"{metric}_ci_high"].max() * scale, 0.1)
-        ax.set_ylim(0, (max(top * 1.23, scale * 1.12) if metric in ["success", "spl"] else top * 1.25))
+        ax.set_ylim(0, scale * 1.12 if metric in ["success", "spl"] else top * 1.25)
+        if metric in ["success", "spl"]:
+            ax.set_yticks(np.linspace(0, scale, 6))
         for bar, value, hi in zip(bars, avg, ordered[f"{metric}_ci_high"].to_numpy(dtype=float) * scale):
             ax.text(bar.get_x() + bar.get_width() / 2, hi + ax.get_ylim()[1] * 0.025,
                     f"{value:.3f}" if metric == "spl" else f"{value:.1f}", ha="center", va="bottom", fontsize=10)
@@ -302,7 +304,7 @@ def plot_results(frame: pd.DataFrame, result: Dict[str, Any], output: Path) -> N
 
     baseline = frame.loc[frame.method == "baseline"].set_index(KEY_COLUMNS).sort_index()
     recovery = frame.loc[frame.method == "recovery"].set_index(KEY_COLUMNS).loc[baseline.index]
-    fig, ax = plt.subplots(figsize=(7.2, 6.5))
+    fig, ax = plt.subplots(figsize=(8.6, 6.7))
     split_colors = ["#007F77", "#A66910", "#6773B5", "#993F5B"]
     for i, split in enumerate(sorted(baseline.split.unique())):
         mask = baseline.split == split
@@ -312,14 +314,16 @@ def plot_results(frame: pd.DataFrame, result: Dict[str, Any], output: Path) -> N
     ax.set(xlim=(-0.035, 1.035), ylim=(-0.035, 1.035), xlabel="Baseline SPL", ylabel="Recovery SPL")
     ax.set_aspect("equal", adjustable="box")
     ax.set_title("Paired episode outcomes", loc="left", fontsize=16, weight="bold")
-    ax.legend(loc="lower right", frameon=False)
+    # Keep explanatory text outside the data region, including the important
+    # rescued episodes at x=0 and regression cases near (1, 0).
+    ax.legend(loc="upper left", bbox_to_anchor=(1.02, 0.55), frameon=False)
     improved = int((recovery.spl.to_numpy() > baseline.spl.to_numpy() + 1e-8).sum())
     worse = int((recovery.spl.to_numpy() < baseline.spl.to_numpy() - 1e-8).sum())
     tied = n - improved - worse
     joint_failures = int(((baseline.success.to_numpy() == 0) & (recovery.success.to_numpy() == 0)).sum())
-    ax.text(0.03, 0.97, f"Higher SPL: {improved}\nLower SPL: {worse}\nTied: {tied}\nBoth fail: {joint_failures}", transform=ax.transAxes, va="top", fontsize=10)
-    fig.text(0.12, 0.01, "One point per episode; coincident points overlap. Above the diagonal favors recovery.", fontsize=9, color="#435261")
-    fig.tight_layout(rect=[0, 0.035, 1, 1])
+    ax.text(1.03, 0.97, f"Higher SPL: {improved}\nLower SPL: {worse}\nTied: {tied}\nBoth fail: {joint_failures}", transform=ax.transAxes, va="top", fontsize=10)
+    fig.text(0.11, 0.025, "One point per episode; coincident points overlap. Above the diagonal favors recovery.", fontsize=9, color="#435261")
+    fig.subplots_adjust(left=0.11, right=0.73, bottom=0.14, top=0.90)
     save(fig, "paired_spl")
 
     include_streak = frame.longest_collision_streak.notna().any()

@@ -202,6 +202,15 @@ def style_axis(ax, reference, limits):
     ax.set_xlim(*limits[0])
     ax.set_ylim(*limits[1])
     ax.set_aspect("equal", adjustable="box")
+    # Equal aspect deliberately preserves tall, narrow trajectories. A standard
+    # locator can nevertheless pack several labels into their very narrow x
+    # axis. Retain the geometry and show one compact, central coordinate tick.
+    x_span = limits[0][1] - limits[0][0]
+    z_span = limits[1][1] - limits[1][0]
+    if x_span / z_span < .35:
+        center = sum(limits[0]) / 2
+        tick = round(center) if x_span >= 1 else round(center, 1)
+        ax.set_xticks([tick], labels=[f"{tick:g}"])
     ax.set_xlabel("World x (m)")
     ax.set_ylabel("World z (m)")
     ax.grid(color="#e5e5e5", linewidth=.6)
