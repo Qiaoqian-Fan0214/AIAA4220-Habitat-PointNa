@@ -1,0 +1,3180 @@
+{
+  "source_data": {
+    "train": {
+      "path": "data/datasets/pointnav/habitat-test-scenes/v1/train/train.json.gz",
+      "sha256": "038402d588ddc37140e9b4cdae6fcf30371729f8ea75e45bb366b1df9ff5fc89"
+    },
+    "test": {
+      "path": "data/datasets/pointnav/habitat-test-scenes/v1/test/test.json.gz",
+      "sha256": "9c43a094bd7bb7c5bfd4a56b5be049a04e0b78df51367938fd21d07e021d2572"
+    }
+  },
+  "source_splits": {
+    "followup_a": "test",
+    "followup_b": "test",
+    "followup_c": "test"
+  },
+  "sets": {
+    "followup_a": [
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "111",
+        "start_position": [
+          -1.665397047996521,
+          0.20991861820220947,
+          15.42215347290039
+        ],
+        "start_rotation": [
+          0,
+          0.922063487543361,
+          0,
+          -0.3870386607812895
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::111",
+        "goal_position": [
+          2.1969704627990723,
+          0.15714940428733826,
+          11.078067779541016
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "68",
+        "start_position": [
+          4.629830837249756,
+          0.20991861820220947,
+          3.8137683868408203
+        ],
+        "start_rotation": [
+          0,
+          0.9119999847925118,
+          0,
+          -0.41019023359711815
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::68",
+        "goal_position": [
+          -6.289684295654297,
+          0.00991860032081604,
+          6.47787618637085
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "33",
+        "start_position": [
+          -7.213685989379883,
+          0.20991861820220947,
+          11.297928810119629
+        ],
+        "start_rotation": [
+          0,
+          0.11901715773943548,
+          0,
+          0.9928921976547234
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::33",
+        "goal_position": [
+          -2.833559989929199,
+          0.19690583646297455,
+          12.80792236328125
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "17",
+        "start_position": [
+          0.11632350087165833,
+          0.20138363540172577,
+          16.983539581298828
+        ],
+        "start_rotation": [
+          0,
+          0.9407686833680688,
+          0,
+          0.33904908847231874
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::17",
+        "goal_position": [
+          -4.124889850616455,
+          0.00991860032081604,
+          6.324680328369141
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "39",
+        "start_position": [
+          -2.3120951652526855,
+          0.04058600962162018,
+          7.042680263519287
+        ],
+        "start_rotation": [
+          0,
+          0.9999773465728398,
+          0,
+          0.006730998524943431
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::39",
+        "goal_position": [
+          -0.28573811054229736,
+          0.20706376433372498,
+          16.32630157470703
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "2",
+        "start_position": [
+          5.017864227294922,
+          0.00991860032081604,
+          18.954198837280273
+        ],
+        "start_rotation": [
+          0,
+          0.8865741601095106,
+          0,
+          0.4625864877253937
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::2",
+        "goal_position": [
+          -4.41547966003418,
+          0.15899643301963806,
+          11.44123649597168
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "105",
+        "start_position": [
+          6.099108695983887,
+          0.00991860032081604,
+          18.992095947265625
+        ],
+        "start_rotation": [
+          0,
+          0.7599101357891096,
+          0,
+          0.650028142102307
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::105",
+        "goal_position": [
+          2.5788674354553223,
+          0.11873810738325119,
+          9.442934036254883
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "8",
+        "start_position": [
+          -1.6763525009155273,
+          0.00991860032081604,
+          5.464835166931152
+        ],
+        "start_rotation": [
+          0,
+          0.8541791352112222,
+          0,
+          0.5199788505024109
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::8",
+        "goal_position": [
+          4.5800862312316895,
+          0.17513154447078705,
+          8.527888298034668
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "85",
+        "start_position": [
+          4.911096572875977,
+          0.201172336935997,
+          11.62894344329834
+        ],
+        "start_rotation": [
+          0,
+          0.8953325674407624,
+          0,
+          0.44539824166686237
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::85",
+        "goal_position": [
+          1.5386183261871338,
+          0.14417828619480133,
+          17.29131317138672
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "10",
+        "start_position": [
+          1.0329029560089111,
+          0.20991861820220947,
+          13.650094032287598
+        ],
+        "start_rotation": [
+          0,
+          0.3044973302906764,
+          0,
+          -0.9525131893290774
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::10",
+        "goal_position": [
+          -4.3084716796875,
+          0.20991861820220947,
+          14.158849716186523
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "83",
+        "start_position": [
+          -1.8195246458053589,
+          0.1942383497953415,
+          12.548938751220703
+        ],
+        "start_rotation": [
+          0,
+          0.4508392180302916,
+          0,
+          0.8926051755876364
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::83",
+        "goal_position": [
+          0.3059500455856323,
+          0.20680812001228333,
+          18.57470703125
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "43",
+        "start_position": [
+          0.49925893545150757,
+          0.00991860032081604,
+          5.157988548278809
+        ],
+        "start_rotation": [
+          0,
+          0.9499604994662896,
+          0,
+          -0.3123700521076848
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::43",
+        "goal_position": [
+          -4.348412990570068,
+          0.20991861820220947,
+          14.831023216247559
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "16",
+        "start_position": [
+          -5.913622856140137,
+          0.14271843433380127,
+          18.855693817138672
+        ],
+        "start_rotation": [
+          0,
+          0.24944643910838216,
+          0,
+          -0.9683885965954722
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::16",
+        "goal_position": [
+          4.221290588378906,
+          0.16363577544689178,
+          9.787681579589844
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "82",
+        "start_position": [
+          0.48261523246765137,
+          0.00991860032081604,
+          5.6070709228515625
+        ],
+        "start_rotation": [
+          0,
+          0.9531354122262454,
+          0,
+          -0.30254402317729756
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::82",
+        "goal_position": [
+          -4.660312652587891,
+          0.11847761273384094,
+          9.25904655456543
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "69",
+        "start_position": [
+          5.038695812225342,
+          0.00991860032081604,
+          20.687353134155273
+        ],
+        "start_rotation": [
+          0,
+          0.27559767474286556,
+          0,
+          -0.9612730734168755
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::69",
+        "goal_position": [
+          3.0555918216705322,
+          0.20991861820220947,
+          15.666248321533203
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "95",
+        "start_position": [
+          5.938419342041016,
+          0.00991860032081604,
+          22.519023895263672
+        ],
+        "start_rotation": [
+          0,
+          0.10713630572742966,
+          0,
+          0.9942443421991792
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::95",
+        "goal_position": [
+          -0.22685450315475464,
+          0.11017057299613953,
+          9.432168006896973
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "20",
+        "start_position": [
+          -2.2079994678497314,
+          0.20036616921424866,
+          12.927204132080078
+        ],
+        "start_rotation": [
+          0,
+          0.07133221466341558,
+          0,
+          -0.9974526129853049
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::20",
+        "goal_position": [
+          4.853917121887207,
+          0.17486754059791565,
+          16.688270568847656
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "48",
+        "start_position": [
+          1.4712390899658203,
+          0.022787410765886307,
+          6.029603481292725
+        ],
+        "start_rotation": [
+          0,
+          0.33918536196569143,
+          0,
+          -0.9407195598201427
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::48",
+        "goal_position": [
+          1.7540861368179321,
+          0.1973406821489334,
+          15.89731502532959
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "120",
+        "start_position": [
+          -5.048302173614502,
+          0.00991860032081604,
+          5.712501049041748
+        ],
+        "start_rotation": [
+          0,
+          0.9792672220319717,
+          0,
+          0.2025727223833087
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::120",
+        "goal_position": [
+          -5.703281402587891,
+          0.16924601793289185,
+          10.627837181091309
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "103",
+        "start_position": [
+          6.793074131011963,
+          0.20991861820220947,
+          9.023519515991211
+        ],
+        "start_rotation": [
+          0,
+          0.9250059613731542,
+          0,
+          0.37995259102173096
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::103",
+        "goal_position": [
+          5.494185447692871,
+          0.2066420018672943,
+          10.800483703613281
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "0",
+        "start_position": [
+          -1.2676633596420288,
+          0.2047852873802185,
+          12.595427513122559
+        ],
+        "start_rotation": [
+          0,
+          0.4536385088584658,
+          0,
+          0.8911857849408661
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::0",
+        "goal_position": [
+          2.2896811962127686,
+          0.11950381100177765,
+          16.97636604309082
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "147",
+        "start_position": [
+          -0.476650595664978,
+          0.20876461267471313,
+          15.39451789855957
+        ],
+        "start_rotation": [
+          0,
+          0.1250616462849551,
+          0,
+          -0.9921489730017851
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::147",
+        "goal_position": [
+          -2.0695571899414062,
+          0.08954598754644394,
+          8.842933654785156
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "78",
+        "start_position": [
+          0.13119113445281982,
+          0.12397917360067368,
+          9.895927429199219
+        ],
+        "start_rotation": [
+          0,
+          0.044413849995473424,
+          0,
+          -0.9990132180950257
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::78",
+        "goal_position": [
+          -1.7703930139541626,
+          0.11985829472541809,
+          18.95240020751953
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "148",
+        "start_position": [
+          0.25466734170913696,
+          0.00991860032081604,
+          5.295166015625
+        ],
+        "start_rotation": [
+          0,
+          0.8709232633425923,
+          0,
+          0.4914190364329506
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::148",
+        "goal_position": [
+          -5.329005241394043,
+          0.019812744110822678,
+          7.134946346282959
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "114",
+        "start_position": [
+          -6.876963138580322,
+          0.20991861820220947,
+          11.437447547912598
+        ],
+        "start_rotation": [
+          0,
+          0.24994387553796288,
+          0,
+          -0.968260326090594
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::114",
+        "goal_position": [
+          -3.8216702938079834,
+          0.04572184383869171,
+          21.56450843811035
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "6",
+        "start_position": [
+          3.3744988441467285,
+          0.17669875919818878,
+          0.810752272605896
+        ],
+        "start_rotation": [
+          0,
+          0.9777782661298877,
+          0,
+          -0.20964174747418599
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::6",
+        "goal_position": [
+          2.9182658195495605,
+          0.17669875919818878,
+          -0.21683232486248016
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "104",
+        "start_position": [
+          4.022672176361084,
+          0.17669875919818878,
+          0.25147682428359985
+        ],
+        "start_rotation": [
+          0,
+          0.9857712269739827,
+          0,
+          0.1680924985542444
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::104",
+        "goal_position": [
+          1.9150971174240112,
+          0.17669875919818878,
+          0.9843880534172058
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "45",
+        "start_position": [
+          2.536001205444336,
+          0.17669875919818878,
+          -1.1862531900405884
+        ],
+        "start_rotation": [
+          0,
+          0.7013091856494078,
+          0,
+          -0.7128572270263972
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::45",
+        "goal_position": [
+          1.4750285148620605,
+          0.17669875919818878,
+          0.7696976065635681
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "111",
+        "start_position": [
+          2.6644036769866943,
+          0.17669875919818878,
+          -1.4197016954421997
+        ],
+        "start_rotation": [
+          0,
+          0.7037187295486639,
+          0,
+          -0.7104786764445604
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::111",
+        "goal_position": [
+          1.1765468120574951,
+          0.17669875919818878,
+          0.6391871571540833
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "118",
+        "start_position": [
+          2.765900135040283,
+          0.17669875919818878,
+          -1.1344138383865356
+        ],
+        "start_rotation": [
+          0,
+          0.43404396209984497,
+          0,
+          -0.9008916910287653
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::118",
+        "goal_position": [
+          1.4394385814666748,
+          0.17669875919818878,
+          0.19835540652275085
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "28",
+        "start_position": [
+          1.7109512090682983,
+          0.17669875919818878,
+          1.532893419265747
+        ],
+        "start_rotation": [
+          0,
+          0.9504322442530773,
+          0,
+          0.3109317434487171
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::28",
+        "goal_position": [
+          2.8301992416381836,
+          0.17669875919818878,
+          1.1367933750152588
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "2",
+        "start_position": [
+          2.5058445930480957,
+          0.17669875919818878,
+          1.283858299255371
+        ],
+        "start_rotation": [
+          0,
+          0.8791893999051932,
+          0,
+          0.47647245365744534
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::2",
+        "goal_position": [
+          1.5762302875518799,
+          0.17669875919818878,
+          1.1291555166244507
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "15",
+        "start_position": [
+          2.671994209289551,
+          0.17669875919818878,
+          1.3770809173583984
+        ],
+        "start_rotation": [
+          0,
+          0.42980900414118306,
+          0,
+          -0.9029198303056393
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::15",
+        "goal_position": [
+          1.554087519645691,
+          0.17669875919818878,
+          1.250849962234497
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "39",
+        "start_position": [
+          2.5964531898498535,
+          0.17669875919818878,
+          -0.9184474945068359
+        ],
+        "start_rotation": [
+          0,
+          0.7431372760536185,
+          0,
+          0.6691389907482661
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::39",
+        "goal_position": [
+          1.6599533557891846,
+          0.17669875919818878,
+          0.4834085702896118
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "140",
+        "start_position": [
+          2.5018787384033203,
+          0.17669875919818878,
+          -0.699439287185669
+        ],
+        "start_rotation": [
+          0,
+          0.6519614889555824,
+          0,
+          -0.7582520800623102
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::140",
+        "goal_position": [
+          1.9348819255828857,
+          0.17669875919818878,
+          -0.05770880728960037
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "19",
+        "start_position": [
+          2.5572800636291504,
+          0.17669875919818878,
+          -1.1829183101654053
+        ],
+        "start_rotation": [
+          0,
+          0.8946119235174219,
+          0,
+          -0.44684393953645424
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::19",
+        "goal_position": [
+          1.5824042558670044,
+          0.17669875919818878,
+          -0.07360691577196121
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "122",
+        "start_position": [
+          2.9196722507476807,
+          0.17669875919818878,
+          -1.2298959493637085
+        ],
+        "start_rotation": [
+          0,
+          0.7747607799547658,
+          0,
+          -0.6322544850326355
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::122",
+        "goal_position": [
+          1.1639810800552368,
+          0.17669875919818878,
+          0.22939059138298035
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "136",
+        "start_position": [
+          1.611280918121338,
+          0.17669875919818878,
+          0.9906848669052124
+        ],
+        "start_rotation": [
+          0,
+          0.9295622185416754,
+          0,
+          -0.3686652707536721
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::136",
+        "goal_position": [
+          2.503821611404419,
+          0.17669875919818878,
+          1.1785626411437988
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "48",
+        "start_position": [
+          1.6421949863433838,
+          0.17669875919818878,
+          0.36330491304397583
+        ],
+        "start_rotation": [
+          0,
+          0.6317957523894769,
+          0,
+          -0.7751349090723593
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::48",
+        "goal_position": [
+          2.5663657188415527,
+          0.17669875919818878,
+          -0.8363916873931885
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "99",
+        "start_position": [
+          1.6371177434921265,
+          0.17669875919818878,
+          1.5259188413619995
+        ],
+        "start_rotation": [
+          0,
+          0.590348545998096,
+          0,
+          -0.8071484338322995
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::99",
+        "goal_position": [
+          3.610793113708496,
+          0.17669875919818878,
+          1.0160822868347168
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "73",
+        "start_position": [
+          2.6928696632385254,
+          0.17669875919818878,
+          -1.2869280576705933
+        ],
+        "start_rotation": [
+          0,
+          0.5233176826109538,
+          0,
+          0.8521376667339035
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::73",
+        "goal_position": [
+          1.9048643112182617,
+          0.17669875919818878,
+          0.14484786987304688
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "113",
+        "start_position": [
+          1.7100003957748413,
+          0.17669875919818878,
+          1.5966951847076416
+        ],
+        "start_rotation": [
+          0,
+          0.6778350430498978,
+          0,
+          -0.7352140194620497
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::113",
+        "goal_position": [
+          2.5703816413879395,
+          0.17669875919818878,
+          0.7230010628700256
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "115",
+        "start_position": [
+          1.5016974210739136,
+          0.17669875919818878,
+          -0.10617055743932724
+        ],
+        "start_rotation": [
+          0,
+          0.7523670108748709,
+          0,
+          0.6587441695736
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::115",
+        "goal_position": [
+          3.2780184745788574,
+          0.17669875919818878,
+          -1.120643138885498
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "46",
+        "start_position": [
+          2.685283660888672,
+          0.17669875919818878,
+          -1.4007643461227417
+        ],
+        "start_rotation": [
+          0,
+          0.1735114622996016,
+          0,
+          -0.9848318498356224
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::46",
+        "goal_position": [
+          1.4301795959472656,
+          0.17669875919818878,
+          0.28778889775276184
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "23",
+        "start_position": [
+          1.3726119995117188,
+          0.17669875919818878,
+          0.9924086332321167
+        ],
+        "start_rotation": [
+          0,
+          0.26544236379917746,
+          0,
+          -0.9641267300001101
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::23",
+        "goal_position": [
+          2.5550947189331055,
+          0.17669875919818878,
+          0.21501129865646362
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "18",
+        "start_position": [
+          3.0534682273864746,
+          0.17669875919818878,
+          -1.2242910861968994
+        ],
+        "start_rotation": [
+          0,
+          0.527996326709081,
+          0,
+          -0.8492466537948309
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::18",
+        "goal_position": [
+          1.3751577138900757,
+          0.17669875919818878,
+          0.08521939814090729
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "41",
+        "start_position": [
+          3.3414924144744873,
+          0.17669875919818878,
+          0.07697746157646179
+        ],
+        "start_rotation": [
+          0,
+          0.7525093329605903,
+          0,
+          -0.6585815847768653
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::41",
+        "goal_position": [
+          3.232999801635742,
+          0.17669875919818878,
+          -1.30412757396698
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "80",
+        "start_position": [
+          3.828843355178833,
+          0.17669875919818878,
+          -1.3328368663787842
+        ],
+        "start_rotation": [
+          0,
+          0.30621572645791467,
+          0,
+          -0.9519621467631219
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::80",
+        "goal_position": [
+          3.711292266845703,
+          0.17669875919818878,
+          1.193833589553833
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "24",
+        "start_position": [
+          2.652902603149414,
+          0.17669875919818878,
+          -1.4489681720733643
+        ],
+        "start_rotation": [
+          0,
+          0.6283971420586569,
+          0,
+          0.777892686591481
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::24",
+        "goal_position": [
+          1.9289976358413696,
+          0.17669875919818878,
+          0.008998177945613861
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "53",
+        "start_position": [
+          3.1140146255493164,
+          0.17669875919818878,
+          1.249812126159668
+        ],
+        "start_rotation": [
+          0,
+          0.551893892329707,
+          0,
+          -0.8339143430887647
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::53",
+        "goal_position": [
+          3.8189404010772705,
+          0.17669875919818878,
+          -0.61263507604599
+        ]
+      }
+    ],
+    "followup_b": [
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "99",
+        "start_position": [
+          6.33497428894043,
+          0.0235183984041214,
+          22.819902420043945
+        ],
+        "start_rotation": [
+          0,
+          0.3966736868022208,
+          0,
+          -0.9179596865869076
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::99",
+        "goal_position": [
+          -4.360904216766357,
+          0.06154762580990791,
+          21.211904525756836
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "89",
+        "start_position": [
+          -6.1875152587890625,
+          0.20991861820220947,
+          17.560609817504883
+        ],
+        "start_rotation": [
+          0,
+          0.8192762970159763,
+          0,
+          0.5733989441460369
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::89",
+        "goal_position": [
+          0.37297964096069336,
+          0.03454846143722534,
+          6.810367584228516
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "37",
+        "start_position": [
+          -1.7541800737380981,
+          0.00991860032081604,
+          4.029869079589844
+        ],
+        "start_rotation": [
+          0,
+          0.5669281414972773,
+          0,
+          0.8237672501249628
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::37",
+        "goal_position": [
+          4.852287769317627,
+          0.20991861820220947,
+          4.090215682983398
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "77",
+        "start_position": [
+          -3.1471779346466064,
+          0.20991861820220947,
+          14.670915603637695
+        ],
+        "start_rotation": [
+          0,
+          0.3283124180023044,
+          0,
+          0.9445691907877792
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::77",
+        "goal_position": [
+          3.2529516220092773,
+          0.20991861820220947,
+          13.359464645385742
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "124",
+        "start_position": [
+          4.0800652503967285,
+          0.00991860032081604,
+          23.856903076171875
+        ],
+        "start_rotation": [
+          0,
+          0.03560724998909852,
+          0,
+          -0.9993658608078494
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::124",
+        "goal_position": [
+          -2.682314157485962,
+          0.1748276948928833,
+          19.323335647583008
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "112",
+        "start_position": [
+          -1.9314502477645874,
+          0.00991860032081604,
+          5.009670257568359
+        ],
+        "start_rotation": [
+          0,
+          0.23318647336652087,
+          0,
+          -0.9724320380565856
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::112",
+        "goal_position": [
+          -6.452517509460449,
+          0.00991860032081604,
+          4.240386962890625
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "12",
+        "start_position": [
+          -2.274489402770996,
+          0.17058295011520386,
+          11.840110778808594
+        ],
+        "start_rotation": [
+          0,
+          0.2732291216265321,
+          0,
+          0.9619489836239725
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::12",
+        "goal_position": [
+          2.6687119007110596,
+          0.08395015448331833,
+          21.806467056274414
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "130",
+        "start_position": [
+          -0.9459331631660461,
+          0.3388826549053192,
+          24.257204055786133
+        ],
+        "start_rotation": [
+          0,
+          0.9492273948596346,
+          0,
+          -0.3145907704431129
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::130",
+        "goal_position": [
+          -6.020871162414551,
+          0.11054549366235733,
+          9.240711212158203
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "51",
+        "start_position": [
+          -1.673421025276184,
+          0.19065628945827484,
+          12.330044746398926
+        ],
+        "start_rotation": [
+          0,
+          0.7679593646919833,
+          0,
+          -0.6404985668851144
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::51",
+        "goal_position": [
+          1.8254984617233276,
+          0.13906943798065186,
+          17.92367172241211
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "26",
+        "start_position": [
+          -3.355642795562744,
+          0.00991860032081604,
+          6.107609748840332
+        ],
+        "start_rotation": [
+          0,
+          0.3221962672418411,
+          0,
+          -0.9466728924900216
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::26",
+        "goal_position": [
+          4.979556560516357,
+          0.1972121149301529,
+          5.96505069732666
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "45",
+        "start_position": [
+          -1.7652761936187744,
+          0.18996797502040863,
+          12.367936134338379
+        ],
+        "start_rotation": [
+          0,
+          0.2668555823824757,
+          0,
+          -0.9637365294266425
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::45",
+        "goal_position": [
+          3.106271266937256,
+          0.11253146827220917,
+          20.416027069091797
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "125",
+        "start_position": [
+          -0.35897713899612427,
+          0.00991860032081604,
+          4.60693883895874
+        ],
+        "start_rotation": [
+          0,
+          0.41753385747303634,
+          0,
+          -0.9086613658914338
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::125",
+        "goal_position": [
+          6.3949666023254395,
+          0.00991860032081604,
+          23.076156616210938
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "65",
+        "start_position": [
+          -6.841900825500488,
+          0.2573188543319702,
+          4.981110572814941
+        ],
+        "start_rotation": [
+          0,
+          0.9651456475123732,
+          0,
+          -0.2617133529033662
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::65",
+        "goal_position": [
+          5.0248212814331055,
+          0.18938858807086945,
+          6.364547252655029
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "18",
+        "start_position": [
+          -1.954085111618042,
+          0.22243081033229828,
+          16.43346405029297
+        ],
+        "start_rotation": [
+          0,
+          0.6662628595118333,
+          0,
+          0.7457169718030529
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::18",
+        "goal_position": [
+          2.2149577140808105,
+          0.09828552603721619,
+          8.41253662109375
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "32",
+        "start_position": [
+          4.080827713012695,
+          0.00991860032081604,
+          21.694385528564453
+        ],
+        "start_rotation": [
+          0,
+          0.963401393817422,
+          0,
+          0.2680629672122738
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::32",
+        "goal_position": [
+          -3.7656710147857666,
+          0.12537100911140442,
+          10.20566463470459
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "141",
+        "start_position": [
+          -1.7955752611160278,
+          0.10098273307085037,
+          9.320292472839355
+        ],
+        "start_rotation": [
+          0,
+          0.8864159850001048,
+          0,
+          0.4628895133142401
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::141",
+        "goal_position": [
+          3.1425857543945312,
+          0.10253088921308517,
+          19.66642189025879
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "28",
+        "start_position": [
+          1.5837278366088867,
+          0.20991861820220947,
+          13.81634521484375
+        ],
+        "start_rotation": [
+          0,
+          0.9145187411147334,
+          0,
+          -0.4045435355433617
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::28",
+        "goal_position": [
+          -2.961792469024658,
+          0.20991861820220947,
+          14.646954536437988
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "137",
+        "start_position": [
+          0.5865719318389893,
+          0.00991860032081604,
+          5.103145599365234
+        ],
+        "start_rotation": [
+          0,
+          0.25831462386506127,
+          0,
+          0.9660608444075621
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::137",
+        "goal_position": [
+          -4.169734477996826,
+          0.20991861820220947,
+          14.052191734313965
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "72",
+        "start_position": [
+          -0.5411880612373352,
+          0.2094191312789917,
+          15.39360237121582
+        ],
+        "start_rotation": [
+          0,
+          0.5554341893180934,
+          0,
+          -0.8315604977008902
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::72",
+        "goal_position": [
+          -2.5140929222106934,
+          0.20991861820220947,
+          13.416033744812012
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "25",
+        "start_position": [
+          6.546256065368652,
+          0.09230843931436539,
+          22.93832015991211
+        ],
+        "start_rotation": [
+          0,
+          0.070438627677272,
+          0,
+          -0.9975161150231823
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::25",
+        "goal_position": [
+          -0.07808767259120941,
+          0.15710219740867615,
+          18.985563278198242
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "63",
+        "start_position": [
+          3.5685739517211914,
+          0.1377640962600708,
+          8.70731258392334
+        ],
+        "start_rotation": [
+          0,
+          0.8437931473207964,
+          0,
+          0.5366685425236557
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::63",
+        "goal_position": [
+          -2.0700714588165283,
+          0.18409018218517303,
+          17.765628814697266
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "135",
+        "start_position": [
+          3.120081901550293,
+          0.12772345542907715,
+          7.400835990905762
+        ],
+        "start_rotation": [
+          0,
+          0.23176376470238902,
+          0,
+          -0.9727720993999446
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::135",
+        "goal_position": [
+          -3.7272539138793945,
+          0.24630379676818848,
+          19.507761001586914
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "36",
+        "start_position": [
+          3.6350739002227783,
+          0.00991860032081604,
+          4.769034385681152
+        ],
+        "start_rotation": [
+          0,
+          0.9680838337026997,
+          0,
+          -0.2506265966003683
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::36",
+        "goal_position": [
+          -2.263461112976074,
+          0.166949063539505,
+          18.660612106323242
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "102",
+        "start_position": [
+          -4.304280757904053,
+          0.11235467344522476,
+          24.312103271484375
+        ],
+        "start_rotation": [
+          0,
+          0.009760517491459795,
+          0,
+          0.9999523650146035
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::102",
+        "goal_position": [
+          1.007484793663025,
+          0.05137276276946068,
+          23.140945434570312
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "4",
+        "start_position": [
+          4.453004837036133,
+          0.18750274181365967,
+          11.428613662719727
+        ],
+        "start_rotation": [
+          0,
+          0.03357596003418049,
+          0,
+          0.9994361685009119
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::4",
+        "goal_position": [
+          5.7239532470703125,
+          0.00991860032081604,
+          19.272785186767578
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "50",
+        "start_position": [
+          1.2126127481460571,
+          0.17669875919818878,
+          0.12368017435073853
+        ],
+        "start_rotation": [
+          0,
+          0.10629758201469958,
+          0,
+          0.994334362303661
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::50",
+        "goal_position": [
+          3.912534236907959,
+          0.17669875919818878,
+          0.4299810230731964
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "135",
+        "start_position": [
+          2.5705630779266357,
+          0.17669875919818878,
+          1.5788819789886475
+        ],
+        "start_rotation": [
+          0,
+          0.8857974644289539,
+          0,
+          0.4640720332138494
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::135",
+        "goal_position": [
+          1.6041488647460938,
+          0.17669875919818878,
+          1.1580730676651
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "98",
+        "start_position": [
+          2.5193159580230713,
+          0.17669875919818878,
+          1.3997175693511963
+        ],
+        "start_rotation": [
+          0,
+          0.9105982672387208,
+          0,
+          0.41329262720479204
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::98",
+        "goal_position": [
+          1.1481375694274902,
+          0.17669875919818878,
+          0.041478127241134644
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "27",
+        "start_position": [
+          2.8709187507629395,
+          0.17669875919818878,
+          -0.7201170325279236
+        ],
+        "start_rotation": [
+          0,
+          0.9818333484884871,
+          0,
+          -0.18974529189385678
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::27",
+        "goal_position": [
+          1.4478428363800049,
+          0.17669875919818878,
+          -0.06392966955900192
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "63",
+        "start_position": [
+          2.704939365386963,
+          0.17669875919818878,
+          1.2956451177597046
+        ],
+        "start_rotation": [
+          0,
+          0.9784504941715002,
+          0,
+          -0.2064815499155969
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::63",
+        "goal_position": [
+          1.6570204496383667,
+          0.17669875919818878,
+          1.4409689903259277
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "75",
+        "start_position": [
+          2.57443904876709,
+          0.17669875919818878,
+          -1.2790745496749878
+        ],
+        "start_rotation": [
+          0,
+          0.7803090570730641,
+          0,
+          0.6253940961104011
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::75",
+        "goal_position": [
+          1.1985876560211182,
+          0.17669875919818878,
+          -0.04864426329731941
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "89",
+        "start_position": [
+          2.5666110515594482,
+          0.17669875919818878,
+          -1.0996594429016113
+        ],
+        "start_rotation": [
+          0,
+          0.34679407827148606,
+          0,
+          0.9379412920198312
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::89",
+        "goal_position": [
+          1.5874865055084229,
+          0.17669875919818878,
+          0.4954445958137512
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "25",
+        "start_position": [
+          3.6021652221679688,
+          0.17669875919818878,
+          1.5670725107192993
+        ],
+        "start_rotation": [
+          0,
+          0.5741076294722777,
+          0,
+          0.8187798420709451
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::25",
+        "goal_position": [
+          1.5230519771575928,
+          0.17669875919818878,
+          1.0862737894058228
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "0",
+        "start_position": [
+          3.9655439853668213,
+          0.17669875919818878,
+          1.5473179817199707
+        ],
+        "start_rotation": [
+          0,
+          0.9999815275096604,
+          0,
+          0.006078210217345751
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::0",
+        "goal_position": [
+          3.8423774242401123,
+          0.17669875919818878,
+          -0.7186191082000732
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "116",
+        "start_position": [
+          2.5258920192718506,
+          0.17669875919818878,
+          -1.0192127227783203
+        ],
+        "start_rotation": [
+          0,
+          0.46898905179461214,
+          0,
+          0.8832039794389462
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::116",
+        "goal_position": [
+          3.3791022300720215,
+          0.17669875919818878,
+          -0.03620278835296631
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "137",
+        "start_position": [
+          2.510789394378662,
+          0.17669875919818878,
+          0.11747150868177414
+        ],
+        "start_rotation": [
+          0,
+          0.9759280921815143,
+          0,
+          -0.21809254661943347
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::137",
+        "goal_position": [
+          3.6649045944213867,
+          0.17669875919818878,
+          0.4756191670894623
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "126",
+        "start_position": [
+          1.861081600189209,
+          0.17669875919818878,
+          0.34436148405075073
+        ],
+        "start_rotation": [
+          0,
+          0.9191835437496136,
+          0,
+          -0.3938294210694551
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::126",
+        "goal_position": [
+          2.5258841514587402,
+          0.17669875919818878,
+          -1.128897786140442
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "37",
+        "start_position": [
+          3.080747127532959,
+          0.17669875919818878,
+          1.4005846977233887
+        ],
+        "start_rotation": [
+          0,
+          0.422649091965583,
+          0,
+          -0.906293410028269
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::37",
+        "goal_position": [
+          1.1674261093139648,
+          0.17669875919818878,
+          1.6122944355010986
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "83",
+        "start_position": [
+          0.9396320581436157,
+          0.17669875919818878,
+          0.4861263930797577
+        ],
+        "start_rotation": [
+          0,
+          0.9604529244514398,
+          0,
+          -0.27844241758876626
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::83",
+        "goal_position": [
+          2.5075888633728027,
+          0.17669875919818878,
+          -0.8178122043609619
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "88",
+        "start_position": [
+          2.6182916164398193,
+          0.17669875919818878,
+          -0.6631797552108765
+        ],
+        "start_rotation": [
+          0,
+          0.02918657759294085,
+          0,
+          0.9995739810981532
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::88",
+        "goal_position": [
+          1.2563624382019043,
+          0.17669875919818878,
+          -0.047680921852588654
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "86",
+        "start_position": [
+          0.889080822467804,
+          0.17669875919818878,
+          1.5959912538528442
+        ],
+        "start_rotation": [
+          0,
+          0.9998262705214477,
+          0,
+          0.01863944138575125
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::86",
+        "goal_position": [
+          1.339582085609436,
+          0.17669875919818878,
+          0.1304645836353302
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "16",
+        "start_position": [
+          2.56632924079895,
+          0.17669875919818878,
+          -1.3700555562973022
+        ],
+        "start_rotation": [
+          0,
+          0.9258630851926237,
+          0,
+          -0.3778591635485322
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::16",
+        "goal_position": [
+          1.7031996250152588,
+          0.17669875919818878,
+          0.7343558669090271
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "58",
+        "start_position": [
+          2.67165207862854,
+          0.17669875919818878,
+          -0.858574628829956
+        ],
+        "start_rotation": [
+          0,
+          0.9806831239215291,
+          0,
+          -0.19560319643479923
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::58",
+        "goal_position": [
+          0.904678225517273,
+          0.17669875919818878,
+          0.45447859168052673
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "81",
+        "start_position": [
+          2.860454797744751,
+          0.17669875919818878,
+          1.389782190322876
+        ],
+        "start_rotation": [
+          0,
+          0.44305141341361903,
+          0,
+          0.8964962047171167
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::81",
+        "goal_position": [
+          1.9341957569122314,
+          0.17669875919818878,
+          0.82081139087677
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "34",
+        "start_position": [
+          1.00492525100708,
+          0.17669875919818878,
+          0.48852619528770447
+        ],
+        "start_rotation": [
+          0,
+          0.866228495854136,
+          0,
+          0.49964806911493326
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::34",
+        "goal_position": [
+          2.5320589542388916,
+          0.17669875919818878,
+          0.7016569375991821
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "107",
+        "start_position": [
+          1.4312011003494263,
+          0.17669875919818878,
+          1.305302381515503
+        ],
+        "start_rotation": [
+          0,
+          0.9904549514722578,
+          0,
+          -0.1378368205672468
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::107",
+        "goal_position": [
+          2.181868076324463,
+          0.17669875919818878,
+          0.41349706053733826
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "109",
+        "start_position": [
+          3.9631900787353516,
+          0.17669875919818878,
+          1.5410218238830566
+        ],
+        "start_rotation": [
+          0,
+          0.9754824160155955,
+          0,
+          -0.22007738649024508
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::109",
+        "goal_position": [
+          1.708833932876587,
+          0.17669875919818878,
+          1.3049302101135254
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "114",
+        "start_position": [
+          1.728604793548584,
+          0.17669875919818878,
+          1.553828477859497
+        ],
+        "start_rotation": [
+          0,
+          0.941059596668426,
+          0,
+          -0.33824079517151595
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::114",
+        "goal_position": [
+          3.2499382495880127,
+          0.17669875919818878,
+          0.8086491823196411
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "100",
+        "start_position": [
+          4.057300567626953,
+          0.17669875919818878,
+          -1.3108880519866943
+        ],
+        "start_rotation": [
+          0,
+          0.3954460947483948,
+          0,
+          -0.918489186734522
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::100",
+        "goal_position": [
+          2.9167733192443848,
+          0.17669875919818878,
+          1.163669228553772
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "66",
+        "start_position": [
+          2.5480964183807373,
+          0.17669875919818878,
+          -1.3853816986083984
+        ],
+        "start_rotation": [
+          0,
+          0.831157725235609,
+          0,
+          0.5560367216121321
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::66",
+        "goal_position": [
+          1.6425840854644775,
+          0.17669875919818878,
+          1.0791873931884766
+        ]
+      }
+    ],
+    "followup_c": [
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "73",
+        "start_position": [
+          -7.338531494140625,
+          0.30751538276672363,
+          16.489696502685547
+        ],
+        "start_rotation": [
+          0,
+          0.3990255997678584,
+          0,
+          -0.9169397857710728
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::73",
+        "goal_position": [
+          -3.334056854248047,
+          0.13708573579788208,
+          10.628646850585938
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "94",
+        "start_position": [
+          -5.774258136749268,
+          0.00991860032081604,
+          24.243202209472656
+        ],
+        "start_rotation": [
+          0,
+          0.27083303781241735,
+          0,
+          0.962626337489941
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::94",
+        "goal_position": [
+          -5.386171817779541,
+          0.1616107076406479,
+          19.69091033935547
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "13",
+        "start_position": [
+          -0.8383581638336182,
+          0.26407843828201294,
+          24.213287353515625
+        ],
+        "start_rotation": [
+          0,
+          0.9445888608381493,
+          0,
+          0.3282558209392292
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::13",
+        "goal_position": [
+          3.5370819568634033,
+          0.00991860032081604,
+          21.83821678161621
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "35",
+        "start_position": [
+          -0.5341328382492065,
+          0.20891675353050232,
+          12.691041946411133
+        ],
+        "start_rotation": [
+          0,
+          0.9835403907317773,
+          0,
+          0.1806884052704622
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::35",
+        "goal_position": [
+          -0.3312147855758667,
+          0.058377012610435486,
+          21.729978561401367
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "60",
+        "start_position": [
+          -7.222257614135742,
+          0.20991860330104828,
+          16.627140045166016
+        ],
+        "start_rotation": [
+          0,
+          0.4685483211905903,
+          0,
+          0.8834378703165715
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::60",
+        "goal_position": [
+          2.329498767852783,
+          0.14613214135169983,
+          20.45713233947754
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "131",
+        "start_position": [
+          -2.58150577545166,
+          0.2089700847864151,
+          13.245711326599121
+        ],
+        "start_rotation": [
+          0,
+          0.9960297939570159,
+          0,
+          -0.08902050072845374
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::131",
+        "goal_position": [
+          2.7492899894714355,
+          0.0948936864733696,
+          17.50088882446289
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "6",
+        "start_position": [
+          0.10885883867740631,
+          0.00991860032081604,
+          4.1559157371521
+        ],
+        "start_rotation": [
+          0,
+          0.9699623204200934,
+          0,
+          0.24325520953366625
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::6",
+        "goal_position": [
+          -2.026472806930542,
+          0.10749310255050659,
+          19.844621658325195
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "117",
+        "start_position": [
+          -1.8939135074615479,
+          0.01729237660765648,
+          6.303778171539307
+        ],
+        "start_rotation": [
+          0,
+          0.9875092606971799,
+          0,
+          -0.1575609724433974
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::117",
+        "goal_position": [
+          3.3225717544555664,
+          0.1349475234746933,
+          7.41934871673584
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "92",
+        "start_position": [
+          -6.132145881652832,
+          0.05258661508560181,
+          24.10884666442871
+        ],
+        "start_rotation": [
+          0,
+          0.4534599974323852,
+          0,
+          0.8912766297444477
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::92",
+        "goal_position": [
+          -6.754399299621582,
+          0.20055028796195984,
+          11.008855819702148
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "64",
+        "start_position": [
+          -5.465338230133057,
+          0.15031446516513824,
+          19.67053985595703
+        ],
+        "start_rotation": [
+          0,
+          0.45824061106647873,
+          0,
+          -0.8888281849544489
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::64",
+        "goal_position": [
+          -2.9066002368927,
+          0.15258726477622986,
+          11.189990997314453
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "145",
+        "start_position": [
+          -3.9219319820404053,
+          0.20991861820220947,
+          14.78487491607666
+        ],
+        "start_rotation": [
+          0,
+          0.997642892737985,
+          0,
+          -0.06861966605416671
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::145",
+        "goal_position": [
+          -6.952486515045166,
+          0.05153471603989601,
+          22.121726989746094
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "119",
+        "start_position": [
+          -5.376481056213379,
+          0.15409496426582336,
+          10.411033630371094
+        ],
+        "start_rotation": [
+          0,
+          0.8214738626885616,
+          0,
+          -0.5702461687021968
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::119",
+        "goal_position": [
+          -6.874727725982666,
+          0.22690562903881073,
+          22.839488983154297
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "42",
+        "start_position": [
+          5.857285499572754,
+          0.00991860032081604,
+          22.970558166503906
+        ],
+        "start_rotation": [
+          0,
+          0.1341227509094308,
+          0,
+          0.9909647257538922
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::42",
+        "goal_position": [
+          -4.045933723449707,
+          0.20991861820220947,
+          13.748953819274902
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "53",
+        "start_position": [
+          -5.176150321960449,
+          0.00991860032081604,
+          24.276456832885742
+        ],
+        "start_rotation": [
+          0,
+          0.8777433412092531,
+          0,
+          0.4791311166714355
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::53",
+        "goal_position": [
+          -6.482943058013916,
+          0.20991861820220947,
+          14.418293952941895
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "55",
+        "start_position": [
+          4.518003940582275,
+          0.00991860032081604,
+          20.426759719848633
+        ],
+        "start_rotation": [
+          0,
+          0.19959984594416785,
+          0,
+          -0.9798774931077172
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::55",
+        "goal_position": [
+          2.1073248386383057,
+          0.1830751597881317,
+          16.135986328125
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "80",
+        "start_position": [
+          -2.2088565826416016,
+          0.2561955451965332,
+          16.015317916870117
+        ],
+        "start_rotation": [
+          0,
+          0.08839618055009006,
+          0,
+          -0.996085395568149
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::80",
+        "goal_position": [
+          6.180022239685059,
+          0.20991861820220947,
+          8.839447975158691
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "11",
+        "start_position": [
+          -7.202364921569824,
+          0.20991861820220947,
+          16.42466163635254
+        ],
+        "start_rotation": [
+          0,
+          0.9996694324214229,
+          0,
+          -0.025710423610476273
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::11",
+        "goal_position": [
+          2.431267738342285,
+          0.14278781414031982,
+          20.545576095581055
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "128",
+        "start_position": [
+          -4.473581790924072,
+          0.00991860032081604,
+          22.587980270385742
+        ],
+        "start_rotation": [
+          0,
+          0.31775061467147764,
+          0,
+          -0.9481743230418646
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::128",
+        "goal_position": [
+          4.521999359130859,
+          0.02292783558368683,
+          23.326892852783203
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "139",
+        "start_position": [
+          -0.6803832054138184,
+          0.2045924812555313,
+          24.230098724365234
+        ],
+        "start_rotation": [
+          0,
+          0.9948066381653159,
+          0,
+          0.10178287018070466
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::139",
+        "goal_position": [
+          -5.022272109985352,
+          0.015588050708174706,
+          6.945391654968262
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "123",
+        "start_position": [
+          6.420253276824951,
+          0.20991861820220947,
+          8.929035186767578
+        ],
+        "start_rotation": [
+          0,
+          0.46285357272944944,
+          0,
+          0.8864347523713092
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::123",
+        "goal_position": [
+          -6.772865295410156,
+          0.06901787221431732,
+          8.564249038696289
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "97",
+        "start_position": [
+          4.14918327331543,
+          0.16435126960277557,
+          7.513308048248291
+        ],
+        "start_rotation": [
+          0,
+          0.8844451534706019,
+          0,
+          0.466644158328767
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::97",
+        "goal_position": [
+          5.829521179199219,
+          0.00991860032081604,
+          20.888736724853516
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "61",
+        "start_position": [
+          1.1493310928344727,
+          0.18845593929290771,
+          19.745582580566406
+        ],
+        "start_rotation": [
+          0,
+          0.4305062246173234,
+          0,
+          -0.9025876082496029
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::61",
+        "goal_position": [
+          -2.5850682258605957,
+          0.22500348091125488,
+          17.695335388183594
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "5",
+        "start_position": [
+          -1.1805641651153564,
+          0.012323775328695774,
+          22.649377822875977
+        ],
+        "start_rotation": [
+          0,
+          0.28864116196772027,
+          0,
+          -0.9574373502312954
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::5",
+        "goal_position": [
+          -5.396507263183594,
+          0.06606307625770569,
+          8.113286972045898
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "106",
+        "start_position": [
+          7.068053722381592,
+          0.20991861820220947,
+          7.943644046783447
+        ],
+        "start_rotation": [
+          0,
+          0.9990007833452289,
+          0,
+          0.04469267138602267
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::106",
+        "goal_position": [
+          -1.7263575792312622,
+          0.20991861820220947,
+          15.323962211608887
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "episode_id": "146",
+        "start_position": [
+          4.040572166442871,
+          0.20342716574668884,
+          16.186355590820312
+        ],
+        "start_rotation": [
+          0,
+          0.9775449808813431,
+          0,
+          -0.21072686196518592
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::146",
+        "goal_position": [
+          -4.088031768798828,
+          0.14717340469360352,
+          11.005672454833984
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "40",
+        "start_position": [
+          1.4679386615753174,
+          0.17669875919818878,
+          1.3305939435958862
+        ],
+        "start_rotation": [
+          0,
+          0.2653218275851545,
+          0,
+          0.9641599077989468
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::40",
+        "goal_position": [
+          4.142003059387207,
+          0.17669875919818878,
+          1.5147864818572998
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "97",
+        "start_position": [
+          3.838216543197632,
+          0.17669875919818878,
+          1.5527760982513428
+        ],
+        "start_rotation": [
+          0,
+          0.5235468827080801,
+          0,
+          0.851996867134294
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::97",
+        "goal_position": [
+          3.9769577980041504,
+          0.17669875919818878,
+          -1.1616584062576294
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "29",
+        "start_position": [
+          0.920775294303894,
+          0.17669875919818878,
+          -0.10662335902452469
+        ],
+        "start_rotation": [
+          0,
+          0.1206371097363826,
+          0,
+          0.9926966745962494
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::29",
+        "goal_position": [
+          2.8206028938293457,
+          0.17669875919818878,
+          -0.9710378646850586
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "54",
+        "start_position": [
+          2.7079830169677734,
+          0.17669875919818878,
+          1.5782153606414795
+        ],
+        "start_rotation": [
+          0,
+          0.9951071180708434,
+          0,
+          0.09880194109804029
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::54",
+        "goal_position": [
+          3.8452494144439697,
+          0.17669875919818878,
+          0.02105426788330078
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "42",
+        "start_position": [
+          1.806118369102478,
+          0.17669875919818878,
+          -0.057667143642902374
+        ],
+        "start_rotation": [
+          0,
+          0.06314527401409849,
+          0,
+          0.9980043458671332
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::42",
+        "goal_position": [
+          2.9251182079315186,
+          0.17669875919818878,
+          -1.1925328969955444
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "103",
+        "start_position": [
+          2.7059261798858643,
+          0.17669875919818878,
+          1.507470726966858
+        ],
+        "start_rotation": [
+          0,
+          0.7048819721605836,
+          0,
+          0.7093246120944954
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::103",
+        "goal_position": [
+          1.6370056867599487,
+          0.17669875919818878,
+          1.2742202281951904
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "117",
+        "start_position": [
+          1.239181637763977,
+          0.17669875919818878,
+          0.12790536880493164
+        ],
+        "start_rotation": [
+          0,
+          0.9485581494920691,
+          0,
+          0.31660296434522145
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::117",
+        "goal_position": [
+          2.9238171577453613,
+          0.17669875919818878,
+          -1.0922772884368896
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "17",
+        "start_position": [
+          3.582071304321289,
+          0.17669875919818878,
+          -0.5963584780693054
+        ],
+        "start_rotation": [
+          0,
+          0.3963108231586304,
+          0,
+          0.9181164040835611
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::17",
+        "goal_position": [
+          4.119537353515625,
+          0.17669875919818878,
+          0.8148823380470276
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "125",
+        "start_position": [
+          1.8290445804595947,
+          0.17669875919818878,
+          -0.030950598418712616
+        ],
+        "start_rotation": [
+          0,
+          0.8884345639081808,
+          0,
+          -0.459003295906773
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::125",
+        "goal_position": [
+          3.147171974182129,
+          0.17669875919818878,
+          -0.8695877194404602
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "149",
+        "start_position": [
+          1.325164556503296,
+          0.17669875919818878,
+          0.1010531336069107
+        ],
+        "start_rotation": [
+          0,
+          0.9536967283873133,
+          0,
+          -0.30076992912080674
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::149",
+        "goal_position": [
+          3.849531650543213,
+          0.17669875919818878,
+          -1.2258617877960205
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "65",
+        "start_position": [
+          2.6283650398254395,
+          0.17669875919818878,
+          -0.8614559173583984
+        ],
+        "start_rotation": [
+          0,
+          0.304641048942817,
+          0,
+          -0.9524672337141158
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::65",
+        "goal_position": [
+          1.5665534734725952,
+          0.17669875919818878,
+          0.22307050228118896
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "61",
+        "start_position": [
+          3.4248547554016113,
+          0.17669875919818878,
+          -0.7583547830581665
+        ],
+        "start_rotation": [
+          0,
+          0.27987706546615426,
+          0,
+          -0.9600358473651148
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::61",
+        "goal_position": [
+          1.3046352863311768,
+          0.17669875919818878,
+          -0.08072743564844131
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "21",
+        "start_position": [
+          3.389007806777954,
+          0.17669875919818878,
+          1.2901674509048462
+        ],
+        "start_rotation": [
+          0,
+          0.9873758323198865,
+          0,
+          0.1583949675671908
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::21",
+        "goal_position": [
+          2.4932873249053955,
+          0.17669875919818878,
+          0.5400900840759277
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "112",
+        "start_position": [
+          2.111710548400879,
+          0.17669875919818878,
+          -0.04470844194293022
+        ],
+        "start_rotation": [
+          0,
+          0.9957029015897076,
+          0,
+          -0.09260524696709645
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::112",
+        "goal_position": [
+          4.1372809410095215,
+          0.17669875919818878,
+          0.9188733696937561
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "69",
+        "start_position": [
+          1.6849051713943481,
+          0.17669875919818878,
+          0.7004550695419312
+        ],
+        "start_rotation": [
+          0,
+          0.9537563314457171,
+          0,
+          -0.30058087135945183
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::69",
+        "goal_position": [
+          3.321497917175293,
+          0.17669875919818878,
+          1.2300585508346558
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "1",
+        "start_position": [
+          1.194701075553894,
+          0.17669875919818878,
+          0.2635977566242218
+        ],
+        "start_rotation": [
+          0,
+          0.809996422675069,
+          0,
+          -0.5864348175659345
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::1",
+        "goal_position": [
+          2.6943559646606445,
+          0.17669875919818878,
+          -1.2291964292526245
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "72",
+        "start_position": [
+          3.087731122970581,
+          0.17669875919818878,
+          0.579392671585083
+        ],
+        "start_rotation": [
+          0,
+          0.9954876832200403,
+          0,
+          0.09489084548678334
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::72",
+        "goal_position": [
+          2.275383472442627,
+          0.17669875919818878,
+          -0.026823118329048157
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "74",
+        "start_position": [
+          1.9727447032928467,
+          0.17669875919818878,
+          0.59529048204422
+        ],
+        "start_rotation": [
+          0,
+          0.7490318964027852,
+          0,
+          0.662533937373209
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::74",
+        "goal_position": [
+          2.8997039794921875,
+          0.17669875919818878,
+          -0.023330137133598328
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "145",
+        "start_position": [
+          2.9354746341705322,
+          0.17669875919818878,
+          -1.4318379163742065
+        ],
+        "start_rotation": [
+          0,
+          0.6472197193484986,
+          0,
+          -0.7623035057550573
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::145",
+        "goal_position": [
+          0.9827571511268616,
+          0.17669875919818878,
+          -0.10672005265951157
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "121",
+        "start_position": [
+          2.410900115966797,
+          0.17669875919818878,
+          0.8841304183006287
+        ],
+        "start_rotation": [
+          0,
+          0.22287945497658224,
+          0,
+          0.9748460127370587
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::121",
+        "goal_position": [
+          3.692901611328125,
+          0.17669875919818878,
+          1.1577136516571045
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "10",
+        "start_position": [
+          3.036545753479004,
+          0.17669875919818878,
+          1.1335475444793701
+        ],
+        "start_rotation": [
+          0,
+          0.1631056501371365,
+          0,
+          0.9866086087670947
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::10",
+        "goal_position": [
+          2.009533405303955,
+          0.17669875919818878,
+          0.4466080367565155
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "144",
+        "start_position": [
+          2.524662494659424,
+          0.17669875919818878,
+          1.3500893115997314
+        ],
+        "start_rotation": [
+          0,
+          0.1646736557829715,
+          0,
+          -0.986348106446741
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::144",
+        "goal_position": [
+          1.2609859704971313,
+          0.17669875919818878,
+          0.6487425565719604
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "49",
+        "start_position": [
+          3.1667771339416504,
+          0.17669875919818878,
+          -1.4404857158660889
+        ],
+        "start_rotation": [
+          0,
+          0.39913403530663194,
+          0,
+          -0.9168925901433844
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::49",
+        "goal_position": [
+          3.1822800636291504,
+          0.17669875919818878,
+          1.4112905263900757
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "85",
+        "start_position": [
+          3.9821646213531494,
+          0.17669875919818878,
+          1.477700114250183
+        ],
+        "start_rotation": [
+          0,
+          0.6620822223097211,
+          0,
+          -0.7494312049157154
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::85",
+        "goal_position": [
+          3.742490768432617,
+          0.17669875919818878,
+          -1.0417494773864746
+        ]
+      },
+      {
+        "scene_id": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb",
+        "episode_id": "47",
+        "start_position": [
+          1.727528691291809,
+          0.17669875919818878,
+          0.3208632469177246
+        ],
+        "start_rotation": [
+          0,
+          0.6913555763997731,
+          0,
+          -0.7225146828825956
+        ],
+        "key": "data/scene_datasets/habitat-test-scenes/van-gogh-room.glb::47",
+        "goal_position": [
+          2.6043081283569336,
+          0.17669875919818878,
+          -1.2951154708862305
+        ]
+      }
+    ]
+  },
+  "seed": 20261118,
+  "primary_comparison": "progress minus original recovery on follow-up episodes",
+  "selection": "One fixed rule, development checked before follow-up. Report all outcomes.",
+  "rule": "Three forward displacements <=1 mm, or six individually slow forwards (<3 cm) with net displacement <3 cm.",
+  "uncertainty": "Paired bootstrap by fixed set, 5000 draws, seed 20261118. Same two scenes."
+}

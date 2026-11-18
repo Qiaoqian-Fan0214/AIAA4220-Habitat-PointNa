@@ -28,6 +28,7 @@ from habitat.config.default_structured_configs import CollisionsMeasurementConfi
 from habitat.tasks.nav.shortest_path_follower import ShortestPathFollower
 from omegaconf import OmegaConf
 
+from pointnav.progress_recovery import ProgressRecovery
 from pointnav.controllers import ACTION_NAMES, ControllerConfig, make_controller, inferred_translation
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,6 +175,8 @@ def run(args):
                 "policy_source_sha256": sha(ROOT / "src/pointnav/controllers.py"),
                 "evaluator_source_sha256": sha(__file__), "n": len(requested),
                 "gpu_device_id": int(os.environ.get("HABITAT_GPU_ID", "2"))}
+    if args.method == "progress":
+        metadata["extension_source_sha256"] = sha(ROOT / "src/pointnav/progress_recovery.py")
     write_json(target.with_suffix(".metadata.json"), metadata)
     t0 = time.monotonic()
     with ExitStack() as env_stack, target.open("w", newline="") as out:
@@ -199,8 +202,12 @@ def run(args):
             ep = env.current_episode
             if key(ep) != key(expected):
                 raise AssertionError(f"Episode order mismatch {key(ep)} != {key(expected)}")
-            ctrl = None if args.method == "oracle" else make_controller(
-                "recovery_no_commit" if args.method == "ablation" else args.method, ctrl_cfg)
+            if args.method == "progress":
+                ctrl = ProgressRecovery(ctrl_cfg)
+            elif args.method == "oracle":
+                ctrl = None
+            else:
+                ctrl = make_controller("recovery_no_commit" if args.method == "ablation" else args.method, ctrl_cfg)
             oracle = ShortestPathFollower(env.sim, 0.2, False, stop_on_error=False) if args.method == "oracle" else None
             metrics = env.get_metrics()
             shortest = float(metrics["distance_to_goal"])
@@ -296,7 +303,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["prepare", "run"])
     parser.add_argument("--manifest", default="configs/episode_lists.json")
-    parser.add_argument("--method", default="baseline", choices=["baseline", "recovery", "oracle", "ablation"])
+    parser.add_argument("--method", default="baseline", choices=["baseline", "recovery", "oracle", "ablation", "progress"])
     parser.add_argument("--controller-config")
     parser.add_argument("--splits", default="test_a,test_b,test_c")
     parser.add_argument("--output", default="results/baseline.csv")
