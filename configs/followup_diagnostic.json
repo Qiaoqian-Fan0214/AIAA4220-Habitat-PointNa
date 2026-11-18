@@ -1,0 +1,128 @@
+{
+  "seed": 20261112,
+  "available_test_episodes": 300,
+  "source_config": "benchmark/nav/pointnav/pointnav_habitat_test.yaml",
+  "source_data": {
+    "train": {
+      "path": "data/datasets/pointnav/habitat-test-scenes/v1/train/train.json.gz",
+      "sha256": "038402d588ddc37140e9b4cdae6fcf30371729f8ea75e45bb366b1df9ff5fc89"
+    },
+    "test": {
+      "path": "data/datasets/pointnav/habitat-test-scenes/v1/test/test.json.gz",
+      "sha256": "9c43a094bd7bb7c5bfd4a56b5be049a04e0b78df51367938fd21d07e021d2572"
+    }
+  },
+  "source_splits": {
+    "known_failures": "test"
+  },
+  "sets": {
+    "known_failures": [
+      {
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::104",
+        "episode_id": "104",
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "start_position": [
+          -4.863165855407715,
+          0.00991860032081604,
+          24.2000732421875
+        ],
+        "start_rotation": [
+          0,
+          0.6455547575786281,
+          0,
+          -0.7637139876731333
+        ],
+        "goal_position": [
+          -7.904999732971191,
+          0.20991861820220947,
+          9.385018348693848
+        ]
+      },
+      {
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::34",
+        "episode_id": "34",
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "start_position": [
+          -3.920799732208252,
+          0.34694916009902954,
+          17.06429672241211
+        ],
+        "start_rotation": [
+          0,
+          0.8467277481887114,
+          0,
+          0.5320264283353545
+        ],
+        "goal_position": [
+          4.428603172302246,
+          0.00991860032081604,
+          23.943519592285156
+        ]
+      },
+      {
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::71",
+        "episode_id": "71",
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "start_position": [
+          -5.3720598220825195,
+          0.00991860032081604,
+          24.42680549621582
+        ],
+        "start_rotation": [
+          0,
+          0.17412111236635966,
+          0,
+          0.9847242447651533
+        ],
+        "goal_position": [
+          -5.670771598815918,
+          0.1252923309803009,
+          9.428779602050781
+        ]
+      },
+      {
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::142",
+        "episode_id": "142",
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "start_position": [
+          0.801725447177887,
+          0.231633722782135,
+          23.951833724975586
+        ],
+        "start_rotation": [
+          0,
+          0.09409054944662698,
+          0,
+          -0.9955636436234662
+        ],
+        "goal_position": [
+          -4.433549880981445,
+          0.031697507947683334,
+          21.48778533935547
+        ]
+      },
+      {
+        "key": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb::101",
+        "episode_id": "101",
+        "scene_id": "data/scene_datasets/habitat-test-scenes/skokloster-castle.glb",
+        "start_position": [
+          6.462795257568359,
+          0.00991860032081604,
+          23.107831954956055
+        ],
+        "start_rotation": [
+          0,
+          0.044722733047602756,
+          0,
+          0.9989994380122308
+        ],
+        "goal_position": [
+          -1.932055115699768,
+          0.026010483503341675,
+          21.997268676757812
+        ]
+      }
+    ]
+  },
+  "scope": "Post-hoc diagnostic on all five original recovery failures; excluded from fresh follow-up."
+}

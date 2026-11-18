@@ -8,7 +8,7 @@ const ROOT = path.dirname(HERE);
 const WORKSPACE = '/Users/leyiwu/Documents/Codex/2026-11-12/ni';
 const OUT = path.join(WORKSPACE, 'outputs/habitat_project');
 const TMP = path.join(HERE, 'build');
-const SKILL = '/Users/leyiwu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1104.22356/skills/presentations';
+const SKILL = '/Users/leyiwu/.codex/plugins/cache/openai-primary-runtime/presentations/26.1112.11011/skills/presentations';
 const PYTHON = '/Users/leyiwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3';
 process.env.RUNTIME_NODE_MODULES='/Users/leyiwu/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules';
 const { finalizePresentation, resolvePresentationFont, applyPresentationChartFont } = await import(pathToFileURL(path.join(SKILL, 'container_tools/artifact_tool_utils.mjs')));
@@ -97,9 +97,10 @@ async function image(s,file,x,y,w,h){
  text(s,d.failure_case_sentence,70,556,1130,100,25);
 }
 {
- const s=slide('Conclusion and scope','建议 35 秒。用实际数字总结主要发现。再次限定为当前固定测试场景，不声称未知建筑或真实机器人的性能。三位同学可以分别负责 1–3、4–6、7–10 页，但每个人都要理解完整项目。');
- text(s,d.deck_result_sentence,70,155,1130,120,36,C.accent,true);
- lines(s,[d.ablation_slide_sentence,'Local recovery remains incomplete in difficult layouts','Episode-level intervals do not establish unseen-scene generalization','Code, raw episodes, configurations and videos support reproduction'],70,310,1130,27,80);
+ const s=slide('Recovery rescued 36 tasks and lost two','建议 35 秒。逐个配对，36 个原本失败的任务获救，2 个退步，净增 34 个。两种都成功的 109 个任务里 SPL 略降，说明总提升主要来自到达率。仅限这两个场景。');
+ table(s,['Outcome on the same start and goal','Tasks'],d.outcome_rows,70,140,1120,325,[850,270],26);
+ text(s,'On the 109 shared successes, mean SPL went from 0.982 to 0.956.',70,487,1140,66,27,C.ink,true);
+ text(s,'The main gain came from reaching more goals in these two scenes.',70,568,1140,62,26,C.accent,true);
 }
 {
  const s=slide('Appendix  Per-set results and reproducibility','备用页。三组是固定的不重叠 episode 集合，不是训练随机种子。引用：Habitat-Lab quickstart and stable source; Anderson et al., On Evaluation of Embodied Navigation Agents, arXiv:1807.06757; course handbook.\nAI disclosure: OpenAI Codex assisted implementation, debugging, execution, analysis and drafting. Students must verify the work and complete their contribution declaration.\n'+d.references.join('\n'));
@@ -108,6 +109,13 @@ async function image(s,file,x,y,w,h){
  text(s,'Substantial AI assistance is disclosed in the report appendix.',70,590,1130,55,24,C.muted);
 }
 
+{
+ const s=slide('Appendix  Testing a slower stall trigger','备用页。已知失败案例 142 用新规则 52 步到达，另外四个原失败任务仍超时。换到同两场景另 150 个未用任务，原恢复 142 成功，新规则 140 成功，SPL 差区间跨零，仍保留原恢复为主方案。');
+ text(s,'150 fresh episodes in the same two scenes',70,125,1130,55,28,C.accent,true);
+ table(s,['Policy','Goals reached','Mean SPL','Collisions','Actions'],d.followup_rows,70,205,1140,225,[300,220,180,220,220],24);
+ text(s,d.followup_effect,70,451,1130,65,26);
+ text(s,'The longer check fixed case 142 in a diagnostic replay. On fresh episodes it lost two successes and raised collisions.',70,537,1130,100,26,C.ink,true);
+}
 for (const [i,s] of presentation.slides.items.entries()){
   const blob=await presentation.export({slide:s,format:'png',scale:1});
   await fs.writeFile(path.join(TMP,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await blob.arrayBuffer()));

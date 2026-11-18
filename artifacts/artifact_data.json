@@ -209,5 +209,48 @@
   "success_case_sentence": "Episodes 14 and 29 each need one recovery. The baseline times out in both. These post-hoc examples explain the mechanism; all 150 tasks determine performance.",
   "failure_case_sentence": "Episode 142 misclassifies slow sliding as a stall. Episode 71 repeats local detours without reaching a viable route. Both exhaust 500 actions after 20 recoveries.",
   "ablation_slide_sentence": "No-commitment ablation SPL: 0.698; full recovery: 0.867",
-  "reproducibility_slide": "Python 3.9.23; Habitat-Sim/Lab 0.3.3. Both primary policies rerun on all 50 test_a episodes: 10 metrics agree within 1e-8. Raw results and source hashes are retained."
+  "reproducibility_slide": "Python 3.9.23; Habitat-Sim/Lab 0.3.3. Both primary policies rerun on all 50 test_a episodes: 10 metrics agree within 1e-8. Raw results and source hashes are retained.",
+  "outcome_rows": [
+    [
+      "Only recovery reached the goal",
+      "36"
+    ],
+    [
+      "Only baseline reached the goal",
+      "2"
+    ],
+    [
+      "Both reached the goal",
+      "109"
+    ],
+    [
+      "Both timed out",
+      "3"
+    ]
+  ],
+  "paired_tradeoff": "Recovery rescued 36 tasks and lost 2. On the 109 tasks both policies completed, mean SPL fell from 0.982 to 0.956. On the rescued tasks, actions fell from 500 to 97 on average. These descriptive groups explain the overall gain in goal completion.",
+  "followup_rows": [
+    [
+      "Reactive baseline",
+      "113/150",
+      "0.743",
+      "124.6",
+      "150.5"
+    ],
+    [
+      "Original recovery",
+      "142/150",
+      "0.870",
+      "14.1",
+      "73.9"
+    ],
+    [
+      "Six-step check",
+      "140/150",
+      "0.882",
+      "24.2",
+      "79.2"
+    ]
+  ],
+  "followup_effect": "Mean SPL difference +0.013 (paired 95% CI -0.007 to +0.033)."
 }

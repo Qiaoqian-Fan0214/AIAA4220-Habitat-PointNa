@@ -95,6 +95,16 @@ def main():
       'ablation_slide_sentence':f"No-commitment ablation SPL: {a['spl_mean']:.3f}; full recovery: {r['spl_mean']:.3f}",
       'reproducibility_slide':context['reproducibility_slide']
     }
+    extra=json.loads((ROOT/'results/followup/summary.json').read_text())
+    pairs=extra['original_outcomes']
+    both=pairs['1_to_1']
+    rescued=pairs['0_to_1']
+    out['outcome_rows']=[[label,str(pairs[key]['n'])] for key,label in [('0_to_1','Only recovery reached the goal'),('1_to_0','Only baseline reached the goal'),('1_to_1','Both reached the goal'),('0_to_0','Both timed out')]]
+    out['paired_tradeoff']=(f"Recovery rescued {rescued['n']} tasks and lost {pairs['1_to_0']['n']}. On the {both['n']} tasks both policies completed, mean SPL fell from {both['left']['spl']:.3f} to {both['right']['spl']:.3f}. On the rescued tasks, actions fell from {rescued['left']['action_count']:.0f} to {rescued['right']['action_count']:.0f} on average. These descriptive groups explain the overall gain in goal completion.")
+    follow=extra['followup_means']
+    out['followup_rows']=[[label,f"{round(150*follow[m]['success'])}/150",f"{follow[m]['spl']:.3f}",f"{follow[m]['collisions']:.1f}",f"{follow[m]['action_count']:.1f}"] for m,label in [('baseline','Reactive baseline'),('recovery','Original recovery'),('progress','Six-step check')]]
+    change=extra['followup_progress_minus_original']['paired']['spl']
+    out['followup_effect']=f"Mean SPL difference {change['delta']:+.3f} (paired 95% CI {change['ci95'][0]:+.3f} to {change['ci95'][1]:+.3f})."
     (ART/'artifact_data.json').write_text(json.dumps(out,indent=2,ensure_ascii=False)+'\n')
     print(ART/'artifact_data.json')
 

@@ -1,64 +1,39 @@
 {
-  "completed_date": "2026-11-13",
-  "report": {
-    "total_pages": 6,
-    "main_pages": 5,
-    "references_and_appendix_pages": 1,
-    "visually_inspected_pages": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6
-    ]
-  },
-  "slides": {
-    "total_pages": 11,
-    "core_slides": 10,
-    "appendix_slides": 1,
-    "chinese_notes": 11,
-    "visually_inspected_pdf_pages": [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      7,
-      8,
-      9,
-      10,
-      11
-    ],
-    "font": "Arial",
-    "package_layout_chart_validation_passed": true,
-    "native_powerpoint_application_opened": false
-  },
+  "date": "2026-11-18",
+  "report_main_pages": 6,
+  "report_total_pages": 7,
+  "slides": 12,
+  "core_slides": 10,
+  "chinese_notes": 12,
+  "video_seconds": 56,
+  "video_frames": 1344,
+  "subtitles": "mov_text zho",
+  "checks": "Inspected rendered document/slide sheets and video at four trigger freezes. Verified original test archive identical locally. Cross-checked all 485 additional CSV rows against trace identity, length, SPL and success. Opened PDFs and checked 12 Chinese notes and PPTX package. Native PowerPoint not used.",
+  "frozen_followup_commit": "19939f0f82db5b5eef305dc51436be97fe58e83c",
   "files": {
     "report.docx": {
-      "bytes": 343031,
-      "sha256": "0e4470b5c4721d7296ef7e81fb6787882f6092df1be40f86a0129647195a8f2e"
+      "bytes": 344301,
+      "sha256": "5be4393f7fa9907d738f2a3ad7cceb33276f7f83a09084b8e730ddc18b7505ef"
     },
     "report.pdf": {
-      "bytes": 466562,
-      "sha256": "09aea2dadd31bc4aec85c7d92a5e96d56f8ec1aaa03adb0e3c3570a89a6d1c5b"
+      "bytes": 482644,
+      "sha256": "6d61c8965f668aa6428721773cb5bc23f4066808732acefd0ea6e17cb84dc0a5"
     },
     "slides.pptx": {
-      "bytes": 297017,
-      "sha256": "c4d46dfea7c935e3a0b00d85a07360becc7988d71f76250e39a263c72ea7cf92"
+      "bytes": 301063,
+      "sha256": "30f4513025a17f8be9b7db53e52f977c5952b52b1b5c0c75f9c5047907d3a45d"
     },
     "slides.pdf": {
-      "bytes": 434322,
-      "sha256": "aae4404a0c41c9d992ca3d6a7f91c81e4c0821bb19fbef8f89e4b7017bc5fceb"
+      "bytes": 457216,
+      "sha256": "6074d81072ac18fddb88e22b73d21a8fef7130e6ba1e6e4d9b38561c962b042c"
+    },
+    "demo.mp4": {
+      "bytes": 21290918,
+      "sha256": "dd84e6b7e4df262c05acd3fed2bb64f0fe81b0c017c23e9cc8831fbd113c2970"
+    },
+    "demo.zh.srt": {
+      "bytes": 1506,
+      "sha256": "3e5476b78d0991157f64c07f50fb95a8e803c71d6984cf16d830f11abc1d0415"
     }
-  },
-  "notes": [
-    "Used actual 600-row test analysis with 150 paired episodes per method.",
-    "Rebuilt after final trajectory tick and quantitative figure corrections.",
-    "Six report page images and eleven final slide PDF page images individually inspected.",
-    "Native editable tables and two native charts with embedded data workbooks retained.",
-    "Slide charts use means rounded to one decimal, matching displayed values; raw results remain full precision.",
-    "Human identities and contributions remain to be supplied honestly by the team."
-  ]
+  }
 }

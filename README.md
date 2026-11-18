@@ -97,3 +97,23 @@ bash scripts/run_python.sh scripts/trajectories.py --baseline-traces results/tes
 The frozen pretest code commit is `39cc5b0d5424f9c745b71894d51ee9f02124cc62`. Later revisions only adjust figure layout, add video packaging and complete documentation. Detailed verification receipts are in `results/acceptance_audit.json`.
 
 The editable report and slide builders under `artifacts/` were run using the Codex bundled document/presentation runtimes on macOS. Those authoring runtimes are not required for Habitat evaluation. The final DOCX/PPTX files can be edited in Word/PowerPoint, and PDF versions are included for immediate review.
+
+## November 18 follow-up
+
+The primary experiment and its original audit remain in `results/test/` and `results/acceptance_audit.json`. After inspecting the original errors, we froze a six-step slow-motion check and a disjoint set of 150 remaining official test episodes at commit `19939f0f82db5b5eef305dc51436be97fe58e83c`. The 30 development checks and 450 follow-up runs are in `results/followup/`. Five further diagnostic replays revisit the known original failures and are excluded from the fresh-set comparison. The original recovery is the recommended primary controller. For its historical evaluator see git commit `39cc5b0d5424f9c745b71894d51ee9f02124cc62`.
+
+From the project root, reproduce each fresh condition under a new output path:
+
+```bash
+for method in baseline recovery progress; do
+  bash scripts/run_python.sh scripts/evaluate.py run --method "$method" --manifest configs/followup_frozen.json --splits followup_a,followup_b,followup_c --controller-config configs/selected_controller.json --output "results/fresh_rerun/$method.csv"
+done
+bash scripts/run_python.sh scripts/summarize_followup.py
+```
+
+The summary script reads the archived original and follow-up CSV files. The revised 56-second demo uses original method videos and freezes at the first recovery action recorded in each trace. Select the Chinese subtitle track in the player. Render from archived sources on the Linux server with:
+
+```bash
+bash scripts/run_python.sh scripts/make_demo.py --cases results/test/analysis/selected_cases.json --output results/videos/revised_silent.mp4
+ffmpeg -i results/videos/revised_silent.mp4 -i deliverables/demo.zh.srt -map 0:v -map 1:0 -c:v copy -c:s mov_text -metadata:s:s:0 language=zho -disposition:s:0 0 -movflags +faststart results/videos/revised_with_subtitles.mp4
+```
