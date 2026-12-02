@@ -1,16 +1,16 @@
 {
   "project": "AIAA4220 Habitat PointNav \u2014 Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)",
-  "created_utc": "2026-12-02T06:46:47.377348+00:00",
+  "created_utc": "2026-12-02T07:07:46.046221+00:00",
   "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
   "frozen_kpb_v1_commit": "5297263",
   "frozen_kpb_v2_commit": "ddbcc2e",
-  "final_source_commit": "daff4229b7deb13a9723b160024df1f7c915fa33",
+  "final_source_commit": "d397aedbb8b7c58f63ce6848250b046ba3f807ed",
   "scope": "Submission-ready KPB v2.0 codebase, unit tests, frozen configs, 500-episode held-out & unseen-building results, 7-pillar ablations, 4 stress tests, Track 5 #2 depth frontier, 300 compressed traces for offline 2-float isolation replay, and full technical documentation. Installed Conda runtime and Habitat scene meshes remain external and are reproduced via scripts/setup.sh.",
-  "file_count_excluding_checksum_manifests": 451,
+  "file_count_excluding_checksum_manifests": 460,
   "files": {
     ".gitignore": {
-      "bytes": 314,
-      "sha256": "3554ca29dfe261749faca53bed0a09c7fc9a1dac7fd3f408126fb3c51e93d43f"
+      "bytes": 382,
+      "sha256": "faae30d69b9ce5d215a7bf23e5fcc0f1f8b55cf66953f89af1ef46b305d9d0e4"
     },
     "00_START_HERE.md": {
       "bytes": 3524,
@@ -91,6 +91,22 @@
     "configs/unseen_apartment1_100.json": {
       "bytes": 56054,
       "sha256": "038d9aa55f04c31d72169a7a8ce60f7c846d07dc35e8a6c6ad9ea0a8f376a00b"
+    },
+    "deliverables/demo.mp4": {
+      "bytes": 9278337,
+      "sha256": "9e64b36cc11077dd9ca864e4370dbedc9ef0952b2c68df54c02c0648aa113bb4"
+    },
+    "deliverables/demo.zh.srt": {
+      "bytes": 977,
+      "sha256": "e4431b8a1c35ded367dc2c76e9f34915ac4ed9e654884b17bdfb7c065c0f5bf0"
+    },
+    "deliverables/report.docx": {
+      "bytes": 1122023,
+      "sha256": "d149910fa9f67299784a4a1620710b04f68330098700e389270e1e6bd94f92eb"
+    },
+    "deliverables/report.pdf": {
+      "bytes": 1713983,
+      "sha256": "1c442f8dd8a15de38a45422b289f064c8a55ffd01200a99787dc3b81282643b7"
     },
     "docs/PROJECT_MASTER_DOSSIER.md": {
       "bytes": 69260,
@@ -383,6 +399,14 @@
     "results/analysis_primary_150/paired_spl_vs_recovery.png": {
       "bytes": 149972,
       "sha256": "d2ccaca1855df1a029cbf2bb9ef3f4b9341f0818a58c1b62ba2a8100283b953d"
+    },
+    "results/analysis_primary_150/paired_trajectories_kpb.pdf": {
+      "bytes": 66338,
+      "sha256": "b82be15681442bd9021e6dd05550168c94144af02a8159908aaba2996c4e80ca"
+    },
+    "results/analysis_primary_150/paired_trajectories_kpb.png": {
+      "bytes": 325433,
+      "sha256": "fad2ec307aeb608576ee3758044908d3b79090df4b158f146f1c1b17201b9554"
     },
     "results/analysis_primary_150/summary.csv": {
       "bytes": 11356,
@@ -1700,6 +1724,10 @@
       "bytes": 4421,
       "sha256": "95c0b224c09e5523709cc3220f24150688d4a0d2b6e222f396a81b684cf1611c"
     },
+    "scripts/build_report.py": {
+      "bytes": 67870,
+      "sha256": "74899f199d10cbe2ccac12f616f4ea5b34e15344b7e0d03f4b62f05538a4e3c9"
+    },
     "scripts/combine_results.py": {
       "bytes": 988,
       "sha256": "a0c72c57c3049426fb9a0429d8084282d5d4f503ce3a78269dadfb50a8c83f7a"
@@ -1716,9 +1744,17 @@
       "bytes": 5274,
       "sha256": "31d9b771a7730b9d4fbb3de27be96fecb89b610f74fb945c03af2e51b0170f50"
     },
+    "scripts/make_kpb_demo.py": {
+      "bytes": 19239,
+      "sha256": "ba8b8ff620025bde5bfcfd6cac57af0f3fe5f12278dee45f0eb0a823b8afa60b"
+    },
     "scripts/package_submission.py": {
-      "bytes": 6975,
-      "sha256": "afc9a6d537ed67d99850e9cf073e8fa035e67ce26e80b86d1d0acb98cf45140d"
+      "bytes": 7001,
+      "sha256": "05022e338f4ca8a4af31812bcb0fe565e59c47e74261d8cc7f7d4299f2e78e57"
+    },
+    "scripts/plot_kpb_trajectories.py": {
+      "bytes": 7197,
+      "sha256": "11d3a2c50ee4245f3087c41b5ad425740da5dffc8f00375d39a8ab138ecf7ccf"
     },
     "scripts/plot_stress_and_frontier.py": {
       "bytes": 13402,
