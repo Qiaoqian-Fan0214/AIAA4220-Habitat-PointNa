@@ -223,17 +223,17 @@ ddbcc2e  Freeze dimensionless KPB v2.0, KPB-Depth frontier, and expanded tests  
 | `configs/kpb_v2_selected.json` | `cd0a8a05509a37964b487529461197b3711d6773a3d0542652184416d716ecff` | KPB v2.0 冻结配置文件 |
 | `configs/kpb_selected.json` | `7635f67aa333161f653f9f7c7ae8e8e3b9e23f3386b93ba17635148fed9b7130` | KPB v1.0 冻结配置文件（保留溯源） |
 | `configs/episode_lists.json` | `8d181ccaa299adf7b6be40a5b311474d5953752c70df5d2123129e532727a63d` | 官方 Primary 150 锁定集清单 |
-| `tests/test_kinesthetic_bug.py` | `409b5f1b948f4b64b3384a3ef08e261281e34e15b9964a099ab9534859cc5450` | 15 项 KPB v2.0 合约与无量纲单测（全库共 45 项测试） |
+| `tests/test_kinesthetic_bug.py` | `409b5f1b948f4b64b3384a3ef08e261281e34e15b9964a099ab9534859cc5450` | 15 项 KPB v2.0 合约与无量纲单测（全库共 52 项测试） |
 
 ### 4.3 三重刚性审计结果
 
-1. **自动化单元测试（全库 `45/45 PASS`）**：
-   - 服务器完整环境（`knowin`）：`tests/` 全部 `45/45` 通过（耗时 `0.380s`），覆盖动觉位移重建误差、全部 7 个消融开关、无量纲缩放不变性、Nyquist 步距封顶、Pledge 单次退步翻转与环路检测、无特权接口签名检查及统计分析一致性。
-   - 本地 macOS（零第三方依赖环境）：全部 3 个纯控制器测试模块（`test_controllers.py` + `test_kinesthetic_bug.py` + `test_progress_recovery.py`）`34/34` 通过（耗时 `0.001s`，其中 `test_kinesthetic_bug.py` 为 `15/15`）。
-2. **确定性逐指标复现审计（`results_v3/audit/reproduction_check_kpb_v2.json`）**：
+1. **自动化单元测试（全库 `52/52 PASS`）**：
+   - 服务器完整环境（`knowin`）：`tests/` 全部 5 个测试模块共 `52/52` 通过，覆盖动觉位移重建误差、全部 7 个消融开关、无量纲缩放不变性、Nyquist 步距封顶、Pledge 单次退步翻转与环路检测、Track 5 #2 深度前沿与离线回放审计单测、AST 零依赖传感隔离静态证明及统计分析一致性。
+   - 本地 macOS（零第三方依赖环境）：4 个纯标准库测试模块（`test_controllers.py` + `test_kinesthetic_bug.py` + `test_progress_recovery.py` + `test_kpb_depth_and_audit.py`）`41/41` 通过（含 1 项需 `numpy` 的深度图像提取跳过），一键离线验证见 `python3 scripts/verify_all.py --require-manifest`。
+2. **确定性逐指标复现审计（`results/audit/reproduction_check_kpb_v2.json`）**：
    - 独立重跑 `test_a` 全部 **50 集**，逐集逐指标比对 10 项确定性指标（`success, spl, soft_spl, distance_to_goal, collisions, action_count, path_length, shortest_path_length, recovery_count, longest_collision_streak`），绝对容差 `1e-8`，**`mismatches: []`（状态 `VERIFIED`）**。
-3. **2-float 传感隔离轨迹回放审计（`results_v3/audit/trace_replay_audit_v2.json`）**：
-   - 读取全部 **300 集**官方测试的压缩原始轨迹文件，脱离仿真器，每步**仅**将保存的 2-float `(distance, angle)` 喂给全新实例化的 `KinestheticPledgeBugController`，核对控制器输出动作与 Habitat 实际执行动作：
+3. **2-float 传感隔离轨迹回放审计（`results/audit/trace_replay_audit_v2.json`）**：
+   - 读取全部 **300 集**官方测试的压缩原始轨迹文件（已随包附带于 `results/traces/primary/` 与 `results/traces/followup/`，支持任意电脑离线复验），脱离仿真器，每步**仅**将保存的 2-float `(distance, angle)` 喂给全新实例化的 `KinestheticPledgeBugController`，核对控制器输出动作与 Habitat 实际执行动作：
    - **`episodes_replayed: 300`, `steps_replayed: 18538`, `action_mismatches: 0`, `status: "VERIFIED"`**。从数学上排除了任何隐式特权信息泄漏的可能！
 
 ---
@@ -242,7 +242,7 @@ ddbcc2e  Freeze dimensionless KPB v2.0, KPB-Depth frontier, and expanded tests  
 
 ### 5.1 核心主汇总表（All 300 Official Test，n = 300）
 
-> 对应图表：[main_results.png](../results_v3/analysis_all_300/main_results.png) · [paired_spl_vs_recovery.png](../results_v3/analysis_all_300/paired_spl_vs_recovery.png) · [collision_distribution.png](../results_v3/analysis_all_300/collision_distribution.png)
+> 对应图表：[main_results.png](../results/analysis_all_300/main_results.png) · [paired_spl_vs_recovery.png](../results/analysis_all_300/paired_spl_vs_recovery.png) · [collision_distribution.png](../results/analysis_all_300/collision_distribution.png)
 
 | 方法 | Success (%) [95% CI] | SPL [95% CI] | SoftSPL | Collisions [95% CI] | Actions | Final Dist (m) | Max Streak | Wall Time / Ep |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -304,7 +304,7 @@ ddbcc2e  Freeze dimensionless KPB v2.0, KPB-Depth frontier, and expanded tests  
 
 #### (D) Zero-Shot Unseen Building：`apartment_1.glb`（n = 100，全新第 3 栋建筑）
 
-> 对应图表：[main_results.png](../results_v3/analysis_apartment1_100/main_results.png) · [paired_spl_vs_recovery.png](../results_v3/analysis_apartment1_100/paired_spl_vs_recovery.png)
+> 对应图表：[main_results.png](../results/analysis_apartment1_100/main_results.png) · [paired_spl_vs_recovery.png](../results/analysis_apartment1_100/paired_spl_vs_recovery.png)
 
 | 方法 | Success [95% CI] | SPL [95% CI] | SoftSPL | Collisions [95% CI] | Actions | Dist (m) | Max Streak |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -359,7 +359,7 @@ ddbcc2e  Freeze dimensionless KPB v2.0, KPB-Depth frontier, and expanded tests  
 
 ## 6. 七维单组件消融研究
 
-为验证 KPB 每一设计支柱的不可替代性，我们在大样本开发集 **`dev600` (n = 600)** 与留出主测试集 **`Primary 150` (n = 150)** 上分别逐一关闭 7 个核心机制（数据来源：`results_v2/dev600_ablation.json` 与 `results_v2/primary_ablations_150.csv`）：
+为验证 KPB 每一设计支柱的不可替代性，我们在大样本开发集 **`dev600` (n = 600)** 与留出主测试集 **`Primary 150` (n = 150)** 上分别逐一关闭 7 个核心机制（数据来源：`results/ablations/dev600_ablation.json` 与 `results/ablations/primary_ablations_150.csv`）：
 
 | 变体（单组件移除） | `dev600` Succ (%) | `dev600` SPL ($\Delta$) | `dev600` Col ($\Delta$) | `dev600` Act | `dev600` Streak | `Primary 150` Succ | `Primary 150` SPL | `Primary 150` Col | 核心机制作用验证 |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
@@ -380,10 +380,10 @@ ddbcc2e  Freeze dimensionless KPB v2.0, KPB-Depth frontier, and expanded tests  
 
 ## 7. 四大极限压力测试与 Track 5 #2 传感前沿
 
-> 对应总览四联高清图：[stress_and_frontier_plot.png](../results_v3/stress/stress_and_frontier_plot.png)（矢量 PDF：[stress_and_frontier_plot.pdf](../results_v3/stress/stress_and_frontier_plot.pdf)）
-> 原始汇总数据：`results_v3/stress/stress_and_frontier_summary.json`（均在官方 Primary 150 上运行，**全程零重新调参**）
+> 对应总览四联高清图：[stress_and_frontier_plot.png](../results/stress/stress_and_frontier_plot.png)（矢量 PDF：[stress_and_frontier_plot.pdf](../results/stress/stress_and_frontier_plot.pdf)）
+> 原始汇总数据：`results/stress/stress_and_frontier_summary.json`（均在官方 Primary 150 上运行，**全程零重新调参**）
 
-![KPB v2.0 Robustness Stress Tests & Sensor-Modality Frontier](../results_v3/stress/stress_and_frontier_plot.png)
+![KPB v2.0 Robustness Stress Tests & Sensor-Modality Frontier](../results/stress/stress_and_frontier_plot.png)
 
 ### 7.1 压力测试 1：严格非滑移碰撞物理（`allow_sliding=False`）
 
@@ -510,65 +510,71 @@ aiaa4220_habitat_v2/
 │   ├── unseen_apartment1_100.json          # 第 3 栋建筑 apartment_1 100 集清单
 │   └── protocol.json                       # 原始防泄露实验协议
 ├── scripts/
+│   ├── verify_all.py                       # ★ 一键 7 门全量离线验证脚本（语法/AST/单测/300集回放/CSV一致性/SHA-256）
+│   ├── audit_trace_isolation.py            # ★ 独立 2-float 离线轨迹回放传感隔离审计脚本
 │   ├── evaluate.py                         # 统一 2-float 评测脚本（含 trace 落盘）
 │   ├── eval_stress_and_frontier.py         # 四大压力测试 + 深度前沿评测脚本
 │   ├── analyze.py                          # 5000次分层配对 Bootstrap 分析与自动出图
-│   └── plot_stress_and_frontier.py         # 高清四联压力测试与传感前沿图生成器
+│   ├── plot_stress_and_frontier.py         # 高清四联压力测试与传感前沿图生成器
+│   ├── reproduce.sh                        # 一键 Habitat-Sim 实机复现与双审计脚本
+│   └── package_submission.py               # 提交版 ZIP + MANIFEST.sha256 打包校验脚本
 ├── tests/
 │   ├── test_kinesthetic_bug.py             # 15 项 KPB v2.0 合约与无量纲缩放单测
-│   └── test_{controllers,progress_recovery,analysis}.py # 其余 30 项单测（全库共 45/45）
-├── results_v2/                             # KPB v1.0 完整留出结果 + dev600/Primary150 7维消融
-└── results_v3/                             # ★ KPB v2.0 最终全量结果与审计证据
+│   ├── test_kpb_depth_and_audit.py         # 7 项深度前沿、AST 隔离与回放审计单测
+│   └── test_{controllers,progress_recovery,analysis}.py # 其余 30 项单测（全库共 52/52）
+└── results/                                # ★ 规范化全量结果、300 集回放轨迹与审计证据
     ├── all_official_test_300.csv           # 官方 300 集汇总原始 CSV
     ├── primary_test_150.csv                # Primary 150 汇总原始 CSV
     ├── followup_test_150.csv               # Follow-up 150 汇总原始 CSV
     ├── generalization/                     # official_val_100.csv & unseen_apartment1_100.csv
+    ├── ablations/                          # dev600_ablation.json, primary_ablations_150.csv, v1_vs_v2_comparison.json
     ├── analysis_all_300/                   # summary.json + main_results / paired_spl / collision 图
     ├── analysis_primary_150/               # Primary 150 完整分析与图表
     ├── analysis_followup_150/              # Follow-up 150 完整分析与图表
     ├── analysis_val_100/                   # Official Val 100 完整分析
     ├── analysis_apartment1_100/            # Unseen apartment_1 100 完整分析与图表
     ├── stress/                             # stress_and_frontier_summary.json + 高清四联图
+    ├── traces/                             # ★ 全部 300 集 KPB v2.0 压缩轨迹（1.6 MB，支持零 Habitat 离线回放）
     └── audit/                              # reproduction_check_kpb_v2.json & trace_replay_audit_v2.json
 ```
 
 ### 9.2 一键复现指令集
 
-**1. 本地零依赖控制器单测（macOS / Linux 任意 Python 3.9+，`34/34 PASS`，耗时 `0.001s`）**：
+**1. 零 Habitat 一键全量 7 门离线验证（macOS / Linux 任意 Python 3.9+，耗时 < 3s）**：
 ```bash
 cd "aiaa4220_habitat_v2"
-PYTHONPATH=src python3 -m unittest tests/test_controllers.py tests/test_kinesthetic_bug.py tests/test_progress_recovery.py -v
+python3 scripts/verify_all.py --require-manifest
 ```
 
-**2. 服务器完整 45 项测试（在 `ssh knowin` 的 `/Knowin_2/demo/leyi/aiaa4220_habitat_v2_work` 执行）**：
+**2. 服务器完整 52 项单测（在 Linux Habitat-Sim 环境执行）**：
 ```bash
 bash scripts/run_python.sh -m unittest discover -s tests -v
 ```
 
 **3. 复现 KPB v2.0 官方 Primary 150 与 Follow-up 150 评测**：
 ```bash
-# Primary 150 (test_a/b/c)
-bash scripts/run_python.sh scripts/evaluate.py run \
-  --manifest configs/episode_lists.json --splits test_a test_b test_c \
-  --method kpb --controller-config configs/kpb_v2_selected.json \
-  --output results_v3/primary/kpb.csv --overwrite
+# 一键复现 Primary 150 (5 种方法) + 统计出图 + 确定性/轨迹隔离双审计
+bash scripts/reproduce.sh results/reproduction_full
+
+# 快速 50 集 (test_a) 实机复现 + 双审计（约 3 秒）
+bash scripts/reproduce.sh results/reproduction_quick --quick
 
 # Follow-up 150 (followup_a/b/c)
 bash scripts/run_python.sh scripts/evaluate.py run \
-  --manifest configs/followup_frozen.json --splits followup_a followup_b followup_c \
+  --manifest configs/followup_frozen.json --splits followup_a,followup_b,followup_c \
   --method kpb --controller-config configs/kpb_v2_selected.json \
-  --output results_v3/followup/kpb.csv --overwrite
+  --output results/reproduction_followup/kpb.csv --overwrite
 ```
 
 **4. 复现全部四大极限压力测试 + Track 5 #2 深度传感前沿（需 GPU 渲染深度图）**：
 ```bash
 HABITAT_GPU_ID=4 bash scripts/run_python.sh scripts/eval_stress_and_frontier.py \
-  --output-dir results_v3/stress
+  --output-dir results/reproduction_stress
 ```
 
 **5. 本地重绘全部统计图表与四联压力测试前沿图**：
 ```bash
-python3 scripts/analyze.py --input results_v3/all_official_test_300.csv --output results_v3/analysis_all_300
+python3 scripts/analyze.py --input results/all_official_test_300.csv --output results/analysis_all_300
 python3 scripts/plot_stress_and_frontier.py
 ```
 

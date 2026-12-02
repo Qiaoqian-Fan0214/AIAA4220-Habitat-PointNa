@@ -13,10 +13,10 @@ import numpy as np
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STRESS_JSON = ROOT / "results_v3" / "stress" / "stress_and_frontier_summary.json"
-PRIMARY_JSON = ROOT / "results_v3" / "analysis_primary_150" / "summary.json"
-OUT_PNG = ROOT / "results_v3" / "stress" / "stress_and_frontier_plot.png"
-OUT_PDF = ROOT / "results_v3" / "stress" / "stress_and_frontier_plot.pdf"
+STRESS_JSON = ROOT / "results" / "stress" / "stress_and_frontier_summary.json"
+PRIMARY_JSON = ROOT / "results" / "analysis_primary_150" / "summary.json"
+OUT_PNG = ROOT / "results" / "stress" / "stress_and_frontier_plot.png"
+OUT_PDF = ROOT / "results" / "stress" / "stress_and_frontier_plot.pdf"
 
 COLORS = {
     "baseline": "#6B7280",       # slate gray

@@ -1,9 +1,0 @@
-scene_id,method,n,success_mean,spl_mean,soft_spl_mean,distance_to_goal_mean,collisions_mean,action_count_mean,path_length_mean,shortest_path_length_mean,recovery_count_mean,longest_collision_streak_mean,wall_seconds_mean
-data/scene_datasets/habitat-test-scenes/skokloster-castle.glb,baseline,50,0.54,0.5302864903615805,0.6020709130058712,3.959412463083863,232.6,266.72,,,0.0,229.32,
-data/scene_datasets/habitat-test-scenes/skokloster-castle.glb,kpb,50,1.0,0.8954906874299893,0.8857893131391809,0.10537019751965997,12.64,97.58,,,0.82,2.48,
-data/scene_datasets/habitat-test-scenes/skokloster-castle.glb,oracle,50,1.0,0.9947357271265544,0.9845012142840656,0.09259724203497167,0.0,60.8,,,0.0,0.0,
-data/scene_datasets/habitat-test-scenes/skokloster-castle.glb,recovery,50,0.94,0.8363441730071867,0.8349274790016773,0.34439272809773686,22.6,108.44,,,1.64,7.84,
-data/scene_datasets/habitat-test-scenes/van-gogh-room.glb,baseline,50,0.98,0.9711750863396815,0.9181751076551524,0.12138033829629417,12.84,31.7,,,0.0,4.04,
-data/scene_datasets/habitat-test-scenes/van-gogh-room.glb,kpb,50,1.0,0.9803568723412239,0.9274613621640475,0.09890403389930721,2.46,23.32,,,0.08,1.36,
-data/scene_datasets/habitat-test-scenes/van-gogh-room.glb,oracle,50,1.0,0.9978441930189971,0.951581092819388,0.08607382459565993,0.0,22.38,,,0.0,0.0,
-data/scene_datasets/habitat-test-scenes/van-gogh-room.glb,recovery,50,1.0,0.9447512611875546,0.89438577549765,0.09941787250339981,2.96,25.08,,,0.12,1.94,

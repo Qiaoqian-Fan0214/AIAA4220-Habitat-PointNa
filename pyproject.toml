@@ -3,9 +3,10 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "aiaa4220-pointnav-recovery"
-version = "1.0.0"
-description = "Controlled PointNav collision recovery experiment for AIAA4220"
+name = "aiaa4220-pointnav-kpb"
+version = "2.0.0"
+description = "Dimensionless Kinesthetic Pledge-Bug (KPB v2.0): mapless, zero-training 2-float PointGoal navigation benchmark for AIAA4220"
+readme = "README.md"
 requires-python = ">=3.9"
 dependencies = []
 

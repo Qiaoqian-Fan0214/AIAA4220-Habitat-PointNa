@@ -1,15 +1,19 @@
+# Runtime environments, caches, and large simulation assets
 .env/
 .conda_pkgs/
 .downloads/
 vendor/
 data/
+logs/
+
+# Python build/test caches
 __pycache__/
 *.pyc
 *.egg-info/
-logs/
-results/
-deliverables/
 .pytest_cache/
-artifacts/build/
-MANIFEST.sha256
-configs/final_artifact_manifest.json
+.DS_Store
+
+# Ephemeral reproduction / packaging outputs (canonical results/ IS tracked)
+results/reproduction/
+results/dev/
+dist/

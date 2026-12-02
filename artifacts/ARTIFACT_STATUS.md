@@ -1,7 +1,0 @@
-# November 18 revision
-
-The report has six pages of main text and one page of references and disclosures. Page 3 reports paired outcomes on the original evaluation. Page 6 reports the separate slow-motion experiment. The presentation has ten core slides and two backup slides, all with Chinese speaker notes. Slide 10 explains the original outcome transitions and slide 12 reports the fresh comparison.
-
-The 56-second H.264 MP4 includes four real paired runs, an opening card, a closing card and a selectable Chinese subtitle track. Each first recovery decision is shown with actual displacement estimates from its trace. See the project README for the video command. The five post-hoc diagnostic replays and the fresh sample of 150 are labeled separately in the report.
-
-The document and slide builders run from the macOS source mirror. They target the bundled Codex Python and Node dependencies. Run scripts/summarize_followup.py on the packaged results before running artifacts/assemble_data.py with --analysis results/test/analysis. Then run artifacts/build_report.py and artifacts/build_slides.mjs. A fresh SLIDES_FILENAME avoids overwriting a previous finalizer receipt. Adjust macOS paths when relocating the workspace. The final PDF copies were generated through the bundled LibreOffice runtime. artifacts/artifact_qa.json lists verified output identities. Figure previews and temporary revisions are excluded from the archive.

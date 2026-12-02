@@ -1,0 +1,21 @@
+{
+  "verification_status": "VERIFIED",
+  "scope": "Only the explicitly rerun episodes and listed deterministic metrics; wall time excluded",
+  "episodes_verified": 150,
+  "metrics": [
+    "success",
+    "spl",
+    "soft_spl",
+    "distance_to_goal",
+    "collisions",
+    "action_count",
+    "path_length",
+    "shortest_path_length",
+    "recovery_count",
+    "longest_collision_streak"
+  ],
+  "absolute_tolerance": 1e-08,
+  "mismatches": [],
+  "original_sha256": "0011f8817c1e22a0db30dccf200d6e9037838b7a925e73398fab8881811fb6f1",
+  "rerun_sha256": "440085f5317537390464c65957fbeeb6eaa28fa09b4a961c920c93b9a91d7a6d"
+}

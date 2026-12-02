@@ -1,0 +1,102 @@
+{
+  "analysis_primary_150": {
+    "kpb_v1_commit_5297263": {
+      "n": 150,
+      "success_mean": 1.0,
+      "spl_mean": 0.9189615793920571,
+      "soft_spl_mean": 0.887293771655956,
+      "collisions_mean": 8.266666666666667,
+      "action_count_mean": 62.81333333333333,
+      "distance_to_goal_mean": 0.09875501563151673
+    },
+    "kpb_v2_commit_ddbcc2e": {
+      "n": 150,
+      "success_mean": 1.0,
+      "spl_mean": 0.9182789695568339,
+      "soft_spl_mean": 0.8865604354693903,
+      "collisions_mean": 8.253333333333334,
+      "action_count_mean": 63.20666666666666,
+      "distance_to_goal_mean": 0.09801237865040695
+    }
+  },
+  "analysis_followup_150": {
+    "kpb_v1_commit_5297263": {
+      "n": 150,
+      "success_mean": 0.9933333333333333,
+      "spl_mean": 0.9300429905447879,
+      "soft_spl_mean": 0.9049375646193191,
+      "collisions_mean": 7.6866666666666665,
+      "action_count_mean": 62.373333333333335,
+      "distance_to_goal_mean": 0.09306308367600039
+    },
+    "kpb_v2_commit_ddbcc2e": {
+      "n": 150,
+      "success_mean": 1.0,
+      "spl_mean": 0.941064756806054,
+      "soft_spl_mean": 0.9097061310566739,
+      "collisions_mean": 7.113333333333333,
+      "action_count_mean": 60.38,
+      "distance_to_goal_mean": 0.09229659060637152
+    }
+  },
+  "analysis_all_300": {
+    "kpb_v1_commit_5297263": {
+      "n": 300,
+      "success_mean": 0.9966666666666667,
+      "spl_mean": 0.9245022849684226,
+      "soft_spl_mean": 0.8961156681376375,
+      "collisions_mean": 7.976666666666667,
+      "action_count_mean": 62.593333333333334,
+      "distance_to_goal_mean": 0.09590904965375856
+    },
+    "kpb_v2_commit_ddbcc2e": {
+      "n": 300,
+      "success_mean": 1.0,
+      "spl_mean": 0.929671863181444,
+      "soft_spl_mean": 0.898133283263032,
+      "collisions_mean": 7.683333333333334,
+      "action_count_mean": 61.79333333333334,
+      "distance_to_goal_mean": 0.09515448462838923
+    }
+  },
+  "analysis_val_100": {
+    "kpb_v1_commit_5297263": {
+      "n": 100,
+      "success_mean": 1.0,
+      "spl_mean": 0.9379237798856065,
+      "soft_spl_mean": 0.9066253376516141,
+      "collisions_mean": 7.55,
+      "action_count_mean": 60.45,
+      "distance_to_goal_mean": 0.10213711570948358
+    },
+    "kpb_v2_commit_ddbcc2e": {
+      "n": 100,
+      "success_mean": 1.0,
+      "spl_mean": 0.9410143433685253,
+      "soft_spl_mean": 0.9095582414993095,
+      "collisions_mean": 7.18,
+      "action_count_mean": 59.75,
+      "distance_to_goal_mean": 0.1018027431517839
+    }
+  },
+  "analysis_apartment1_100": {
+    "kpb_v1_commit_5297263": {
+      "n": 100,
+      "success_mean": 0.89,
+      "spl_mean": 0.703899825766111,
+      "soft_spl_mean": 0.6893826129353607,
+      "collisions_mean": 30.52,
+      "action_count_mean": 152.18,
+      "distance_to_goal_mean": 1.1448637324012816
+    },
+    "kpb_v2_commit_ddbcc2e": {
+      "n": 100,
+      "success_mean": 0.89,
+      "spl_mean": 0.7022434927048508,
+      "soft_spl_mean": 0.6877422130464934,
+      "collisions_mean": 30.51,
+      "action_count_mean": 154.24,
+      "distance_to_goal_mean": 1.1761465170793235
+    }
+  }
+}

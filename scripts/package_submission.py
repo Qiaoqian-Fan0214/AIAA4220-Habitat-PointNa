@@ -1,73 +1,195 @@
-"""Package source, actual results and final artifacts; exclude installed runtimes."""
+#!/usr/bin/env python3
+"""Package the submission-ready KPB v2.0 codebase, verified results, and checksums.
+
+Generates:
+  - configs/final_artifact_manifest.json
+  - MANIFEST.sha256 (standard sha256sum / shasum -a 256 format)
+  - dist/aiaa4220_habitat_kpb_v2_submission.zip (+ .sha256)
+
+Verifies every archived file's SHA-256 directly from the written ZIP archive.
+"""
+
+from __future__ import annotations
+
 import argparse
 from datetime import datetime, timezone
 import hashlib
 import json
 from pathlib import Path
+import subprocess
 import zipfile
 
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE_PREFIX = "aiaa4220_habitat_kpb_v2/"
+INCLUDE_TOP_FILES = [
+    "00_START_HERE.md",
+    "README.md",
+    "pyproject.toml",
+    "requirements-pip.txt",
+    ".gitignore",
+]
+INCLUDE_DIRS = ["src", "scripts", "tests", "configs", "docs", "references", "results"]
+EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", "reproduction", "dev", "dist", "logs", ".env", "vendor", "data"}
+EXCLUDED_NAMES = {
+    ".DS_Store",
+    "MANIFEST.sha256",
+    "final_artifact_manifest.json",
+}
 
-def sha256(path):
+
+def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
     with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
+        for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--source-commit", required=True)
-    args = parser.parse_args()
-    root = Path(__file__).resolve().parents[1]
-    roots = ["src", "scripts", "tests", "configs", "references", "results", "logs", "artifacts", "deliverables"]
-    files = [root / name for name in ["README.md", "pyproject.toml", "requirements-pip.txt", ".gitignore"]]
-    for name in roots:
-        for path in (root / name).rglob("*"):
-            relative = path.relative_to(root)
+def current_git_commit() -> str:
+    try:
+        return subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        return "unknown"
+
+
+def collect_files() -> list[Path]:
+    files: list[Path] = []
+    for name in INCLUDE_TOP_FILES:
+        p = ROOT / name
+        if not p.exists():
+            raise FileNotFoundError(f"Missing required top-level file: {name}")
+        files.append(p)
+
+    for folder in INCLUDE_DIRS:
+        base = ROOT / folder
+        if not base.exists():
+            raise FileNotFoundError(f"Missing required directory: {folder}")
+        for path in base.rglob("*"):
             if not path.is_file() or path.is_symlink():
                 continue
-            if any(part in {"__pycache__", "node_modules", "build", "video_qa"} for part in relative.parts):
+            rel = path.relative_to(ROOT)
+            if any(part in EXCLUDED_PARTS for part in rel.parts):
                 continue
-            if path.suffix == ".pyc" or path.name in {"MANIFEST.sha256", "final_artifact_manifest.json", "submission_bundle.zip", "submission_bundle.zip.sha256"}:
+            if path.suffix == ".pyc" or path.name in EXCLUDED_NAMES:
                 continue
             files.append(path)
-    files = sorted(set(files))
-    required = ["report.docx", "report.pdf", "slides.pptx", "slides.pdf", "demo.mp4", "ACCEPTANCE_ZH.md", "DEFENSE_ZH.md"]
-    for name in required:
-        if root / "deliverables" / name not in files:
-            raise FileNotFoundError(f"Missing final deliverable: {name}")
-    records = {str(path.relative_to(root)): {"bytes": path.stat().st_size, "sha256": sha256(path)} for path in files}
-    manifest = root / "configs/final_artifact_manifest.json"
-    manifest.write_text(json.dumps({
+
+    return sorted(set(files))
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=ROOT / "dist" / "aiaa4220_habitat_kpb_v2_submission.zip",
+        help="Output ZIP archive path.",
+    )
+    parser.add_argument(
+        "--source-commit",
+        default=None,
+        help="Git commit hash to record (defaults to current HEAD).",
+    )
+    args = parser.parse_args()
+
+    source_commit = args.source_commit or current_git_commit()
+    files = collect_files()
+
+    required_results = [
+        "docs/PROJECT_MASTER_DOSSIER.md",
+        "src/pointnav/kinesthetic_bug.py",
+        "src/pointnav/kpb_depth.py",
+        "configs/kpb_v2_selected.json",
+        "results/all_official_test_300.csv",
+        "results/primary_test_150.csv",
+        "results/followup_test_150.csv",
+        "results/generalization/official_val_100.csv",
+        "results/generalization/unseen_apartment1_100.csv",
+        "results/ablations/dev600_ablation.json",
+        "results/ablations/primary_ablations_150.csv",
+        "results/stress/stress_and_frontier_primary_150.csv",
+        "results/stress/stress_and_frontier_summary.json",
+        "results/stress/stress_and_frontier_plot.png",
+        "results/audit/reproduction_check_kpb_v2.json",
+        "results/audit/trace_replay_audit_v2.json",
+    ]
+    file_set = {str(p.relative_to(ROOT)) for p in files}
+    for req in required_results:
+        if req not in file_set:
+            raise FileNotFoundError(f"Missing required submission artifact: {req}")
+
+    records = {
+        str(path.relative_to(ROOT)): {
+            "bytes": path.stat().st_size,
+            "sha256": sha256_file(path),
+        }
+        for path in files
+    }
+
+    manifest_path = ROOT / "configs" / "final_artifact_manifest.json"
+    manifest_payload = {
+        "project": "AIAA4220 Habitat PointNav — Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)",
         "created_utc": datetime.now(timezone.utc).isoformat(),
-        "pretest_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
-        "final_source_commit": args.source_commit,
-        "scope": "Completed experiment and final artifacts. Installed environment, scene data and caches remain on the server; setup instructions and exact dependency/data hashes are included.",
+        "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
+        "frozen_kpb_v1_commit": "5297263",
+        "frozen_kpb_v2_commit": "ddbcc2e",
+        "final_source_commit": source_commit,
+        "scope": (
+            "Submission-ready KPB v2.0 codebase, unit tests, frozen configs, 500-episode "
+            "held-out & unseen-building results, 7-pillar ablations, 4 stress tests, "
+            "Track 5 #2 depth frontier, 300 compressed traces for offline 2-float isolation "
+            "replay, and full technical documentation. Installed Conda runtime and Habitat "
+            "scene meshes remain external and are reproduced via scripts/setup.sh."
+        ),
         "file_count_excluding_checksum_manifests": len(records),
         "files": records,
-    }, indent=2) + "\n")
-    files.append(manifest)
-    checksums = root / "MANIFEST.sha256"
-    checksums.write_text("".join(f"{sha256(path)}  {path.relative_to(root)}\n" for path in sorted(files)))
-    files.append(checksums)
+    }
+    manifest_path.write_text(json.dumps(manifest_payload, indent=2) + "\n", encoding="utf-8")
+
+    manifested_files = sorted(set(files + [manifest_path]))
+    checksums_path = ROOT / "MANIFEST.sha256"
+    checksums_path.write_text(
+        "".join(f"{sha256_file(p)}  {p.relative_to(ROOT)}\n" for p in manifested_files),
+        encoding="utf-8",
+    )
+
+    archive_files = sorted(set(manifested_files + [checksums_path]))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
-        for path in sorted(files):
-            archive.write(path, "aiaa4220_habitat/" + str(path.relative_to(root)))
-    with zipfile.ZipFile(args.output) as archive:
-        bad_member = archive.testzip()
-        if bad_member:
-            raise ValueError(f"ZIP integrity check failed: {bad_member}")
-        for relative, record in records.items():
-            actual = hashlib.sha256(archive.read("aiaa4220_habitat/" + relative)).hexdigest()
-            if actual != record["sha256"]:
-                raise ValueError(f"Archive hash mismatch: {relative}")
-    digest = sha256(args.output)
-    args.output.with_suffix(args.output.suffix + ".sha256").write_text(f"{digest}  {args.output.name}\n")
-    print(json.dumps({"archive": str(args.output), "files": len(files), "bytes": args.output.stat().st_size, "sha256": digest, "integrity": "passed"}, indent=2))
+    with zipfile.ZipFile(args.output, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+        for p in archive_files:
+            zf.write(p, ARCHIVE_PREFIX + str(p.relative_to(ROOT)))
+
+    # Full ZIP integrity & byte-level SHA-256 verification
+    with zipfile.ZipFile(args.output, "r") as zf:
+        bad = zf.testzip()
+        if bad is not None:
+            raise ValueError(f"ZIP CRC integrity check failed: {bad}")
+        for p in manifested_files:
+            rel = str(p.relative_to(ROOT))
+            actual = hashlib.sha256(zf.read(ARCHIVE_PREFIX + rel)).hexdigest()
+            expected = sha256_file(p)
+            if actual != expected:
+                raise ValueError(f"ZIP content hash mismatch: {rel}")
+
+    zip_digest = sha256_file(args.output)
+    args.output.with_suffix(args.output.suffix + ".sha256").write_text(
+        f"{zip_digest}  {args.output.name}\n", encoding="utf-8"
+    )
+    print(
+        json.dumps(
+            {
+                "archive": str(args.output),
+                "files": len(archive_files),
+                "bytes": args.output.stat().st_size,
+                "megabytes": round(args.output.stat().st_size / (1024 * 1024), 2),
+                "sha256": zip_digest,
+                "integrity": "PASSED",
+            },
+            indent=2,
+        )
+    )
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

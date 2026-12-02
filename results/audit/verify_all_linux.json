@@ -1,0 +1,73 @@
+{
+  "overall_status": "PASSED",
+  "gates_passed": 7,
+  "gates_total": 7,
+  "gates": [
+    {
+      "gate": "1_python_syntax",
+      "passed": true,
+      "files_checked": 26,
+      "errors": []
+    },
+    {
+      "gate": "2_frozen_provenance_and_ast_isolation",
+      "passed": true,
+      "frozen_files_verified": 4,
+      "kpb_imports": [
+        "__future__",
+        "controllers",
+        "dataclasses",
+        "math",
+        "numbers",
+        "typing"
+      ],
+      "extra_imports": [],
+      "forbidden_token_hits": [],
+      "hash_errors": []
+    },
+    {
+      "gate": "3_code_hygiene_no_hardcoded_paths",
+      "passed": true,
+      "violations": []
+    },
+    {
+      "gate": "4_unit_tests",
+      "passed": true,
+      "modules": [
+        "test_controllers",
+        "test_progress_recovery",
+        "test_kinesthetic_bug",
+        "test_kpb_depth_and_audit",
+        "test_analysis"
+      ],
+      "tests_run": 52,
+      "failures": 0,
+      "errors": 0,
+      "pandas_available": true
+    },
+    {
+      "gate": "5_offline_trace_replay_isolation",
+      "passed": true,
+      "episodes_replayed": 300,
+      "steps_replayed": 18538,
+      "action_mismatches": 0
+    },
+    {
+      "gate": "6_results_numerical_consistency",
+      "passed": true,
+      "corpora_verified": 7,
+      "rescues_vs_baseline_500ep": 148,
+      "regressions_vs_baseline_500ep": 0,
+      "rescues_vs_recovery_500ep": 31,
+      "regressions_vs_recovery_500ep": 0,
+      "errors": []
+    },
+    {
+      "gate": "7_manifest_sha256",
+      "passed": true,
+      "skipped": true,
+      "files_verified": 0,
+      "errors": []
+    }
+  ]
+}

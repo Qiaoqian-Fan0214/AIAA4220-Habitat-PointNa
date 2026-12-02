@@ -175,8 +175,17 @@ def eval_condition(
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "results" / "stress",
+        help="Directory to write stress_and_frontier_primary_150.csv and summary JSON.",
+    )
+    args = parser.parse_args()
     os.chdir(ROOT)
-    out_dir = ROOT / "results_v3" / "stress"
+    out_dir = args.output_dir if args.output_dir.is_absolute() else (ROOT / args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     requested = load_primary_episodes(ROOT / "configs" / "episode_lists.json")
 

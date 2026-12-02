@@ -1,0 +1,15 @@
+{
+  "status": "VERIFIED",
+  "method": "kpb",
+  "config_path": "configs/kpb_v2_selected.json",
+  "config_sha256": "cd0a8a05509a37964b487529461197b3711d6773a3d0542652184416d716ecff",
+  "controller_sha256": "bf7f0f1467b50f54dca4ef22ae5f64be49dba58e910c534156fafc995650dcab",
+  "trace_dirs": [
+    "results/traces/primary",
+    "results/traces/followup"
+  ],
+  "episodes_replayed": 300,
+  "steps_replayed": 18538,
+  "action_mismatches": 0,
+  "mismatch_samples": []
+}
