@@ -1,9 +1,15 @@
-"""Deterministic unit & contract tests for Kinesthetic Pledge-Bug (KPB).
+"""Deterministic unit & contract tests for KPB v2.0 and KPB-Depth extensions.
 
-These tests require no Habitat installation and verify the strict 2-float
-observation boundary, ego-odometry reconstruction, three-regime contact
-dynamics, bidirectional cone discovery, AIMD wall-hugging, unified Pledge
-winding (leave + loop), post-flip re-anchoring, and reset isolation.
+These tests require no Habitat installation and verify:
+- strict 2-float observation boundary,
+- exact ego-odometry & cumulative heading reconstruction,
+- dimensionless kinematics scaling across step sizes and turn angles,
+- 2-D vector-free grazing detection in navigate,
+- bidirectional cone discovery & tactile opposite-side shortcut,
+- unified Pledge unwinding leave & Jordan-curve loop detection + post-flip re-anchoring,
+- bounded single-retreat-flip completeness cap,
+- KPB-Depth and ReactiveDepth 3-bin depth contracts,
+- reset isolation and determinism.
 """
 
 from __future__ import annotations
@@ -17,6 +23,11 @@ from pointnav.kinesthetic_bug import (
     KinestheticPledgeBugController,
     make_kpb_controller,
     wrap_angle,
+)
+from pointnav.kpb_depth import (
+    KPBDepthConfig,
+    KPBDepthController,
+    ReactiveDepthController,
 )
 
 
@@ -37,7 +48,6 @@ class KPBContractTests(unittest.TestCase):
 
     def test_unobstructed_navigation_matches_exact_baseline_rule(self):
         ctrl = make_kpb_controller("kpb")
-        # Alignment > 15 deg turns left/right; <= 15 deg moves forward; < 0.2 stops.
         self.assertEqual(ctrl.act((3.0, math.radians(20.0))), LEFT)
         self.assertEqual(ctrl.act((3.0, math.radians(10.0))), FORWARD)
         self.assertEqual(ctrl.act((2.75, math.radians(10.0))), FORWARD)
@@ -50,15 +60,7 @@ class KPBContractTests(unittest.TestCase):
         goal = (4.0, 2.0)
         pos = [0.0, 0.0]
         psi = 0.0
-        # Simulate exact turns + forward steps in 2D and verify reconstructed ego pose
-        script = [
-            (0.0, 0.0),   # initial
-            (0.0, 0.0),   # after LEFT
-            (0.0, 0.0),   # after LEFT
-            (0.25, 0.0),  # forward step along psi
-        ]
-        # Drive manually by feeding exact polar pointgoals matching each action
-        for step in range(8):
+        for _ in range(8):
             pg = _pointgoal_from_pose(pos, psi, goal)
             act = ctrl.act(pg)
             self.assertAlmostEqual(ctrl.pos_xy[0], pos[0], places=6)
@@ -72,61 +74,82 @@ class KPBContractTests(unittest.TestCase):
                 pos[0] += 0.25 * math.cos(psi)
                 pos[1] += 0.25 * math.sin(psi)
 
+    def test_dimensionless_kinematics_scaling_for_small_and_large_steps(self):
+        # At step_size=0.15m, a free forward step of 0.15m must stay in navigate (never trigger false contact!)
+        ctrl_small = make_kpb_controller("kpb", KPBConfig(step_size_m=0.15, turn_angle_deg=15.0))
+        self.assertEqual(ctrl_small.act((3.00, 0.0)), FORWARD)
+        self.assertEqual(ctrl_small.act((2.85, 0.0)), FORWARD)
+        self.assertEqual(ctrl_small.act((2.70, 0.0)), FORWARD)
+        self.assertEqual(ctrl_small.state, "navigate")
+        self.assertEqual(ctrl_small.recovery_count, 0)
+
+        # At step_size=0.35m, turn_angle=30 deg, hard stall queues 1 turn for 30 deg
+        ctrl_large = make_kpb_controller("kpb", KPBConfig(step_size_m=0.35, turn_angle_deg=30.0))
+        self.assertEqual(ctrl_large.act((5.00, 0.0)), FORWARD)
+        self.assertEqual(ctrl_large.act((5.00, 0.0)), LEFT)
+        self.assertEqual(ctrl_large.state, "cone_probe")
+        self.assertEqual(ctrl_large._turn_queue, 0)  # 30 deg / 30 deg = 1 turn, already emitted!
+
     def test_hard_stall_triggers_cone_probe_immediately_and_uses_lateral_sign(self):
         ctrl = make_kpb_controller("kpb")
-        # Step 1: facing goal at r=5.0 -> FORWARD
         self.assertEqual(ctrl.act((5.0, 0.0)), FORWARD)
-        # Step 2: dead-stop wall hit (dstep < 0.008) with tiny right-side deflection (dl < 0)
-        # Goal moves slightly left in ego frame => robot slid right => dl < 0 => hand = -1 (RIGHT)
-        # Recall: dl = r0*sin(a0) - r1*sin(a1). If a1 = +0.0005, dl = -5*0.0005 = -0.0025 < -0.001
-        act = ctrl.act((5.0, 0.0005))
+        act = ctrl.act((5.0, 0.0005))  # dl = -5*0.0005 = -0.0025 < -0.001 -> hand = -1 (RIGHT)
         self.assertEqual(ctrl.state, "cone_probe")
         self.assertEqual(ctrl.recovery_count, 1)
         self.assertEqual(ctrl.hand, -1)
         self.assertEqual(act, RIGHT)
 
-    def test_sustained_graze_reflex_only_fires_after_streak_and_far_from_goal(self):
+    def test_2d_vector_free_catches_oblique_slide_even_when_df_exceeds_023(self):
+        # df = 0.236 >= 0.23, but |dl| = 0.030 > 0.010 -> recognized as oblique grazing in navigate!
         ctrl = make_kpb_controller("kpb")
-        # Near goal (r <= 1.0): never deflect away from goal even on repeated grazing
+        self.assertEqual(ctrl.act((5.000, 0.0)), FORWARD)
+        # Step 1 oblique graze: df ~ 0.236, dl = -r1*sin(a1) = +0.030 -> a1 = -0.030/4.764
+        r1 = math.hypot(5.0 - 0.236, -0.030)
+        a1 = math.atan2(-0.030, 5.0 - 0.236)
+        self.assertEqual(ctrl.act((r1, a1)), FORWARD)
+        # Step 2 oblique graze: streak hits 2 -> triggers LEFT clearance turn!
+        r2 = math.hypot(r1 * math.cos(a1) - 0.236, r1 * math.sin(a1) - 0.030)
+        a2 = math.atan2(r1 * math.sin(a1) - 0.030, r1 * math.cos(a1) - 0.236)
+        self.assertEqual(ctrl.act((r2, a2)), LEFT)
+        self.assertEqual(ctrl.state, "navigate")
+
+    def test_sustained_graze_reflex_never_fires_near_goal(self):
+        ctrl = make_kpb_controller("kpb")
         self.assertEqual(ctrl.act((0.90, 0.0)), FORWARD)
-        self.assertEqual(ctrl.act((0.75, -0.04)), FORWARD)  # df=0.15, dl=+0.03 -> streak ignored (r<=1.0)
+        self.assertEqual(ctrl.act((0.75, -0.04)), FORWARD)
         self.assertEqual(ctrl.act((0.60, -0.08)), FORWARD)
         self.assertEqual(ctrl.state, "navigate")
 
-        # Far from goal (r > 1.0): 2 consecutive grazing steps (df < 0.22, dl > 0.012) trigger 10-deg steer
-        ctrl.reset()
-        self.assertEqual(ctrl.act((5.00, 0.0)), FORWARD)
-        # Step 1 graze: df = 5.0 - 4.80*cos(-0.01) ~ 0.20, dl = -4.80*sin(-0.01) ~ +0.048
-        self.assertEqual(ctrl.act((4.80, -0.01)), FORWARD)
-        # Step 2 graze: streak reaches 2 -> gentle LEFT turn + 2-step forward commit
-        self.assertEqual(ctrl.act((4.60, -0.02)), LEFT)
-        self.assertEqual(ctrl.state, "navigate")
-        # Next two steps commit forward even if angle temporarily exceeds 15 deg? Wait: here angle is small
-        self.assertEqual(ctrl.act((4.60, -0.35)), FORWARD)
-        self.assertEqual(ctrl.act((4.40, -0.35)), FORWARD)
-
-    def test_bidirectional_cone_switches_to_opposite_quadrant_before_retreat(self):
+    def test_bidirectional_cone_and_opposite_side_tactile_shortcut(self):
+        # 1. Pure dead-stop probes +30/+60/+90 then flips to opposite quadrant
         ctrl = make_kpb_controller("kpb")
-        # Force dead-stop wall directly ahead -> hand=+1 (default when dl=0, ang=0)
         self.assertEqual(ctrl.act((5.0, 0.0)), FORWARD)
-        self.assertEqual(ctrl.act((5.0, 0.0)), LEFT)  # enters cone_probe at +30 deg (3 LEFTs)
-        self.assertEqual(ctrl.state, "cone_probe")
-        self.assertEqual(ctrl.hand, 1)
-        # Finish 30 deg turn (2 more LEFTs), then probe FORWARD (blocked), then 60 (3 LEFTs + F blocked),
-        # then 90 (3 LEFTs + F blocked) -> must flip to opposite quadrant (hand = -1, stage = 1)!
+        self.assertEqual(ctrl.act((5.0, 0.0)), LEFT)
         psi = math.radians(10.0)
         saw_stage1 = False
         for _ in range(40):
-            ang = wrap_angle(-psi)
-            act = ctrl.act((5.0, ang))
-            if act == LEFT:
-                psi += math.radians(10.0)
-            elif act == RIGHT:
-                psi -= math.radians(10.0)
+            act = ctrl.act((5.0, wrap_angle(-psi)))
+            psi += math.radians(10.0) if act == LEFT else (-math.radians(10.0) if act == RIGHT else 0.0)
             if ctrl.state == "cone_probe" and ctrl.hand == -1:
                 saw_stage1 = True
                 break
-        self.assertTrue(saw_stage1, "Bidirectional cone failed to probe opposite forward quadrant")
+        self.assertTrue(saw_stage1)
+
+        # 2. Tactile opposite-side shortcut: probing +30 deg deflects strongly RIGHT (dl < -0.02) -> immediate flip!
+        ctrl2 = make_kpb_controller("kpb")
+        ctrl2.act((5.0, 0.0))
+        ctrl2.act((5.0, 0.0))   # 1st LEFT (10 deg)
+        ctrl2.act((5.0, -math.radians(10.0)))  # 2nd LEFT (20 deg)
+        ctrl2.act((5.0, -math.radians(20.0)))  # 3rd LEFT (30 deg)
+        self.assertEqual(ctrl2.act((5.0, -math.radians(30.0))), FORWARD)  # probe at +30 deg
+        # Feed probe result with df=0.05 (< 0.18) and dl=-0.06 (strong right deflection opposing hand=+1!)
+        r0, a0 = 5.0, -math.radians(30.0)
+        x1 = r0 * math.cos(a0) - 0.05
+        y1 = r0 * math.sin(a0) - (-0.06)
+        ctrl2.act((math.hypot(x1, y1), math.atan2(y1, x1)))
+        self.assertEqual(ctrl2.state, "cone_probe")
+        self.assertEqual(ctrl2._cone_stage, 1)
+        self.assertEqual(ctrl2.hand, -1)
 
     def test_unilateral_ablation_skips_opposite_cone_quadrant(self):
         ctrl = make_kpb_controller("kpb_no_bidir")
@@ -134,12 +157,8 @@ class KPBContractTests(unittest.TestCase):
         self.assertEqual(ctrl.act((5.0, 0.0)), LEFT)
         psi = math.radians(10.0)
         for _ in range(40):
-            ang = wrap_angle(-psi)
-            act = ctrl.act((5.0, ang))
-            if act == LEFT:
-                psi += math.radians(10.0)
-            elif act == RIGHT:
-                psi -= math.radians(10.0)
+            act = ctrl.act((5.0, wrap_angle(-psi)))
+            psi += math.radians(10.0) if act == LEFT else (-math.radians(10.0) if act == RIGHT else 0.0)
             if ctrl.state == "boundary_follow":
                 break
         self.assertEqual(ctrl.state, "boundary_follow")
@@ -147,29 +166,22 @@ class KPBContractTests(unittest.TestCase):
 
     def test_pledge_unwinding_leaves_open_hall_even_when_farther_than_hit(self):
         ctrl = make_kpb_controller("kpb")
-        # Put controller into boundary_follow with r_hit=5.0, unwound heading pointing at goal (W_goal=0),
-        # at r=6.5 > r_hit, moved > 0.45m from hit_xy, then take 2 consecutive free goal-facing steps.
         goal = (5.0, 0.0)
         ctrl.act(_pointgoal_from_pose((0.0, 0.0), 0.0, goal))
-        # Simulate being in boundary_follow after escaping a concave alcove to (-1.5, 0.0) facing goal
         ctrl.state = "boundary_follow"
         ctrl._r_hit = 5.0
         ctrl._hit_xy = (0.0, 0.0)
         ctrl.hand = 1
         ctrl.psi = 0.0
-        ctrl.phi = 0.0  # unwound: W_goal = 0 deg
+        ctrl.phi = 0.0
         ctrl._prev_pg = _pointgoal_from_pose((-1.5, 0.0), 0.0, goal)
         ctrl.previous_action = FORWARD
-        # Free step 1 toward goal: (-1.5,0) -> (-1.25,0), r=6.25 > r_hit=5.0
-        act1 = ctrl.act(_pointgoal_from_pose((-1.25, 0.0), 0.0, goal))
-        self.assertEqual(act1, FORWARD)
+        self.assertEqual(ctrl.act(_pointgoal_from_pose((-1.25, 0.0), 0.0, goal)), FORWARD)
         self.assertEqual(ctrl.state, "boundary_follow")
-        # Free step 2 toward goal: (-1.25,0) -> (-1.00,0), r=6.00 > r_hit=5.0 -> Pledge unwind leave!
-        act2 = ctrl.act(_pointgoal_from_pose((-1.00, 0.0), 0.0, goal))
-        self.assertEqual(act2, FORWARD)
+        self.assertEqual(ctrl.act(_pointgoal_from_pose((-1.00, 0.0), 0.0, goal)), FORWARD)
         self.assertEqual(ctrl.state, "navigate")
 
-    def test_pledge_loop_detection_and_post_flip_reanchoring(self):
+    def test_pledge_loop_detection_post_flip_reanchoring_and_single_retreat_flip(self):
         ctrl = make_kpb_controller("kpb")
         ctrl.act((10.0, 0.0))
         ctrl.state = "boundary_follow"
@@ -177,17 +189,10 @@ class KPBContractTests(unittest.TestCase):
         ctrl._r_best = 10.0
         ctrl.hand = 1
         ctrl._bf_travel = 4.0
-        # Populate trail showing full 360-deg winding loop returning to origin
         ctrl._bf_trail = [(0.0, 0.0, 0.0)] + [(float(i) * 0.2, 1.0, float(i) * 0.3) for i in range(1, 14)]
         ctrl.pos_xy = (0.05, 0.05)
-        ctrl.psi = math.radians(360.0)
-        self.assertTrue(ctrl._detect_loop())
-
-        # Trigger loop break -> flips hand to -1, sets fine_scan=True, queues 180 deg turn,
-        # and defers bf_trail & phi reset until AFTER the 180-deg flip completes!
         ctrl._prev_pg = None
         ctrl.previous_action = LEFT
-        # Feed pose at (0.05, 0.05) with psi=350 deg so after previous LEFT it becomes 360 deg
         ctrl.psi = math.radians(350.0)
         act = ctrl.act((9.95, 0.0))
         self.assertEqual(ctrl.loop_breaks, 1)
@@ -195,13 +200,24 @@ class KPBContractTests(unittest.TestCase):
         self.assertTrue(ctrl.fine_scan)
         self.assertTrue(ctrl._post_flip_reset)
         self.assertEqual(act, RIGHT)
-        # Execute remaining 17 right turns (180 deg total)
         for _ in range(17):
             self.assertEqual(ctrl.act((9.95, 0.0)), RIGHT)
-        # Next call executes post_flip_reset so W_goal is anchored cleanly (NOT +180/+360!)
         ctrl.act((9.95, 0.0))
         self.assertFalse(ctrl._post_flip_reset)
         self.assertLessEqual(abs(ctrl.winding_goal_deg()), 15.0)
+
+        # Single retreat flip cap: after max_retreat_flips=1, further retreat does NOT ping-pong!
+        ctrl.reset()
+        ctrl.act((5.0, 0.0))
+        ctrl.state = "boundary_follow"
+        ctrl._r_hit = 5.0
+        ctrl._r_best = 5.0
+        ctrl._retreat_budget = 2.5
+        ctrl._retreat_flips = 1
+        ctrl._prev_pg = None
+        ctrl.previous_action = LEFT
+        ctrl.act((12.0, 0.0))
+        self.assertEqual(ctrl.loop_breaks, 0)
 
     def test_reset_restores_exact_initial_state_and_determinism(self):
         ctrl = make_kpb_controller("kpb")
@@ -222,16 +238,37 @@ class KPBContractTests(unittest.TestCase):
         for bad in (
             {"stop_distance_m": 0.0},
             {"turn_angle_deg": -10.0},
-            {"channel_df_m": 0.25, "free_df_m": 0.23},
+            {"channel_df_ratio": 0.95, "free_df_ratio": 0.92},
             {"cone_schedule_deg": (90.0, 30.0)},
             {"cone_schedule_deg": ()},
             {"stall_streak_trigger": 0},
             {"max_hug_stride": True},
+            {"max_retreat_flips": -1},
         ):
             with self.subTest(bad=bad), self.assertRaises(ValueError):
                 KPBConfig(**bad)
         with self.assertRaises(ValueError):
             make_kpb_controller("unknown_variant")
+
+
+class DepthFrontierTests(unittest.TestCase):
+    def test_reactive_depth_avoids_blocked_center_and_validates_inputs(self):
+        ctrl = ReactiveDepthController(clear_m=0.45)
+        self.assertEqual(ctrl.act_with_depth((3.0, 0.0), (2.0, 0.30, 0.50)), LEFT)
+        self.assertEqual(ctrl.act_with_depth((3.0, 0.0), (0.40, 0.30, 2.00)), RIGHT)
+        self.assertEqual(ctrl.act_with_depth((3.0, 0.0), (2.0, 1.50, 2.00)), FORWARD)
+        self.assertEqual(ctrl.act_with_depth((0.15, 0.0), (0.10, 0.10, 0.10)), STOP)
+        with self.assertRaises(ValueError):
+            ctrl.act_with_depth((3.0, 0.0), (1.0, 2.0))
+
+    def test_kpb_depth_triggers_proactively_without_collision_and_caps_visual_skips(self):
+        ctrl = KPBDepthController(KPBConfig(), KPBDepthConfig(nav_clear_m=0.40, max_visual_skips=2))
+        # Obstacle at 0.30m ahead, right side deeper (2.5m vs 0.6m) -> proactively enters cone_probe RIGHT!
+        act = ctrl.act_with_depth((3.0, 0.0), (0.60, 0.30, 2.50))
+        self.assertEqual(ctrl.state, "cone_probe")
+        self.assertEqual(ctrl.hand, -1)
+        self.assertEqual(act, RIGHT)
+        self.assertEqual(ctrl.recovery_count, 1)
 
 
 if __name__ == "__main__":

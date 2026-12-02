@@ -144,6 +144,7 @@ def run(args):
     config_values = json.loads(Path(args.controller_config).read_text()) if args.controller_config else {}
     config_values["turn_angle_deg"] = float(cfg.habitat.simulator.turn_angle)
     if is_kpb:
+        config_values["step_size_m"] = float(cfg.habitat.simulator.forward_step_size)
         if "cone_schedule_deg" in config_values:
             config_values["cone_schedule_deg"] = tuple(config_values["cone_schedule_deg"])
         kpb_cfg = KPBConfig(**config_values)
