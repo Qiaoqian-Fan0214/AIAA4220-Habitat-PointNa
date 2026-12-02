@@ -30,6 +30,7 @@ from omegaconf import OmegaConf
 
 from pointnav.progress_recovery import ProgressRecovery
 from pointnav.controllers import ACTION_NAMES, ControllerConfig, make_controller, inferred_translation
+from pointnav.kinesthetic_bug import KPBConfig, KPB_ABLATION_OVERRIDES, make_kpb_controller
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = "benchmark/nav/pointnav/pointnav_habitat_test.yaml"
@@ -139,9 +140,17 @@ def run(args):
     if sha(source_record["path"]) != source_record["sha256"]:
         raise ValueError("Source episode dataset has changed since manifest was frozen")
     cfg = config_for_run(render=args.video, source_split=source_split)
+    is_kpb = args.method in KPB_ABLATION_OVERRIDES
     config_values = json.loads(Path(args.controller_config).read_text()) if args.controller_config else {}
     config_values["turn_angle_deg"] = float(cfg.habitat.simulator.turn_angle)
-    ctrl_cfg = ControllerConfig(**config_values)
+    if is_kpb:
+        if "cone_schedule_deg" in config_values:
+            config_values["cone_schedule_deg"] = tuple(config_values["cone_schedule_deg"])
+        kpb_cfg = KPBConfig(**config_values)
+        ctrl_cfg = ControllerConfig(turn_angle_deg=float(cfg.habitat.simulator.turn_angle))
+    else:
+        kpb_cfg = None
+        ctrl_cfg = ControllerConfig(**config_values)
     ds = dataset(cfg)
     lookup = {key(e): e for e in ds.episodes}
     requested = []
@@ -166,9 +175,12 @@ def run(args):
               "forward_count", "turn_count", "collision_forward_count", "blocked_forward_count"]
     trace_dir = target.parent / (target.stem + "_traces")
     trace_dir.mkdir(exist_ok=True)
-    effective = asdict(ctrl_cfg)
-    if args.method == "ablation":
-        effective["recovery_forward_steps"] = 0
+    if is_kpb:
+        effective = asdict(make_kpb_controller(args.method, kpb_cfg).config)
+    else:
+        effective = asdict(ctrl_cfg)
+        if args.method == "ablation":
+            effective["recovery_forward_steps"] = 0
     metadata = {"command": list(os.sys.argv), "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 "method": args.method, "controller_config": effective, "dataset_split": cfg.habitat.dataset.split,
                 "manifest_sha256": sha(args.manifest), "python": platform.python_version(),
@@ -177,6 +189,8 @@ def run(args):
                 "gpu_device_id": int(os.environ.get("HABITAT_GPU_ID", "2"))}
     if args.method == "progress":
         metadata["extension_source_sha256"] = sha(ROOT / "src/pointnav/progress_recovery.py")
+    if is_kpb:
+        metadata["kpb_source_sha256"] = sha(ROOT / "src/pointnav/kinesthetic_bug.py")
     write_json(target.with_suffix(".metadata.json"), metadata)
     t0 = time.monotonic()
     with ExitStack() as env_stack, target.open("w", newline="") as out:
@@ -202,7 +216,9 @@ def run(args):
             ep = env.current_episode
             if key(ep) != key(expected):
                 raise AssertionError(f"Episode order mismatch {key(ep)} != {key(expected)}")
-            if args.method == "progress":
+            if is_kpb:
+                ctrl = make_kpb_controller(args.method, kpb_cfg)
+            elif args.method == "progress":
                 ctrl = ProgressRecovery(ctrl_cfg)
             elif args.method == "oracle":
                 ctrl = None
@@ -303,7 +319,11 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["prepare", "run"])
     parser.add_argument("--manifest", default="configs/episode_lists.json")
-    parser.add_argument("--method", default="baseline", choices=["baseline", "recovery", "oracle", "ablation", "progress"])
+    parser.add_argument(
+        "--method",
+        default="baseline",
+        choices=["baseline", "recovery", "oracle", "ablation", "progress", *sorted(KPB_ABLATION_OVERRIDES.keys())],
+    )
     parser.add_argument("--controller-config")
     parser.add_argument("--splits", default="test_a,test_b,test_c")
     parser.add_argument("--output", default="results/baseline.csv")

@@ -28,16 +28,17 @@ METRICS = [
     "longest_collision_streak", "wall_seconds",
 ]
 REQUIRED_METRICS = ["success", "spl", "distance_to_goal", "collisions", "action_count"]
-METHOD_ORDER = ["baseline", "recovery", "ablation", "oracle"]
+METHOD_ORDER = ["baseline", "recovery", "ablation", "kpb", "oracle"]
 METHOD_LABELS = {
     "baseline": "Reactive baseline",
-    "recovery": "Collision recovery",
+    "recovery": "Turn90-Walk8 recovery",
     "ablation": "Recovery ablation",
+    "kpb": "Kinesthetic Pledge-Bug (KPB)",
     "oracle": "Oracle upper bound",
 }
 COLORS = {
     "baseline": "#52677B", "recovery": "#007F77", "ablation": "#B37A15",
-    "oracle": "#8A61A5",
+    "kpb": "#D1495B", "oracle": "#8A61A5",
 }
 CAVEATS = [
     "All episodes, including failures, enter Success, SPL and secondary means.",
@@ -187,10 +188,16 @@ def analyze_group(
         summary.append(row)
     differences = []
     baseline_index = methods.index("baseline")
-    for method in [m for m in methods if m != "baseline"]:
+    pairs = [(m, "baseline") for m in methods if m != "baseline"]
+    if "kpb" in methods and "recovery" in methods:
+        pairs.append(("kpb", "recovery"))
+    if "kpb" in methods and "oracle" in methods:
+        pairs.append(("kpb", "oracle"))
+    for method, ref_method in pairs:
         mi = methods.index(method)
+        ri = methods.index(ref_method)
         for j, metric in enumerate(METRICS):
-            c1, c0 = mi * len(METRICS) + j, baseline_index * len(METRICS) + j
+            c1, c0 = mi * len(METRICS) + j, ri * len(METRICS) + j
             # For optional metrics, differences are means of paired complete cases.
             valid_pair = np.isfinite(values[:, c1]) & np.isfinite(values[:, c0])
             if np.all(valid_pair):
@@ -204,7 +211,7 @@ def analyze_group(
                 delta_mean, delta_draws = np.nan, np.array([np.nan])
             lo, hi = interval(delta_draws)
             differences.append({
-                "group_type": group_type, "group": group, "comparison": f"{method}-baseline",
+                "group_type": group_type, "group": group, "comparison": f"{method}-{ref_method}",
                 "metric": metric, "n_pairs": int(valid_pair.sum()), "mean_difference": finite_number(delta_mean),
                 "ci_low": lo, "ci_high": hi,
             })
@@ -303,28 +310,52 @@ def plot_results(frame: pd.DataFrame, result: Dict[str, Any], output: Path) -> N
     save(fig, "main_results")
 
     baseline = frame.loc[frame.method == "baseline"].set_index(KEY_COLUMNS).sort_index()
-    recovery = frame.loc[frame.method == "recovery"].set_index(KEY_COLUMNS).loc[baseline.index]
+    primary_method = "kpb" if "kpb" in methods else "recovery"
+    primary_label = METHOD_LABELS.get(primary_method, primary_method)
+    primary = frame.loc[frame.method == primary_method].set_index(KEY_COLUMNS).loc[baseline.index]
     fig, ax = plt.subplots(figsize=(8.6, 6.7))
     split_colors = ["#007F77", "#A66910", "#6773B5", "#993F5B"]
     for i, split in enumerate(sorted(baseline.split.unique())):
         mask = baseline.split == split
-        ax.scatter(baseline.loc[mask, "spl"], recovery.loc[mask, "spl"], s=34,
+        ax.scatter(baseline.loc[mask, "spl"], primary.loc[mask, "spl"], s=34,
                    color=split_colors[i % len(split_colors)], alpha=0.58, edgecolors="white", linewidths=0.4, label=split)
     ax.plot([0, 1], [0, 1], "--", color="#84929B", linewidth=1, zorder=0)
-    ax.set(xlim=(-0.035, 1.035), ylim=(-0.035, 1.035), xlabel="Baseline SPL", ylabel="Recovery SPL")
+    ax.set(xlim=(-0.035, 1.035), ylim=(-0.035, 1.035), xlabel="Baseline SPL", ylabel=f"{primary_label} SPL")
     ax.set_aspect("equal", adjustable="box")
     ax.set_title("Paired episode outcomes", loc="left", fontsize=16, weight="bold")
     # Keep explanatory text outside the data region, including the important
     # rescued episodes at x=0 and regression cases near (1, 0).
     ax.legend(loc="upper left", bbox_to_anchor=(1.02, 0.55), frameon=False)
-    improved = int((recovery.spl.to_numpy() > baseline.spl.to_numpy() + 1e-8).sum())
-    worse = int((recovery.spl.to_numpy() < baseline.spl.to_numpy() - 1e-8).sum())
+    improved = int((primary.spl.to_numpy() > baseline.spl.to_numpy() + 1e-8).sum())
+    worse = int((primary.spl.to_numpy() < baseline.spl.to_numpy() - 1e-8).sum())
     tied = n - improved - worse
-    joint_failures = int(((baseline.success.to_numpy() == 0) & (recovery.success.to_numpy() == 0)).sum())
+    joint_failures = int(((baseline.success.to_numpy() == 0) & (primary.success.to_numpy() == 0)).sum())
     ax.text(1.03, 0.97, f"Higher SPL: {improved}\nLower SPL: {worse}\nTied: {tied}\nBoth fail: {joint_failures}", transform=ax.transAxes, va="top", fontsize=10)
-    fig.text(0.11, 0.025, "One point per episode; coincident points overlap. Above the diagonal favors recovery.", fontsize=9, color="#435261")
+    fig.text(0.11, 0.025, f"One point per episode; coincident points overlap. Above the diagonal favors {primary_label}.", fontsize=9, color="#435261")
     fig.subplots_adjust(left=0.11, right=0.73, bottom=0.14, top=0.90)
     save(fig, "paired_spl")
+
+    if "kpb" in methods and "recovery" in methods:
+        rec = frame.loc[frame.method == "recovery"].set_index(KEY_COLUMNS).loc[baseline.index]
+        kpb = frame.loc[frame.method == "kpb"].set_index(KEY_COLUMNS).loc[baseline.index]
+        fig, ax = plt.subplots(figsize=(8.6, 6.7))
+        for i, split in enumerate(sorted(baseline.split.unique())):
+            mask = baseline.split == split
+            ax.scatter(rec.loc[mask, "spl"], kpb.loc[mask, "spl"], s=34,
+                       color=split_colors[i % len(split_colors)], alpha=0.58, edgecolors="white", linewidths=0.4, label=split)
+        ax.plot([0, 1], [0, 1], "--", color="#84929B", linewidth=1, zorder=0)
+        ax.set(xlim=(-0.035, 1.035), ylim=(-0.035, 1.035), xlabel="Turn90-Walk8 recovery SPL", ylabel="Kinesthetic Pledge-Bug (KPB) SPL")
+        ax.set_aspect("equal", adjustable="box")
+        ax.set_title("Paired outcomes: KPB vs Turn90-Walk8", loc="left", fontsize=16, weight="bold")
+        ax.legend(loc="upper left", bbox_to_anchor=(1.02, 0.55), frameon=False)
+        imp = int((kpb.spl.to_numpy() > rec.spl.to_numpy() + 1e-8).sum())
+        wrs = int((kpb.spl.to_numpy() < rec.spl.to_numpy() - 1e-8).sum())
+        td = n - imp - wrs
+        jf = int(((rec.success.to_numpy() == 0) & (kpb.success.to_numpy() == 0)).sum())
+        ax.text(1.03, 0.97, f"Higher SPL: {imp}\nLower SPL: {wrs}\nTied: {td}\nBoth fail: {jf}", transform=ax.transAxes, va="top", fontsize=10)
+        fig.text(0.11, 0.025, "One point per episode; above the diagonal favors Kinesthetic Pledge-Bug (KPB).", fontsize=9, color="#435261")
+        fig.subplots_adjust(left=0.11, right=0.73, bottom=0.14, top=0.90)
+        save(fig, "paired_spl_vs_recovery")
 
     include_streak = frame.longest_collision_streak.notna().any()
     metrics = ["collisions", "longest_collision_streak"] if include_streak else ["collisions"]
