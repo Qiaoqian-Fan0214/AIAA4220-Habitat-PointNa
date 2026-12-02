@@ -1,0 +1,2207 @@
+{
+  "seed": 20261202,
+  "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+  "n_episodes": 100,
+  "episodes": [
+    {
+      "episode_id": "0",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.6895935535430908,
+        -1.600250005722046,
+        7.142725467681885
+      ],
+      "start_rotation": [
+        0.0,
+        -0.8645668232375979,
+        0.0,
+        0.5025178684950896
+      ],
+      "goal_position": [
+        3.3474655151367188,
+        -1.600250005722046,
+        4.558882713317871
+      ],
+      "geodesic_distance": 5.2935991287231445,
+      "euclidean_distance": 3.0699808597564697
+    },
+    {
+      "episode_id": "1",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.4973706007003784,
+        -1.600250005722046,
+        -0.24693363904953003
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5603671504884805,
+        0.0,
+        0.8282443218359065
+      ],
+      "goal_position": [
+        4.103002548217773,
+        -1.600250005722046,
+        3.9919984340667725
+      ],
+      "geodesic_distance": 6.498237133026123,
+      "euclidean_distance": 5.564991474151611
+    },
+    {
+      "episode_id": "2",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.6956686973571777,
+        -1.600250005722046,
+        6.8149800300598145
+      ],
+      "start_rotation": [
+        0.0,
+        0.661708336886163,
+        0.0,
+        0.7497613466266104
+      ],
+      "goal_position": [
+        0.8860618472099304,
+        -1.600250005722046,
+        -0.9787241816520691
+      ],
+      "geodesic_distance": 8.161046981811523,
+      "euclidean_distance": 7.835641860961914
+    },
+    {
+      "episode_id": "3",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.5694934129714966,
+        -1.600250005722046,
+        3.8861663341522217
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9143986529431051,
+        0.0,
+        0.40481490028880474
+      ],
+      "goal_position": [
+        -0.09261605143547058,
+        -1.600250005722046,
+        6.238661766052246
+      ],
+      "geodesic_distance": 2.8804240226745605,
+      "euclidean_distance": 2.8804240226745605
+    },
+    {
+      "episode_id": "4",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.1025445461273193,
+        -1.600250005722046,
+        4.118780136108398
+      ],
+      "start_rotation": [
+        0.0,
+        0.01988476061692223,
+        0.0,
+        0.999802278600728
+      ],
+      "goal_position": [
+        -0.7490148544311523,
+        -1.600250005722046,
+        3.7284867763519287
+      ],
+      "geodesic_distance": 2.8781449794769287,
+      "euclidean_distance": 2.8781449794769287
+    },
+    {
+      "episode_id": "5",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.5097042322158813,
+        -1.600250005722046,
+        -0.2259930670261383
+      ],
+      "start_rotation": [
+        0.0,
+        0.1456622380658272,
+        0.0,
+        0.9893343784594035
+      ],
+      "goal_position": [
+        1.5659754276275635,
+        -1.600250005722046,
+        5.533637046813965
+      ],
+      "geodesic_distance": 5.901782035827637,
+      "euclidean_distance": 5.855685234069824
+    },
+    {
+      "episode_id": "6",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.5661513805389404,
+        -1.600250005722046,
+        2.6354494094848633
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9996425051023231,
+        0.0,
+        0.02673690320048162
+      ],
+      "goal_position": [
+        0.6853429675102234,
+        -1.600250005722046,
+        2.6193385124206543
+      ],
+      "geodesic_distance": 2.8808534145355225,
+      "euclidean_distance": 2.8808534145355225
+    },
+    {
+      "episode_id": "7",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.24053692817688,
+        -1.5989586114883423,
+        -2.029217481613159
+      ],
+      "start_rotation": [
+        0.0,
+        -0.08093654069150512,
+        0.0,
+        0.9967192565516593
+      ],
+      "goal_position": [
+        2.0165205001831055,
+        -1.600250005722046,
+        3.5737316608428955
+      ],
+      "geodesic_distance": 7.3350934982299805,
+      "euclidean_distance": 5.607425689697266
+    },
+    {
+      "episode_id": "8",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.6437142491340637,
+        -1.600250005722046,
+        4.512589454650879
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9935683984901007,
+        0.0,
+        0.11323355298592604
+      ],
+      "goal_position": [
+        1.722477912902832,
+        -1.600250005722046,
+        6.575031280517578
+      ],
+      "geodesic_distance": 2.3275303840637207,
+      "euclidean_distance": 2.3275303840637207
+    },
+    {
+      "episode_id": "9",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.7506530284881592,
+        -1.600250005722046,
+        3.5373969078063965
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5001029318080557,
+        0.0,
+        0.865965967920788
+      ],
+      "goal_position": [
+        1.6118494272232056,
+        -1.600250005722046,
+        0.4671814441680908
+      ],
+      "geodesic_distance": 3.8977599143981934,
+      "euclidean_distance": 3.0733513832092285
+    },
+    {
+      "episode_id": "10",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.44330519437789917,
+        -1.600250005722046,
+        -0.15385979413986206
+      ],
+      "start_rotation": [
+        0.0,
+        -0.8894086682091502,
+        0.0,
+        0.4571129192162761
+      ],
+      "goal_position": [
+        5.418033599853516,
+        -1.600250005722046,
+        0.9339464902877808
+      ],
+      "geodesic_distance": 5.2241644859313965,
+      "euclidean_distance": 5.092273235321045
+    },
+    {
+      "episode_id": "11",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.473517894744873,
+        -1.600250005722046,
+        2.450242042541504
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9724709550050196,
+        0.0,
+        0.23302412251014962
+      ],
+      "goal_position": [
+        -0.2486162632703781,
+        -1.586188554763794,
+        0.3860047161579132
+      ],
+      "geodesic_distance": 8.257201194763184,
+      "euclidean_distance": 7.031952857971191
+    },
+    {
+      "episode_id": "12",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.020918369293213,
+        -1.600250005722046,
+        4.065423011779785
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9779822094352574,
+        0.0,
+        0.20868827956579744
+      ],
+      "goal_position": [
+        2.6809868812561035,
+        -1.600250005722046,
+        4.411121368408203
+      ],
+      "geodesic_distance": 4.327266216278076,
+      "euclidean_distance": 3.3577747344970703
+    },
+    {
+      "episode_id": "13",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.04856014251709,
+        -1.600250005722046,
+        3.9805350303649902
+      ],
+      "start_rotation": [
+        0.0,
+        -0.4987973465422339,
+        0.0,
+        0.866718643553043
+      ],
+      "goal_position": [
+        2.162169933319092,
+        -1.600250005722046,
+        4.340610980987549
+      ],
+      "geodesic_distance": 2.530730724334717,
+      "euclidean_distance": 1.9204485416412354
+    },
+    {
+      "episode_id": "14",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.960214614868164,
+        -1.600250005722046,
+        7.4536237716674805
+      ],
+      "start_rotation": [
+        0.0,
+        0.494988109134724,
+        0.0,
+        0.8688997478508269
+      ],
+      "goal_position": [
+        1.6962753534317017,
+        -1.600250005722046,
+        0.5457412004470825
+      ],
+      "geodesic_distance": 10.097835540771484,
+      "euclidean_distance": 8.11788272857666
+    },
+    {
+      "episode_id": "15",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.697291851043701,
+        -1.600250005722046,
+        3.2400197982788086
+      ],
+      "start_rotation": [
+        0.0,
+        -0.3937194155681227,
+        0.0,
+        0.9192306684422011
+      ],
+      "goal_position": [
+        5.492491245269775,
+        -1.600250005722046,
+        0.09052067995071411
+      ],
+      "geodesic_distance": 10.368016242980957,
+      "euclidean_distance": 3.24833607673645
+    },
+    {
+      "episode_id": "16",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.7461363077163696,
+        -1.600250005722046,
+        3.8588809967041016
+      ],
+      "start_rotation": [
+        0.0,
+        -0.27242927122958,
+        0.0,
+        0.962175811469671
+      ],
+      "goal_position": [
+        1.3042765855789185,
+        -1.600250005722046,
+        7.610300064086914
+      ],
+      "geodesic_distance": 3.7773516178131104,
+      "euclidean_distance": 3.7773516178131104
+    },
+    {
+      "episode_id": "17",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.203500270843506,
+        -1.600250005722046,
+        2.8284358978271484
+      ],
+      "start_rotation": [
+        0.0,
+        -0.1807329537303733,
+        0.0,
+        0.9835322055916088
+      ],
+      "goal_position": [
+        5.602032661437988,
+        -1.600250005722046,
+        7.205742835998535
+      ],
+      "geodesic_distance": 4.4194464683532715,
+      "euclidean_distance": 4.418436050415039
+    },
+    {
+      "episode_id": "18",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.108302116394043,
+        -1.600250005722046,
+        5.088492393493652
+      ],
+      "start_rotation": [
+        0.0,
+        0.0995139533558416,
+        0.0,
+        0.9950361667233465
+      ],
+      "goal_position": [
+        0.6539726257324219,
+        -1.600250005722046,
+        -0.17087475955486298
+      ],
+      "geodesic_distance": 9.553170204162598,
+      "euclidean_distance": 7.576981544494629
+    },
+    {
+      "episode_id": "19",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.78670334815979,
+        -1.600250005722046,
+        1.1571712493896484
+      ],
+      "start_rotation": [
+        0.0,
+        -0.22963117867991475,
+        0.0,
+        0.9732777207858366
+      ],
+      "goal_position": [
+        -0.644565999507904,
+        -1.4131641387939453,
+        -0.6088972091674805
+      ],
+      "geodesic_distance": 4.80403470993042,
+      "euclidean_distance": 4.773902416229248
+    },
+    {
+      "episode_id": "20",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.2721967697143555,
+        -1.600250005722046,
+        1.3058634996414185
+      ],
+      "start_rotation": [
+        0.0,
+        -0.3578420132140084,
+        0.0,
+        0.9337821446027684
+      ],
+      "goal_position": [
+        -0.17760224640369415,
+        -1.600250005722046,
+        5.029606819152832
+      ],
+      "geodesic_distance": 7.265688896179199,
+      "euclidean_distance": 5.802325248718262
+    },
+    {
+      "episode_id": "21",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.524528741836548,
+        -1.600250005722046,
+        4.945505619049072
+      ],
+      "start_rotation": [
+        0.0,
+        0.5163750425843715,
+        0.0,
+        0.8563625490386584
+      ],
+      "goal_position": [
+        6.302213668823242,
+        -1.600250005722046,
+        5.961750030517578
+      ],
+      "geodesic_distance": 6.621193885803223,
+      "euclidean_distance": 3.9119887351989746
+    },
+    {
+      "episode_id": "22",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.6515066623687744,
+        -1.600250005722046,
+        0.8063863515853882
+      ],
+      "start_rotation": [
+        0.0,
+        0.21756876862982324,
+        0.0,
+        0.9760449943096386
+      ],
+      "goal_position": [
+        1.229417085647583,
+        -1.600250005722046,
+        7.12153434753418
+      ],
+      "geodesic_distance": 6.3688483238220215,
+      "euclidean_distance": 6.341535568237305
+    },
+    {
+      "episode_id": "23",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.594156265258789,
+        -1.600250005722046,
+        3.8333048820495605
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9109897691486644,
+        0.0,
+        0.41242895207109703
+      ],
+      "goal_position": [
+        1.5871727466583252,
+        -1.600250005722046,
+        6.027710914611816
+      ],
+      "geodesic_distance": 3.7989578247070312,
+      "euclidean_distance": 2.973785638809204
+    },
+    {
+      "episode_id": "24",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.9563649892807007,
+        -1.600250005722046,
+        4.60740327835083
+      ],
+      "start_rotation": [
+        0.0,
+        -0.08271527785611188,
+        0.0,
+        0.9965732199939883
+      ],
+      "goal_position": [
+        6.113110542297363,
+        -1.600250005722046,
+        4.225183010101318
+      ],
+      "geodesic_distance": 4.984404563903809,
+      "euclidean_distance": 4.174281120300293
+    },
+    {
+      "episode_id": "25",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.7747248411178589,
+        -1.600250005722046,
+        -0.26372671127319336
+      ],
+      "start_rotation": [
+        0.0,
+        -0.45763788573821035,
+        0.0,
+        0.8891386649657413
+      ],
+      "goal_position": [
+        5.692691802978516,
+        -1.600250005722046,
+        2.4185163974761963
+      ],
+      "geodesic_distance": 7.686457633972168,
+      "euclidean_distance": 5.601859092712402
+    },
+    {
+      "episode_id": "26",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.9953882694244385,
+        -1.600250005722046,
+        3.634188175201416
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6403789236392777,
+        0.0,
+        0.7680591345453812
+      ],
+      "goal_position": [
+        0.17192164063453674,
+        -1.5986778736114502,
+        -0.005402356386184692
+      ],
+      "geodesic_distance": 4.575950622558594,
+      "euclidean_distance": 4.070829391479492
+    },
+    {
+      "episode_id": "27",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.9005451202392578,
+        -1.600250005722046,
+        -0.4911681115627289
+      ],
+      "start_rotation": [
+        0.0,
+        -0.09502746841015777,
+        0.0,
+        0.995474650730774
+      ],
+      "goal_position": [
+        4.107331275939941,
+        -1.600250005722046,
+        1.011757493019104
+      ],
+      "geodesic_distance": 3.1264519691467285,
+      "euclidean_distance": 2.6699607372283936
+    },
+    {
+      "episode_id": "28",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.3097679615020752,
+        -1.600250005722046,
+        0.23710383474826813
+      ],
+      "start_rotation": [
+        0.0,
+        0.9848395399981104,
+        0.0,
+        0.17346780812678267
+      ],
+      "goal_position": [
+        1.0936613082885742,
+        -1.5243968963623047,
+        -2.052330493927002
+      ],
+      "geodesic_distance": 2.406296730041504,
+      "euclidean_distance": 2.3008620738983154
+    },
+    {
+      "episode_id": "29",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.961434364318848,
+        -1.600250005722046,
+        1.1818842887878418
+      ],
+      "start_rotation": [
+        0.0,
+        -0.22491394966948697,
+        0.0,
+        0.9743786303301564
+      ],
+      "goal_position": [
+        5.097517967224121,
+        -1.600250005722046,
+        -2.0712759494781494
+      ],
+      "geodesic_distance": 3.3877596855163574,
+      "euclidean_distance": 3.365917921066284
+    },
+    {
+      "episode_id": "30",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.997128009796143,
+        -1.600250005722046,
+        1.6077682971954346
+      ],
+      "start_rotation": [
+        0.0,
+        -0.7715282580492593,
+        0.0,
+        0.6361950542337433
+      ],
+      "goal_position": [
+        0.006408229470252991,
+        -1.600250005722046,
+        5.104161739349365
+      ],
+      "geodesic_distance": 8.072710037231445,
+      "euclidean_distance": 6.093607425689697
+    },
+    {
+      "episode_id": "31",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.4867895841598511,
+        -1.600250005722046,
+        0.9082902669906616
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9695995175782939,
+        0.0,
+        0.24469731406768605
+      ],
+      "goal_position": [
+        2.1287569999694824,
+        -1.600250005722046,
+        6.132694721221924
+      ],
+      "geodesic_distance": 5.615900039672852,
+      "euclidean_distance": 5.476354598999023
+    },
+    {
+      "episode_id": "32",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.5915501117706299,
+        -1.600250005722046,
+        4.517595291137695
+      ],
+      "start_rotation": [
+        0.0,
+        0.8989960567696518,
+        0.0,
+        0.4379567215063801
+      ],
+      "goal_position": [
+        6.291756629943848,
+        -1.600250005722046,
+        6.422825813293457
+      ],
+      "geodesic_distance": 8.006129264831543,
+      "euclidean_distance": 6.01017951965332
+    },
+    {
+      "episode_id": "33",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.23497045040130615,
+        -1.600250005722046,
+        1.1354881525039673
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6458988279267714,
+        0.0,
+        0.7634230177842576
+      ],
+      "goal_position": [
+        -0.720116138458252,
+        -1.600250005722046,
+        4.579113006591797
+      ],
+      "geodesic_distance": 3.573617696762085,
+      "euclidean_distance": 3.573617696762085
+    },
+    {
+      "episode_id": "34",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.639028787612915,
+        -1.600250005722046,
+        1.7540886402130127
+      ],
+      "start_rotation": [
+        0.0,
+        -0.22008100676987985,
+        0.0,
+        0.9754815992417059
+      ],
+      "goal_position": [
+        3.508610725402832,
+        -1.600250005722046,
+        3.848015069961548
+      ],
+      "geodesic_distance": 4.725914001464844,
+      "euclidean_distance": 2.8071095943450928
+    },
+    {
+      "episode_id": "35",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.896340370178223,
+        -1.600250005722046,
+        6.963510990142822
+      ],
+      "start_rotation": [
+        0.0,
+        -0.3604352200157,
+        0.0,
+        0.9327842473864114
+      ],
+      "goal_position": [
+        0.07177253067493439,
+        -1.600250005722046,
+        4.690694332122803
+      ],
+      "geodesic_distance": 7.346347808837891,
+      "euclidean_distance": 5.333118438720703
+    },
+    {
+      "episode_id": "36",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.2926101684570312,
+        -1.600250005722046,
+        2.9404873847961426
+      ],
+      "start_rotation": [
+        0.0,
+        0.8080686029066075,
+        0.0,
+        0.5890883914970345
+      ],
+      "goal_position": [
+        1.6627919673919678,
+        -1.5106335878372192,
+        -2.136976718902588
+      ],
+      "geodesic_distance": 7.175617694854736,
+      "euclidean_distance": 5.117161750793457
+    },
+    {
+      "episode_id": "37",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.3234622478485107,
+        -1.600250005722046,
+        5.980566501617432
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6424673934338613,
+        0.0,
+        0.7663130224485946
+      ],
+      "goal_position": [
+        1.9666061401367188,
+        -1.600250005722046,
+        5.879580497741699
+      ],
+      "geodesic_distance": 5.415072441101074,
+      "euclidean_distance": 1.3606089353561401
+    },
+    {
+      "episode_id": "38",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.822511613368988,
+        -1.600250005722046,
+        3.7905049324035645
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6790549703131445,
+        0.0,
+        0.7340874248296414
+      ],
+      "goal_position": [
+        4.407756328582764,
+        -1.600250005722046,
+        2.209857225418091
+      ],
+      "geodesic_distance": 3.918217182159424,
+      "euclidean_distance": 3.918217182159424
+    },
+    {
+      "episode_id": "39",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.922483444213867,
+        -1.600250005722046,
+        2.3242902755737305
+      ],
+      "start_rotation": [
+        0.0,
+        -0.8886283343656403,
+        0.0,
+        0.4586280446751462
+      ],
+      "goal_position": [
+        2.601668119430542,
+        -1.600250005722046,
+        3.2859883308410645
+      ],
+      "geodesic_distance": 2.8039169311523438,
+      "euclidean_distance": 2.5121798515319824
+    },
+    {
+      "episode_id": "40",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.108309507369995,
+        -1.5210468769073486,
+        -2.1631226539611816
+      ],
+      "start_rotation": [
+        0.0,
+        -0.10342311293085572,
+        0.0,
+        0.9946374513920595
+      ],
+      "goal_position": [
+        1.1184041500091553,
+        -1.600250005722046,
+        2.7226428985595703
+      ],
+      "geodesic_distance": 6.002023220062256,
+      "euclidean_distance": 4.985668659210205
+    },
+    {
+      "episode_id": "41",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.7333904504776001,
+        -1.600250005722046,
+        6.030521869659424
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9999999997919917,
+        0.0,
+        2.039648402283472e-05
+      ],
+      "goal_position": [
+        -0.3341977000236511,
+        -1.600250005722046,
+        1.317110300064087
+      ],
+      "geodesic_distance": 4.832803249359131,
+      "euclidean_distance": 4.832803249359131
+    },
+    {
+      "episode_id": "42",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.439496040344238,
+        -1.600250005722046,
+        0.34637489914894104
+      ],
+      "start_rotation": [
+        0.0,
+        -0.817440906222165,
+        0.0,
+        0.5760124693395843
+      ],
+      "goal_position": [
+        0.695771336555481,
+        -1.600250005722046,
+        1.2503199577331543
+      ],
+      "geodesic_distance": 5.892075061798096,
+      "euclidean_distance": 5.8144211769104
+    },
+    {
+      "episode_id": "43",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.163319110870361,
+        -1.600250005722046,
+        5.943591117858887
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5677271915630863,
+        0.0,
+        0.8232167612238533
+      ],
+      "goal_position": [
+        1.1638777256011963,
+        -1.600250005722046,
+        4.360611915588379
+      ],
+      "geodesic_distance": 4.942305564880371,
+      "euclidean_distance": 3.3915293216705322
+    },
+    {
+      "episode_id": "44",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.7655982971191406,
+        -1.600250005722046,
+        -0.2899991273880005
+      ],
+      "start_rotation": [
+        0.0,
+        0.5481568727553214,
+        0.0,
+        0.8363755393668004
+      ],
+      "goal_position": [
+        1.6391814947128296,
+        -1.600250005722046,
+        3.9952197074890137
+      ],
+      "geodesic_distance": 6.65491247177124,
+      "euclidean_distance": 4.7838006019592285
+    },
+    {
+      "episode_id": "45",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.153158187866211,
+        -1.600250005722046,
+        6.19529914855957
+      ],
+      "start_rotation": [
+        0.0,
+        0.11258086441767555,
+        0.0,
+        0.993642565999952
+      ],
+      "goal_position": [
+        3.9689786434173584,
+        -1.600250005722046,
+        2.776310920715332
+      ],
+      "geodesic_distance": 4.356723308563232,
+      "euclidean_distance": 4.057107448577881
+    },
+    {
+      "episode_id": "46",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.677509307861328,
+        -1.600250005722046,
+        3.858410358428955
+      ],
+      "start_rotation": [
+        0.0,
+        0.9398737321403358,
+        0.0,
+        0.34152213344466614
+      ],
+      "goal_position": [
+        0.8899199366569519,
+        -1.600250005722046,
+        6.4220991134643555
+      ],
+      "geodesic_distance": 6.510534286499023,
+      "euclidean_distance": 5.430792808532715
+    },
+    {
+      "episode_id": "47",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.552536964416504,
+        -1.600250005722046,
+        4.390216827392578
+      ],
+      "start_rotation": [
+        0.0,
+        0.6655118067329885,
+        0.0,
+        0.7463873224398934
+      ],
+      "goal_position": [
+        5.657780170440674,
+        -1.600250005722046,
+        6.3954572677612305
+      ],
+      "geodesic_distance": 3.7458736896514893,
+      "euclidean_distance": 2.9074108600616455
+    },
+    {
+      "episode_id": "48",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.4901447892189026,
+        -1.600250005722046,
+        1.4492756128311157
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9402420890958068,
+        0.0,
+        0.3405067016855219
+      ],
+      "goal_position": [
+        0.8735438585281372,
+        -1.5019936561584473,
+        -2.071389675140381
+      ],
+      "geodesic_distance": 3.542842388153076,
+      "euclidean_distance": 3.542842388153076
+    },
+    {
+      "episode_id": "49",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.996311187744141,
+        -1.600250005722046,
+        0.09314478933811188
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9781137799993955,
+        0.0,
+        0.20807074127636013
+      ],
+      "goal_position": [
+        2.2554070949554443,
+        -1.600250005722046,
+        5.149094104766846
+      ],
+      "geodesic_distance": 9.572595596313477,
+      "euclidean_distance": 6.289434432983398
+    },
+    {
+      "episode_id": "50",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.272238254547119,
+        -1.600250005722046,
+        3.6682534217834473
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5285354601889483,
+        0.0,
+        0.8489112246418095
+      ],
+      "goal_position": [
+        -0.2057175189256668,
+        -1.600250005722046,
+        2.999101161956787
+      ],
+      "geodesic_distance": 4.527676582336426,
+      "euclidean_distance": 4.527676582336426
+    },
+    {
+      "episode_id": "51",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        -0.5343165993690491,
+        -1.600250005722046,
+        5.860764026641846
+      ],
+      "start_rotation": [
+        0.0,
+        0.12228289520031463,
+        0.0,
+        0.9924952864076629
+      ],
+      "goal_position": [
+        -0.5148089528083801,
+        -1.600250005722046,
+        1.0226871967315674
+      ],
+      "geodesic_distance": 4.840978622436523,
+      "euclidean_distance": 4.83811616897583
+    },
+    {
+      "episode_id": "52",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.8435404896736145,
+        -1.600250005722046,
+        6.147775173187256
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9748206756675614,
+        0.0,
+        0.22299024707605275
+      ],
+      "goal_position": [
+        3.5163681507110596,
+        -1.600250005722046,
+        6.718014240264893
+      ],
+      "geodesic_distance": 6.950387477874756,
+      "euclidean_distance": 2.732980251312256
+    },
+    {
+      "episode_id": "53",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        -0.6186794638633728,
+        -1.600250005722046,
+        3.0268633365631104
+      ],
+      "start_rotation": [
+        0.0,
+        0.9735984098831861,
+        0.0,
+        0.2282676855644079
+      ],
+      "goal_position": [
+        3.821139335632324,
+        -1.600250005722046,
+        1.2161211967468262
+      ],
+      "geodesic_distance": 4.957638740539551,
+      "euclidean_distance": 4.794870376586914
+    },
+    {
+      "episode_id": "54",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.0236926078796387,
+        -1.600250005722046,
+        6.512565612792969
+      ],
+      "start_rotation": [
+        0.0,
+        0.3935911098418972,
+        0.0,
+        0.9192856129916445
+      ],
+      "goal_position": [
+        6.136259078979492,
+        -1.600250005722046,
+        -0.6745630502700806
+      ],
+      "geodesic_distance": 11.351333618164062,
+      "euclidean_distance": 8.280580520629883
+    },
+    {
+      "episode_id": "55",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.7814986705780029,
+        -1.600250005722046,
+        -1.2993147373199463
+      ],
+      "start_rotation": [
+        0.0,
+        0.2157952872676824,
+        0.0,
+        0.9764386278681617
+      ],
+      "goal_position": [
+        6.130829811096191,
+        -1.600250005722046,
+        3.47792387008667
+      ],
+      "geodesic_distance": 9.44493579864502,
+      "euclidean_distance": 7.17198371887207
+    },
+    {
+      "episode_id": "56",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.9052857160568237,
+        -1.600250005722046,
+        1.428406834602356
+      ],
+      "start_rotation": [
+        0.0,
+        -0.7114454169766972,
+        0.0,
+        0.7027413597212373
+      ],
+      "goal_position": [
+        3.6240551471710205,
+        -1.600250005722046,
+        -0.5233076810836792
+      ],
+      "geodesic_distance": 3.0773801803588867,
+      "euclidean_distance": 2.6006457805633545
+    },
+    {
+      "episode_id": "57",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.230856418609619,
+        -1.600250005722046,
+        4.385056495666504
+      ],
+      "start_rotation": [
+        0.0,
+        0.5042432092837873,
+        0.0,
+        0.863561686210769
+      ],
+      "goal_position": [
+        -0.008143037557601929,
+        -1.600250005722046,
+        3.59952449798584
+      ],
+      "geodesic_distance": 6.575599670410156,
+      "euclidean_distance": 6.288257122039795
+    },
+    {
+      "episode_id": "58",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.686752438545227,
+        -1.600250005722046,
+        -0.38119715452194214
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5140530519873009,
+        0.0,
+        0.8577583924057761
+      ],
+      "goal_position": [
+        5.792949199676514,
+        -1.600250005722046,
+        -1.0781912803649902
+      ],
+      "geodesic_distance": 6.49410343170166,
+      "euclidean_distance": 4.164931774139404
+    },
+    {
+      "episode_id": "59",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        4.001550674438477,
+        -1.600250005722046,
+        2.6074185371398926
+      ],
+      "start_rotation": [
+        0.0,
+        0.8177994993849138,
+        0.0,
+        0.575503239613631
+      ],
+      "goal_position": [
+        5.823805332183838,
+        -1.600250005722046,
+        1.307543396949768
+      ],
+      "geodesic_distance": 9.743144989013672,
+      "euclidean_distance": 2.2383670806884766
+    },
+    {
+      "episode_id": "60",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.1791800856590271,
+        -1.600250005722046,
+        0.6724677681922913
+      ],
+      "start_rotation": [
+        0.0,
+        0.9262568898812856,
+        0.0,
+        0.3768927883993641
+      ],
+      "goal_position": [
+        5.4792704582214355,
+        -1.600250005722046,
+        4.01220178604126
+      ],
+      "geodesic_distance": 7.189882755279541,
+      "euclidean_distance": 6.264565467834473
+    },
+    {
+      "episode_id": "61",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.0654683113098145,
+        -1.600250005722046,
+        1.1318764686584473
+      ],
+      "start_rotation": [
+        0.0,
+        -0.23215860218231113,
+        0.0,
+        0.9726779443540166
+      ],
+      "goal_position": [
+        0.6111289262771606,
+        -1.600250005722046,
+        -1.192633867263794
+      ],
+      "geodesic_distance": 5.422524452209473,
+      "euclidean_distance": 5.024389266967773
+    },
+    {
+      "episode_id": "62",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.7886624336242676,
+        -1.600250005722046,
+        0.588589072227478
+      ],
+      "start_rotation": [
+        0.0,
+        -0.14799380528985573,
+        0.0,
+        0.9889882878961855
+      ],
+      "goal_position": [
+        3.49117374420166,
+        -1.600250005722046,
+        5.164985656738281
+      ],
+      "geodesic_distance": 6.672828197479248,
+      "euclidean_distance": 4.882822036743164
+    },
+    {
+      "episode_id": "63",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.4943118393421173,
+        -1.575978398323059,
+        -0.5783231258392334
+      ],
+      "start_rotation": [
+        0.0,
+        0.09583612206319404,
+        0.0,
+        0.9953971256277007
+      ],
+      "goal_position": [
+        6.113229274749756,
+        -1.600250005722046,
+        -0.9969114661216736
+      ],
+      "geodesic_distance": 6.8239521980285645,
+      "euclidean_distance": 5.63454008102417
+    },
+    {
+      "episode_id": "64",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.611128807067871,
+        -1.600250005722046,
+        6.561064720153809
+      ],
+      "start_rotation": [
+        0.0,
+        0.9145105420672478,
+        0.0,
+        0.40456206995697047
+      ],
+      "goal_position": [
+        -0.13924993574619293,
+        -1.600250005722046,
+        5.264573574066162
+      ],
+      "geodesic_distance": 9.284852981567383,
+      "euclidean_distance": 6.873754501342773
+    },
+    {
+      "episode_id": "65",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.8311734795570374,
+        -1.600250005722046,
+        6.561344146728516
+      ],
+      "start_rotation": [
+        0.0,
+        -0.2697187616567449,
+        0.0,
+        0.9629391411768202
+      ],
+      "goal_position": [
+        1.6120002269744873,
+        -1.600250005722046,
+        4.151216506958008
+      ],
+      "geodesic_distance": 2.5334572792053223,
+      "euclidean_distance": 2.5334572792053223
+    },
+    {
+      "episode_id": "66",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.214430332183838,
+        -1.600250005722046,
+        4.096951961517334
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9784600198739479,
+        0.0,
+        0.20643640548186604
+      ],
+      "goal_position": [
+        5.474092483520508,
+        -1.600250005722046,
+        4.142797946929932
+      ],
+      "geodesic_distance": 2.817192554473877,
+      "euclidean_distance": 2.260127067565918
+    },
+    {
+      "episode_id": "67",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.7336266040802,
+        -1.600250005722046,
+        5.778200626373291
+      ],
+      "start_rotation": [
+        0.0,
+        0.34706169598118275,
+        0.0,
+        0.9378422997405614
+      ],
+      "goal_position": [
+        2.5693514347076416,
+        -1.5845301151275635,
+        -2.0903847217559814
+      ],
+      "geodesic_distance": 10.886011123657227,
+      "euclidean_distance": 7.954270839691162
+    },
+    {
+      "episode_id": "68",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        -0.4853517413139343,
+        -1.4671069383621216,
+        -1.0660194158554077
+      ],
+      "start_rotation": [
+        0.0,
+        0.9356111135029306,
+        0.0,
+        0.3530323558681362
+      ],
+      "goal_position": [
+        0.5655127167701721,
+        -1.600250005722046,
+        2.69914174079895
+      ],
+      "geodesic_distance": 4.044742107391357,
+      "euclidean_distance": 3.911327362060547
+    },
+    {
+      "episode_id": "69",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.7022765874862671,
+        -1.600250005722046,
+        5.110266208648682
+      ],
+      "start_rotation": [
+        0.0,
+        0.5098228464299311,
+        0.0,
+        0.8602794111555169
+      ],
+      "goal_position": [
+        5.739795684814453,
+        -1.600250005722046,
+        0.8322494029998779
+      ],
+      "geodesic_distance": 8.419792175292969,
+      "euclidean_distance": 6.608935356140137
+    },
+    {
+      "episode_id": "70",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.639032363891602,
+        -1.600250005722046,
+        2.6033637523651123
+      ],
+      "start_rotation": [
+        0.0,
+        0.025847259844592022,
+        0.0,
+        0.9996659037691173
+      ],
+      "goal_position": [
+        6.426641464233398,
+        -1.600250005722046,
+        0.6564410924911499
+      ],
+      "geodesic_distance": 11.78425121307373,
+      "euclidean_distance": 2.100198984146118
+    },
+    {
+      "episode_id": "71",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        -0.28028982877731323,
+        -1.600250005722046,
+        2.7242591381073
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9337838690409809,
+        0.0,
+        0.3578375132917961
+      ],
+      "goal_position": [
+        5.624316215515137,
+        -1.600250005722046,
+        -2.2314271926879883
+      ],
+      "geodesic_distance": 9.772096633911133,
+      "euclidean_distance": 7.708644866943359
+    },
+    {
+      "episode_id": "72",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.9506866931915283,
+        -1.600250005722046,
+        -0.13014701008796692
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6284964188793574,
+        0.0,
+        0.7778124783364069
+      ],
+      "goal_position": [
+        1.2030243873596191,
+        -1.600250005722046,
+        1.2732330560684204
+      ],
+      "geodesic_distance": 3.401383399963379,
+      "euclidean_distance": 3.0853078365325928
+    },
+    {
+      "episode_id": "73",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.513520240783691,
+        -1.600250005722046,
+        7.475788116455078
+      ],
+      "start_rotation": [
+        0.0,
+        -0.6752787746157515,
+        0.0,
+        0.7375625916174499
+      ],
+      "goal_position": [
+        1.7135462760925293,
+        -1.600250005722046,
+        4.890213489532471
+      ],
+      "geodesic_distance": 7.025904655456543,
+      "euclidean_distance": 4.596193790435791
+    },
+    {
+      "episode_id": "74",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.89019250869751,
+        -1.600250005722046,
+        -1.2545143365859985
+      ],
+      "start_rotation": [
+        0.0,
+        -0.8019129151090777,
+        0.0,
+        0.5974409398269097
+      ],
+      "goal_position": [
+        1.869403600692749,
+        -1.600250005722046,
+        1.2222410440444946
+      ],
+      "geodesic_distance": 5.645019054412842,
+      "euclidean_distance": 4.722400188446045
+    },
+    {
+      "episode_id": "75",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        -0.6680414080619812,
+        -1.4551976919174194,
+        -0.2257787585258484
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9748375124425844,
+        0.0,
+        0.22291663090661054
+      ],
+      "goal_position": [
+        -0.6665302515029907,
+        -1.600250005722046,
+        2.7329509258270264
+      ],
+      "geodesic_distance": 3.0032660961151123,
+      "euclidean_distance": 2.9622836112976074
+    },
+    {
+      "episode_id": "76",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.471030235290527,
+        -1.600250005722046,
+        3.94975209236145
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9892590704399996,
+        0.0,
+        0.1461728139983218
+      ],
+      "goal_position": [
+        1.19937002658844,
+        -1.600250005722046,
+        1.507314682006836
+      ],
+      "geodesic_distance": 7.208285808563232,
+      "euclidean_distance": 5.809983253479004
+    },
+    {
+      "episode_id": "77",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.224794387817383,
+        -1.600250005722046,
+        5.292765140533447
+      ],
+      "start_rotation": [
+        0.0,
+        -0.18921235761583388,
+        0.0,
+        0.9819361912698085
+      ],
+      "goal_position": [
+        1.907857060432434,
+        -1.600250005722046,
+        6.67396354675293
+      ],
+      "geodesic_distance": 7.790855407714844,
+      "euclidean_distance": 4.532511234283447
+    },
+    {
+      "episode_id": "78",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.6895267963409424,
+        -1.600250005722046,
+        7.029971122741699
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9969987732317934,
+        0.0,
+        0.07741735060242565
+      ],
+      "goal_position": [
+        4.0798845291137695,
+        -1.600250005722046,
+        2.4756500720977783
+      ],
+      "geodesic_distance": 5.573968887329102,
+      "euclidean_distance": 5.143506050109863
+    },
+    {
+      "episode_id": "79",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.8934195041656494,
+        -1.600250005722046,
+        -0.2387058436870575
+      ],
+      "start_rotation": [
+        0.0,
+        -0.7511082463669562,
+        0.0,
+        0.6601790683137082
+      ],
+      "goal_position": [
+        2.0065014362335205,
+        -1.600250005722046,
+        3.593245506286621
+      ],
+      "geodesic_distance": 4.866164684295654,
+      "euclidean_distance": 3.8336195945739746
+    },
+    {
+      "episode_id": "80",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.4160254001617432,
+        -1.600250005722046,
+        6.111424446105957
+      ],
+      "start_rotation": [
+        0.0,
+        0.7888285069439931,
+        0.0,
+        0.6146133635323191
+      ],
+      "goal_position": [
+        0.6232631802558899,
+        -1.600250005722046,
+        1.9193320274353027
+      ],
+      "geodesic_distance": 4.347352981567383,
+      "euclidean_distance": 4.266393184661865
+    },
+    {
+      "episode_id": "81",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.012505531311035,
+        -1.600250005722046,
+        5.5134077072143555
+      ],
+      "start_rotation": [
+        0.0,
+        -0.2816457800847226,
+        0.0,
+        0.9595184493069782
+      ],
+      "goal_position": [
+        4.166511058807373,
+        -1.600250005722046,
+        7.1785664558410645
+      ],
+      "geodesic_distance": 2.5540666580200195,
+      "euclidean_distance": 2.486051082611084
+    },
+    {
+      "episode_id": "82",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.529515266418457,
+        -1.600250005722046,
+        3.4026412963867188
+      ],
+      "start_rotation": [
+        0.0,
+        -0.23059154172911406,
+        0.0,
+        0.9730506363406738
+      ],
+      "goal_position": [
+        1.1878852844238281,
+        -1.600250005722046,
+        1.3303725719451904
+      ],
+      "geodesic_distance": 7.25848913192749,
+      "euclidean_distance": 5.7295122146606445
+    },
+    {
+      "episode_id": "83",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.379467010498047,
+        -1.600250005722046,
+        1.5540454387664795
+      ],
+      "start_rotation": [
+        0.0,
+        -0.5555985713522557,
+        0.0,
+        0.8314506765354951
+      ],
+      "goal_position": [
+        2.731905937194824,
+        -1.600250005722046,
+        5.0269880294799805
+      ],
+      "geodesic_distance": 8.706737518310547,
+      "euclidean_distance": 4.367025375366211
+    },
+    {
+      "episode_id": "84",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.7332853078842163,
+        -1.5927186012268066,
+        -0.7192155718803406
+      ],
+      "start_rotation": [
+        0.0,
+        -0.32680499401706536,
+        0.0,
+        0.9450917923067081
+      ],
+      "goal_position": [
+        5.363369941711426,
+        -1.600250005722046,
+        0.1317060887813568
+      ],
+      "geodesic_distance": 6.190722465515137,
+      "euclidean_distance": 4.707633018493652
+    },
+    {
+      "episode_id": "85",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.172095775604248,
+        -1.600250005722046,
+        -2.0160956382751465
+      ],
+      "start_rotation": [
+        0.0,
+        0.925781473441639,
+        0.0,
+        0.3780590739980035
+      ],
+      "goal_position": [
+        3.363701581954956,
+        -1.600250005722046,
+        3.192460775375366
+      ],
+      "geodesic_distance": 8.56669807434082,
+      "euclidean_distance": 5.3431243896484375
+    },
+    {
+      "episode_id": "86",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.14299646019935608,
+        -1.600250005722046,
+        0.7846084237098694
+      ],
+      "start_rotation": [
+        0.0,
+        -0.999734911921069,
+        0.0,
+        0.02302402845230266
+      ],
+      "goal_position": [
+        3.9675514698028564,
+        -1.600250005722046,
+        3.446202039718628
+      ],
+      "geodesic_distance": 5.188833236694336,
+      "euclidean_distance": 4.659538745880127
+    },
+    {
+      "episode_id": "87",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        6.219858169555664,
+        -1.600250005722046,
+        4.644191265106201
+      ],
+      "start_rotation": [
+        0.0,
+        0.8119332351194567,
+        0.0,
+        0.5837503076731121
+      ],
+      "goal_position": [
+        3.7739503383636475,
+        -1.600250005722046,
+        0.8608428239822388
+      ],
+      "geodesic_distance": 10.118746757507324,
+      "euclidean_distance": 4.505129337310791
+    },
+    {
+      "episode_id": "88",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.752061367034912,
+        -1.600250005722046,
+        7.2522478103637695
+      ],
+      "start_rotation": [
+        0.0,
+        0.3500153540061147,
+        0.0,
+        0.9367439628628381
+      ],
+      "goal_position": [
+        -0.20546865463256836,
+        -1.600250005722046,
+        3.735480308532715
+      ],
+      "geodesic_distance": 8.287742614746094,
+      "euclidean_distance": 6.918078899383545
+    },
+    {
+      "episode_id": "89",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.985196590423584,
+        -1.600250005722046,
+        1.48949134349823
+      ],
+      "start_rotation": [
+        0.0,
+        0.6634067787964066,
+        0.0,
+        0.7482589430451035
+      ],
+      "goal_position": [
+        3.569007158279419,
+        -1.600250005722046,
+        -0.03471425175666809
+      ],
+      "geodesic_distance": 3.0921707153320312,
+      "euclidean_distance": 2.856776714324951
+    },
+    {
+      "episode_id": "90",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        3.353356122970581,
+        -1.600250005722046,
+        6.4426469802856445
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9914058750948047,
+        0.0,
+        0.1308219814385353
+      ],
+      "goal_position": [
+        2.130526065826416,
+        -1.600250005722046,
+        1.1806089878082275
+      ],
+      "geodesic_distance": 7.806928634643555,
+      "euclidean_distance": 5.402255058288574
+    },
+    {
+      "episode_id": "91",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.579649925231934,
+        -1.600250005722046,
+        -1.2209179401397705
+      ],
+      "start_rotation": [
+        0.0,
+        0.9969082821763005,
+        0.0,
+        0.07857402196844548
+      ],
+      "goal_position": [
+        2.0590968132019043,
+        -1.5679649114608765,
+        -2.0692226886749268
+      ],
+      "geodesic_distance": 3.945432662963867,
+      "euclidean_distance": 3.621457815170288
+    },
+    {
+      "episode_id": "92",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.276177167892456,
+        -1.600250005722046,
+        5.319394111633301
+      ],
+      "start_rotation": [
+        0.0,
+        0.8801751381304614,
+        0.0,
+        0.4746490558476053
+      ],
+      "goal_position": [
+        -0.29540786147117615,
+        -1.4816187620162964,
+        -0.4427866041660309
+      ],
+      "geodesic_distance": 6.468380451202393,
+      "euclidean_distance": 6.311089515686035
+    },
+    {
+      "episode_id": "93",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.5255813598632812,
+        -1.600250005722046,
+        -0.21097642183303833
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9965048927264403,
+        0.0,
+        0.08353441669315544
+      ],
+      "goal_position": [
+        3.3425865173339844,
+        -1.600250005722046,
+        4.416311264038086
+      ],
+      "geodesic_distance": 6.42476224899292,
+      "euclidean_distance": 4.97124719619751
+    },
+    {
+      "episode_id": "94",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        5.596561908721924,
+        -1.600250005722046,
+        1.3536094427108765
+      ],
+      "start_rotation": [
+        0.0,
+        0.41324864310228826,
+        0.0,
+        0.9106182289928736
+      ],
+      "goal_position": [
+        0.7337757349014282,
+        -1.600250005722046,
+        3.254669666290283
+      ],
+      "geodesic_distance": 6.380057334899902,
+      "euclidean_distance": 5.221179962158203
+    },
+    {
+      "episode_id": "95",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.6100344061851501,
+        -1.600250005722046,
+        -0.13383281230926514
+      ],
+      "start_rotation": [
+        0.0,
+        -0.29411963719554063,
+        0.0,
+        0.9557686116503112
+      ],
+      "goal_position": [
+        2.398974657058716,
+        -1.600250005722046,
+        3.0873782634735107
+      ],
+      "geodesic_distance": 4.429930686950684,
+      "euclidean_distance": 3.684631109237671
+    },
+    {
+      "episode_id": "96",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        0.0004628673195838928,
+        -1.600250005722046,
+        2.401998996734619
+      ],
+      "start_rotation": [
+        0.0,
+        0.6329188315813528,
+        0.0,
+        0.7742181557091614
+      ],
+      "goal_position": [
+        5.884671211242676,
+        -1.600250005722046,
+        3.9515163898468018
+      ],
+      "geodesic_distance": 6.206657886505127,
+      "euclidean_distance": 6.08480978012085
+    },
+    {
+      "episode_id": "97",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.190215587615967,
+        -1.600250005722046,
+        1.245410442352295
+      ],
+      "start_rotation": [
+        0.0,
+        -0.9700588321583294,
+        0.0,
+        0.2428700519858677
+      ],
+      "goal_position": [
+        3.7850756645202637,
+        -1.600250005722046,
+        3.7369351387023926
+      ],
+      "geodesic_distance": 5.629915237426758,
+      "euclidean_distance": 2.9582552909851074
+    },
+    {
+      "episode_id": "98",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        1.9821869134902954,
+        -1.600250005722046,
+        4.470405578613281
+      ],
+      "start_rotation": [
+        0.0,
+        -0.29357818681751274,
+        0.0,
+        0.9559350648579336
+      ],
+      "goal_position": [
+        3.6225008964538574,
+        -1.600250005722046,
+        6.026023864746094
+      ],
+      "geodesic_distance": 4.264013290405273,
+      "euclidean_distance": 2.2606589794158936
+    },
+    {
+      "episode_id": "99",
+      "scene_id": "data/scene_datasets/habitat-test-scenes/apartment_1.glb",
+      "start_position": [
+        2.2608041763305664,
+        -1.600250005722046,
+        0.8705315589904785
+      ],
+      "start_rotation": [
+        0.0,
+        0.6098912834836175,
+        0.0,
+        0.792485092812922
+      ],
+      "goal_position": [
+        5.900379657745361,
+        -1.600250005722046,
+        4.669366836547852
+      ],
+      "geodesic_distance": 8.603166580200195,
+      "euclidean_distance": 5.260955810546875
+    }
+  ]
+}
