@@ -1,0 +1,16 @@
+Analysis interpretation
+=======================
+
+- All episodes, including failures, enter Success, SPL and secondary means.
+- 95% percentile intervals resample episodes within each fixed set. The same episode indices are used for all methods.
+- The pooled estimate weights episodes equally; it does not weight unequal-size sets equally.
+- The evaluation sets are disjoint episode lists, not neural-network initialization seeds.
+- Intervals describe episode variability conditional on these scenes and sets. They do not establish unseen-scene generalization.
+- Per-scene breakdowns are exploratory descriptions. Scene dependence is not removed by episode bootstrap.
+- SPL measures traveled path length rather than elapsed actions. In-place turns and collisions without displacement need not increase path length.
+- A bootstrap interval may collapse when every observed outcome is identical. This is not evidence of zero population uncertainty.
+- The oracle uses privileged path information only as a separately reported upper bound.
+- wall_seconds depends on shared hardware load and instrumentation and is descriptive only.
+
+Bootstrap resamples: 5000
+Bootstrap seed: 20261112

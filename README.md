@@ -1,4 +1,12 @@
-# AIAA4220 Habitat PointNav collision recovery
+# AIAA4220 Habitat PointNav — Kinesthetic Pledge-Bug (KPB v2.0)
+
+> **★ Start Here (Master Project Dossier)**: For the complete technical documentation, methodology, mathematical derivations, full 500-episode held-out & unseen-building results (**400/400 = 100.00%** official success, **0.9297 SPL** on All 300), 7-pillar ablations, 4 robustness stress tests, Track 5 #2 depth frontier, audit hashes, reproduction commands, and PPT/Q&A defense playbook, read [`docs/PROJECT_MASTER_DOSSIER.md`](docs/PROJECT_MASTER_DOSSIER.md).
+
+This isolated repository (`aiaa4220_habitat_v2`, branch `method-v2`) extends the course's Track 5 collision-recovery benchmark with **Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)** — a zero-training, mapless, $O(1)$-memory 2-float PointGoal controller. All original files in `aiaa4220_habitat/` remain untouched.
+
+---
+
+## Original Course Baseline Overview
 
 This project compares the course's fixed reactive PointGoal controller with one bounded modification: recovery after repeated inferred motion stalls. No policy training is used. All reported performance must come from the saved episode CSVs.
 

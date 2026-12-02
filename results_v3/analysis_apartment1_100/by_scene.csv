@@ -1,0 +1,5 @@
+scene_id,method,n,success_mean,spl_mean,soft_spl_mean,distance_to_goal_mean,collisions_mean,action_count_mean,path_length_mean,shortest_path_length_mean,recovery_count_mean,longest_collision_streak_mean,wall_seconds_mean
+data/scene_datasets/habitat-test-scenes/apartment_1.glb,baseline,100,0.41,0.4056392086832899,0.47481880951213257,3.759741612672806,283.98,309.46,,,0.0,177.9,
+data/scene_datasets/habitat-test-scenes/apartment_1.glb,kpb,100,0.89,0.7022434927048508,0.6877422130464934,1.1761465170793235,30.51,154.24,,,1.32,2.25,
+data/scene_datasets/habitat-test-scenes/apartment_1.glb,oracle,100,1.0,0.9951151648118497,0.9785239470587861,0.08447534762788561,0.02,47.09,,,0.0,0.02,
+data/scene_datasets/habitat-test-scenes/apartment_1.glb,recovery,100,0.74,0.6008994326537284,0.5884000018274167,2.383659081198275,59.11,186.16,,,3.87,8.79,
