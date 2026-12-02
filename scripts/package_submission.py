@@ -28,8 +28,8 @@ INCLUDE_TOP_FILES = [
     "requirements-pip.txt",
     ".gitignore",
 ]
-INCLUDE_DIRS = ["src", "scripts", "tests", "configs", "docs", "references", "results"]
-EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", "reproduction", "dev", "dist", "logs", ".env", "vendor", "data"}
+INCLUDE_DIRS = ["src", "scripts", "tests", "configs", "docs", "references", "results", "deliverables"]
+EXCLUDED_PARTS = {"__pycache__", ".pytest_cache", "reproduction", "dev", "dist", "logs", ".env", "vendor", "data", "videos"}
 EXCLUDED_NAMES = {
     ".DS_Store",
     "MANIFEST.sha256",

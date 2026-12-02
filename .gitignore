@@ -13,7 +13,8 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 
-# Ephemeral reproduction / packaging outputs (canonical results/ IS tracked)
+# Ephemeral reproduction / packaging outputs & heavy raw video clips (canonical results/ & deliverables/report+demo ARE tracked)
 results/reproduction/
 results/dev/
+results/videos/
 dist/
