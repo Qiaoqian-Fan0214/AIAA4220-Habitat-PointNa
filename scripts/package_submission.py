@@ -96,7 +96,7 @@ def main() -> int:
     files = collect_files()
 
     required_results = [
-        "docs/PROJECT_MASTER_DOSSIER.md",
+        "docs/VERIFICATION_REPORT.md",
         "src/pointnav/kinesthetic_bug.py",
         "src/pointnav/kpb_depth.py",
         "configs/kpb_v2_selected.json",
@@ -112,6 +112,7 @@ def main() -> int:
         "results/stress/stress_and_frontier_plot.png",
         "results/audit/reproduction_check_kpb_v2.json",
         "results/audit/trace_replay_audit_v2.json",
+        "results/unseen_cases/summary.json",
     ]
     file_set = {str(p.relative_to(ROOT)) for p in files}
     for req in required_results:
@@ -135,11 +136,11 @@ def main() -> int:
         "frozen_kpb_v2_commit": "ddbcc2e",
         "final_source_commit": source_commit,
         "scope": (
-            "Submission-ready KPB v2.0 codebase, unit tests, frozen configs, 500-episode "
-            "held-out & unseen-building results, 7-pillar ablations, 4 stress tests, "
-            "Track 5 #2 depth frontier, 300 compressed traces for offline 2-float isolation "
-            "replay, and full technical documentation. Installed Conda runtime and Habitat "
-            "scene meshes remain external and are reproduced via scripts/setup.sh."
+            "AIAA 4220 Track 5 Habitat PointNav codebase: unmodified reactive baseline vs. "
+            "frozen Dimensionless Kinesthetic Pledge-Bug (KPB v2.0), unit tests, frozen configs, "
+            "500 held-out & unseen-building evaluation episodes, dev600 ablations, zero-retune "
+            "stress tests, 300 compressed 2-float replay traces, unseen apartment_1 failure "
+            "renders, 48 s silent demo video, and 6-page written report."
         ),
         "file_count_excluding_checksum_manifests": len(records),
         "files": records,
