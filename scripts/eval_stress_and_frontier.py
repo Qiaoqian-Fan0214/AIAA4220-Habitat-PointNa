@@ -120,10 +120,8 @@ def eval_condition(
                         pg = [float(v) for v in obs["pointgoal_with_gps_compass"]]
                         if noise_r > 0.0 or noise_deg > 0.0:
                             nr = max(0.0, pg[0] + rng.gauss(0.0, noise_r))
-                            na = math.atan2(
-                                math.sin(pg[1] + math.radians(rng.gauss(0.0, noise_deg))),
-                                math.cos(pg[1] + math.radians(rng.gauss(0.0, noise_deg))),
-                            )
+                            eps_a = math.radians(rng.gauss(0.0, noise_deg))
+                            na = math.atan2(math.sin(pg[1] + eps_a), math.cos(pg[1] + eps_a))
                             pg_obs = [nr, na]
                         else:
                             pg_obs = pg

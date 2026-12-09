@@ -1,0 +1,66 @@
+{
+  "signal_stats": {
+    "n_forward": 4426,
+    "n_collided": 1238,
+    "collided_outside_free_box": 0.9765751211631664,
+    "max_abs_err_inferred_vs_true_cm": 0.000334339798412131
+  },
+  "v1_dev600_ablation_5000x": [
+    {
+      "variant": "kpb_no_tactile",
+      "label": "Slip-side choice",
+      "mean": -0.04813106124683338,
+      "ci_low": -0.06215021916945407,
+      "ci_high": -0.034269590399366806,
+      "solved": 592
+    },
+    {
+      "variant": "kpb_no_bidir",
+      "label": "Two-sided probe",
+      "mean": -0.025886087277334272,
+      "ci_low": -0.036182450259709134,
+      "ci_high": -0.01598657302670206,
+      "solved": 595
+    },
+    {
+      "variant": "kpb_no_channeling",
+      "label": "Gap steering",
+      "mean": -0.008038728048856402,
+      "ci_low": -0.013905130332843308,
+      "ci_high": -0.002525255836227375,
+      "solved": 593
+    },
+    {
+      "variant": "kpb_no_pledge_loop",
+      "label": "Loop escape",
+      "mean": -0.004447502569446155,
+      "ci_low": -0.008471763028040997,
+      "ci_high": -0.0009599867459564631,
+      "solved": 593
+    },
+    {
+      "variant": "kpb_no_pledge_unwind",
+      "label": "Pledge exit",
+      "mean": -0.0027140930596304394,
+      "ci_low": -0.0051965599798653546,
+      "ci_high": -0.0007851795734556902,
+      "solved": 595
+    },
+    {
+      "variant": "kpb_no_nav_graze",
+      "label": "Graze reflex",
+      "mean": -0.0025923875325634033,
+      "ci_low": -0.00705400801443513,
+      "ci_high": 0.0017748548146977185,
+      "solved": 597
+    },
+    {
+      "variant": "kpb_no_aimd",
+      "label": "AIMD wall stride",
+      "mean": -0.0015412865189934999,
+      "ci_low": -0.00789368394840052,
+      "ci_high": 0.004596767427488515,
+      "solved": 593
+    }
+  ]
+}

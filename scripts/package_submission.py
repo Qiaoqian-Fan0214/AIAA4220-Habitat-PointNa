@@ -100,6 +100,10 @@ def main() -> int:
         "src/pointnav/kinesthetic_bug.py",
         "src/pointnav/kpb_depth.py",
         "configs/kpb_v2_selected.json",
+        "scripts/make_report_figures.py",
+        "deliverables/report.pdf",
+        "deliverables/report.docx",
+        "deliverables/demo.mp4",
         "results/all_official_test_300.csv",
         "results/primary_test_150.csv",
         "results/followup_test_150.csv",
@@ -112,7 +116,27 @@ def main() -> int:
         "results/stress/stress_and_frontier_plot.png",
         "results/audit/reproduction_check_kpb_v2.json",
         "results/audit/trace_replay_audit_v2.json",
+        "results/case_studies/maps/castle_34.npz",
+        "results/case_studies/maps/castle_71.npz",
+        "results/case_studies/traces/kpb/castle_34.json.gz",
+        "results/case_studies/traces/kpb/castle_71.json.gz",
+        "results/case_studies/traces/baseline/castle_34.json.gz",
+        "results/case_studies/traces/baseline/castle_71.json.gz",
         "results/unseen_cases/summary.json",
+        "results/unseen_cases/maps/apartment_15.npz",
+        "results/unseen_cases/maps/apartment_25.npz",
+        "results/unseen_cases/maps/apartment_69.npz",
+        "results/unseen_cases/maps/apartment_86.npz",
+        "results/unseen_cases/traces/kpb/apartment_15.json.gz",
+        "results/unseen_cases/traces/kpb/apartment_25.json.gz",
+        "results/unseen_cases/traces/oracle/apartment_15.json.gz",
+        "results/unseen_cases/traces/oracle/apartment_25.json.gz",
+        "results/report_figures/fig1_baseline.png",
+        "results/report_figures/fig2_method.png",
+        "results/report_figures/fig3_primary.png",
+        "results/report_figures/fig4_mechanism.png",
+        "results/report_figures/fig5_cases.png",
+        "results/report_figures/report_figure_stats.json",
     ]
     file_set = {str(p.relative_to(ROOT)) for p in files}
     for req in required_results:
@@ -134,7 +158,8 @@ def main() -> int:
         "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
         "frozen_kpb_v1_commit": "5297263",
         "frozen_kpb_v2_commit": "ddbcc2e",
-        "final_source_commit": source_commit,
+        "pre_packaging_commit": source_commit,
+        "release_tag": "v2.0-final",
         "scope": (
             "AIAA 4220 Track 5 Habitat PointNav codebase: unmodified reactive baseline vs. "
             "frozen Dimensionless Kinesthetic Pledge-Bug (KPB v2.0), unit tests, frozen configs, "

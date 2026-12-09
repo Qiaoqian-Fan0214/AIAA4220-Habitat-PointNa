@@ -13,10 +13,12 @@
 | Unit tests (stdlib-only) | macOS (Python 3.9) | `python3 scripts/verify_all.py` (Gate 4) | PASS — `41/41` OK (`test_analysis` skipped without pandas) | `tests/` |
 | Unit tests (full) | macOS venv + Linux | `python3 -m unittest discover -s tests -v` | PASS — `52/52` OK, 0 failures, 0 skips | `results/audit/verify_all_linux.json` |
 | Offline 2-float trace replay | macOS + Linux | `python3 scripts/audit_trace_isolation.py` | VERIFIED — `300` episodes, `18,538` steps, `0` action mismatches | `results/audit/trace_replay_audit_v2.json` |
-| CSV ↔ JSON consistency | macOS + Linux | `python3 scripts/verify_all.py` (Gate 6) | PASS — 7 corpora match (`atol=1e-9`); 148 rescues / 0 regressions vs. baseline across 500 eps | `results/audit/verify_all_linux.json` |
+| Results consistency | macOS + Linux | `python3 scripts/verify_all.py` (Gate 6) | PASS — 6 numerical CSV↔JSON checks (`atol=1e-9`) + `dev600` shape check + determinism check; 148 rescues / 0 Success regressions vs. baseline across 500 eps | `results/audit/verify_all_linux.json` |
 | Live Primary 150 rerun | Linux + Habitat-Sim 0.3.3 | `bash scripts/reproduce.sh results/reproduction_full` | VERIFIED — `750/750` eps × 10 metrics (`0` mismatches, `atol=1e-8`); `150` KPB traces / `9,481` steps / `0` mismatches | `results/audit/reproduction_check_primary_750.json` |
 | Live Follow-up 150 rerun | Linux + Habitat-Sim 0.3.3 | `evaluate.py` + `verify_reproduction.py` + `audit_trace_isolation.py` | VERIFIED — `150/150` eps × 10 metrics (`0` mismatches, `atol=1e-8`); `9,057` steps / `0` mismatches | `results/audit/reproduction_check_followup_150.json` |
+| Live stress & frontier rerun | Linux + Habitat-Sim 0.3.3 | `scripts/eval_stress_and_frontier.py` (single-draw compass noise fix) | VERIFIED — non-sliding/kinematics/depth reproduce identically; corrected Gaussian noise sweeps saved in `results/stress/` | `results/stress/stress_and_frontier_summary.json` |
 | Live Quick 50-ep check | Linux + Habitat-Sim 0.3.3 | `bash scripts/reproduce.sh results/reproduction_quick --quick` | VERIFIED — `50/50` eps × 10 metrics (`0` mismatches); `3,171` steps / `0` mismatches | `results/audit/reproduction_check_kpb_v2.json` |
+| Report figure generation | macOS + Linux | `python3 scripts/make_report_figures.py` | PASS — regenerates `fig1_baseline.png`–`fig5_cases.png` and `report_figure_stats.json` (5,000-draw `cohort x scene` CI on `v1` `dev600`) | `results/report_figures/` |
 | Manifest checksums | macOS + Linux | `shasum -a 256 -c MANIFEST.sha256` | PASS — every tracked artifact matches SHA-256 | `MANIFEST.sha256` |
 
 ## 2. Frozen Core SHA-256 Checksums (`commit ddbcc2e`)

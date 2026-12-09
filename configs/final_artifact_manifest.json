@@ -1,24 +1,25 @@
 {
   "project": "AIAA4220 Habitat PointNav \u2014 Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)",
-  "created_utc": "2026-12-09T18:19:46.777027+00:00",
+  "created_utc": "2026-12-09T18:42:19.229580+00:00",
   "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
   "frozen_kpb_v1_commit": "5297263",
   "frozen_kpb_v2_commit": "ddbcc2e",
-  "final_source_commit": "2a54e7334f78fe4d328e9fe2170fe08dc88b4dcc",
+  "pre_packaging_commit": "38d7f65b6877827182e1f7da40bcef65b0246f0f",
+  "release_tag": "v2.0-final",
   "scope": "AIAA 4220 Track 5 Habitat PointNav codebase: unmodified reactive baseline vs. frozen Dimensionless Kinesthetic Pledge-Bug (KPB v2.0), unit tests, frozen configs, 500 held-out & unseen-building evaluation episodes, dev600 ablations, zero-retune stress tests, 300 compressed 2-float replay traces, unseen apartment_1 failure renders, 48 s silent demo video, and 6-page written report.",
-  "file_count_excluding_checksum_manifests": 479,
+  "file_count_excluding_checksum_manifests": 487,
   "files": {
     ".gitignore": {
       "bytes": 382,
       "sha256": "faae30d69b9ce5d215a7bf23e5fcc0f1f8b55cf66953f89af1ef46b305d9d0e4"
     },
     "00_START_HERE.md": {
-      "bytes": 2041,
-      "sha256": "b371847753a793ff0dbbc7892535d05cbc4037a6f1b533e59627c80c3fce41bb"
+      "bytes": 2356,
+      "sha256": "25a463729831b44411df70a7b9d0f72b4e7b91118d2684973e6c66d915ecd9ac"
     },
     "README.md": {
-      "bytes": 7308,
-      "sha256": "e57d7f88814f105219308229c3f504122684f104b0aeaa8491b7389b5910b408"
+      "bytes": 8578,
+      "sha256": "b1a5a4f54f70acd58e3143b1bf9167bfcfa726bcd51635aec8d14d3643331ed8"
     },
     "configs/candidates/turn120_walk12.json": {
       "bytes": 206,
@@ -97,16 +98,16 @@
       "sha256": "e48fbd11b1516a1f988b45bb9680ad63ad8cc6d77bf8b4319e57dcc902e6a102"
     },
     "deliverables/report.docx": {
-      "bytes": 810464,
-      "sha256": "da2d0d31474ccbab8185350aef974016e324cc4d0c01ec9ef03dfea6e3bc7802"
+      "bytes": 811688,
+      "sha256": "46c2c4b2d273667ff8584c63d8d8ac2f37df979ba8e9aa230612c3c63ee1a755"
     },
     "deliverables/report.pdf": {
-      "bytes": 1205109,
-      "sha256": "6db73c84300e657c3b62082aa505690401a7197c6f2e9bdbb59a5a8f56bc7725"
+      "bytes": 1207186,
+      "sha256": "220cb040a1cea92cbef7baf75c2a1703509a44cdb3f150ca790b0d2ed2dc2a01"
     },
     "docs/VERIFICATION_REPORT.md": {
-      "bytes": 3379,
-      "sha256": "f619c4e5a38a60107bad098e8797d037d018cae700c922195984d328fb554127"
+      "bytes": 4009,
+      "sha256": "b759ea94ebf18e0ef9429cc0aef5ce486f70b819a9f4565b4d103a8cb694a36e"
     },
     "pyproject.toml": {
       "bytes": 399,
@@ -460,6 +461,30 @@
       "bytes": 1627,
       "sha256": "f7729a71fd06121b178fdbe62d5f3edebf21fdc668507c0cf405708680df9d7d"
     },
+    "results/case_studies/maps/castle_34.npz": {
+      "bytes": 12603,
+      "sha256": "d11348fbe537caed30dcf2eafeff6658768624d111c6e7dc443c69d4bdbb5d6c"
+    },
+    "results/case_studies/maps/castle_71.npz": {
+      "bytes": 12602,
+      "sha256": "952b2195bc86650eff6736bd9373fdb892a1c9d3dd2c84e82674d857af963306"
+    },
+    "results/case_studies/traces/baseline/castle_34.json.gz": {
+      "bytes": 12408,
+      "sha256": "59780350648bca764b58b36f221ffa9b3155de851fcd130141663b688de59fba"
+    },
+    "results/case_studies/traces/baseline/castle_71.json.gz": {
+      "bytes": 5523,
+      "sha256": "5284e2a4f2f50fc9bc083235f1c8011ba8a6417260cf0bb7bde66fe04461edf0"
+    },
+    "results/case_studies/traces/kpb/castle_34.json.gz": {
+      "bytes": 7610,
+      "sha256": "b914d6091c4eb9af7a232a7a690f0856891eded79db581d6da16b9c9c20bf23d"
+    },
+    "results/case_studies/traces/kpb/castle_71.json.gz": {
+      "bytes": 11493,
+      "sha256": "d9f11881f8567a28b2681cbbd49fe6b32b0ffcf57427b803d343ee9f38346250"
+    },
     "results/followup/kpb.csv": {
       "bytes": 33174,
       "sha256": "0011f8817c1e22a0db30dccf200d6e9037838b7a925e73398fab8881811fb6f1"
@@ -505,28 +530,32 @@
       "sha256": "b7408f93f68508ce9ac5ff1c61456cdf2c1e5dcf6c593a8946eb8b8a1fbc71c5"
     },
     "results/report_figures/fig4_mechanism.png": {
-      "bytes": 144529,
-      "sha256": "ba399f876e44314271a13ab5834a687684a2ce40497ce4fcdf18d09cda647b4d"
+      "bytes": 145568,
+      "sha256": "ee88376ff7a8ee1e345f8487cc09ffae01156994dce1dcce3f112a67abf2b4bf"
     },
     "results/report_figures/fig5_cases.png": {
       "bytes": 127673,
       "sha256": "b39ef75a0231208672f98f0d1b897db720a0140b0c2f36b44cc8728044e91b6d"
     },
+    "results/report_figures/report_figure_stats.json": {
+      "bytes": 1748,
+      "sha256": "132e520350020003da006d6b82fdf0ae044e811bf514c61ec2fdcd1c1a32b8fd"
+    },
     "results/stress/stress_and_frontier_plot.pdf": {
-      "bytes": 53667,
-      "sha256": "c46567de305e5a57e0329168ecd40c129d3f903c91f612498e8ebcc2f9b8aa23"
+      "bytes": 53674,
+      "sha256": "9207531469c1582435ef105532db0810af21e5e2b54d8466d23d7cab5b5bb964"
     },
     "results/stress/stress_and_frontier_plot.png": {
-      "bytes": 624373,
-      "sha256": "101683ec219360876896a72349a4ab393affece4268f73e78cef083a7f45ba1c"
+      "bytes": 622080,
+      "sha256": "d29265d0dccc70bc391505f76bddabbbcf44bcce3a094a4c11f07b8fc7f7cec2"
     },
     "results/stress/stress_and_frontier_primary_150.csv": {
-      "bytes": 503205,
-      "sha256": "3bfb50515b8a30c02b01ac57b542f67506ae71a16ce03a66ab6268067c79c785"
+      "bytes": 503560,
+      "sha256": "f9586cf61b867cbc48b8a176c8e4ed480151a471689996f1b55de7808fdb932b"
     },
     "results/stress/stress_and_frontier_summary.json": {
-      "bytes": 6823,
-      "sha256": "9683130323a2d2c390670130cf290ebd40c82492f09952a4a07cc4321460dbe3"
+      "bytes": 6820,
+      "sha256": "19f0c14ddec72a5c6a611d605791d2a5f7883b3a06d5ba93e4eb240ff209fa1a"
     },
     "results/traces/followup/06787b5f85098b34.json.gz": {
       "bytes": 11593,
@@ -1809,8 +1838,8 @@
       "sha256": "a0c72c57c3049426fb9a0429d8084282d5d4f503ce3a78269dadfb50a8c83f7a"
     },
     "scripts/eval_stress_and_frontier.py": {
-      "bytes": 12199,
-      "sha256": "b4c8ae9ce85dc655a8805eeeb0091e512abc9d53e345218e68fb6e270eaa3bc1"
+      "bytes": 12112,
+      "sha256": "13b42b9f7ec507a9e899b734856d11ddfb1027808dd00c5a1f8b7dbbca95a6b4"
     },
     "scripts/evaluate.py": {
       "bytes": 18133,
@@ -1824,9 +1853,13 @@
       "bytes": 19239,
       "sha256": "ba8b8ff620025bde5bfcfd6cac57af0f3fe5f12278dee45f0eb0a823b8afa60b"
     },
+    "scripts/make_report_figures.py": {
+      "bytes": 25369,
+      "sha256": "2fbb3718c0d5a1875c4c996de62cbdff6ce98aedca01ebcb85252ab9eefa1233"
+    },
     "scripts/package_submission.py": {
-      "bytes": 7051,
-      "sha256": "57a3fb28ca8864def903f752b1b3610b3730b114f3987eb25907e7e865f64e3e"
+      "bytes": 8383,
+      "sha256": "0ab9eb1aeeaf9f572c71fe76bfb697f919c0ce07f2e9544644e0ac038f8382fe"
     },
     "scripts/plot_kpb_trajectories.py": {
       "bytes": 7197,
