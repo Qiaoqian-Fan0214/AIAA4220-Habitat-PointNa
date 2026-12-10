@@ -1,6 +1,6 @@
 # AIAA 4220 Track 5 (Habitat PointNav): Kinesthetic Pledge-Bug (KPB)
 
-**Team:** Yifan Zhao (50012821), Leyi Wu, Jinjie Zhang (50013112)  
+**Team:** Yifan Zhao (50012821), Leyi Wu (50013576), Jinjie Zhang (50013112)  
 **Course:** AIAA 4220 Embodied AI, Fall 2026 — Final Simulation Project (Track 5: Habitat)  
 **Repository:** https://github.com/Qiaoqian-Fan0214/AIAA4220-Habitat-PointNa
 

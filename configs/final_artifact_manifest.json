@@ -1,10 +1,10 @@
 {
   "project": "AIAA4220 Habitat PointNav \u2014 Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)",
-  "created_utc": "2026-12-10T03:37:14.747209+00:00",
+  "created_utc": "2026-12-10T13:45:36.965079+00:00",
   "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
   "frozen_kpb_v1_commit": "5297263",
   "frozen_kpb_v2_commit": "ddbcc2e",
-  "pre_packaging_commit": "6ea9daedae03072b182fcbaa44bf7da4c6e6f479",
+  "pre_packaging_commit": "dc1a85741e88561b80838a827a327df039b0911b",
   "release_tag": "v2.0-final",
   "scope": "AIAA 4220 Track 5 Habitat PointNav codebase: unmodified reactive baseline vs. frozen Dimensionless Kinesthetic Pledge-Bug (KPB v2.0), unit tests, frozen configs, 500 held-out & unseen-building evaluation episodes, dev600 ablations, zero-retune stress tests, 300 compressed 2-float replay traces, unseen apartment_1 failure renders, 48 s silent demo video, and 6-page written report.",
   "file_count_excluding_checksum_manifests": 487,
@@ -18,8 +18,8 @@
       "sha256": "25a463729831b44411df70a7b9d0f72b4e7b91118d2684973e6c66d915ecd9ac"
     },
     "README.md": {
-      "bytes": 6760,
-      "sha256": "c9c8a00b9f372f29e69d67bb85a758b2bce3fcaa73b7f92b90a679017996c92b"
+      "bytes": 6771,
+      "sha256": "b9e040645f46b9579c6b8541450ea7cb295121669f7032104d2cb20f03871d4c"
     },
     "configs/candidates/turn120_walk12.json": {
       "bytes": 206,
@@ -98,12 +98,12 @@
       "sha256": "e48fbd11b1516a1f988b45bb9680ad63ad8cc6d77bf8b4319e57dcc902e6a102"
     },
     "deliverables/report.docx": {
-      "bytes": 801809,
-      "sha256": "240cbfc770039ff88084d8084530007aa395399389e453713a732556e0f8a5a9"
+      "bytes": 804994,
+      "sha256": "ef1086b9a44267360719b2861768311171cf3eec25f924ab6b4b3e5a601c33e2"
     },
     "deliverables/report.pdf": {
-      "bytes": 1170984,
-      "sha256": "d73126dd4573b251ab99d688ff0dde6bad181e73b62efcbb59e7d64e8f6f24dc"
+      "bytes": 1162689,
+      "sha256": "7c8400bdb4503abceed410a47b9d136e9836bdee611adbdee31e21993b25e33e"
     },
     "docs/VERIFICATION_REPORT.md": {
       "bytes": 4008,
