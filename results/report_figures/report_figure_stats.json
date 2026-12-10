@@ -48,7 +48,7 @@
     },
     {
       "variant": "kpb_no_nav_graze",
-      "label": "Graze reflex",
+      "label": "Glancing-hit turn",
       "mean": -0.0025923875325634033,
       "ci_low": -0.00705400801443513,
       "ci_high": 0.0017748548146977185,
@@ -56,7 +56,7 @@
     },
     {
       "variant": "kpb_no_aimd",
-      "label": "AIMD wall stride",
+      "label": "Adaptive stride",
       "mean": -0.0015412865189934999,
       "ci_low": -0.00789368394840052,
       "ci_high": 0.004596767427488515,

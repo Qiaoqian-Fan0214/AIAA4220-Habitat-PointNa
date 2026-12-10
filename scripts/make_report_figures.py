@@ -238,7 +238,7 @@ def make_fig1():
              transform=ax1.transAxes, ha="center", va="top", fontsize=6.9, color=MUTED)
 
     k, b = castle_trace("71", "kpb"), castle_trace("71", "baseline")
-    for tr, c, lab in [(b, REACT, "Reactive baseline"), (k, KPB, "KPB v2.0 (ours)")]:
+    for tr, c, lab in [(b, REACT, "Reactive baseline"), (k, KPB, "KPB (ours)")]:
         cum = np.cumsum([s["collided"] for s in tr["steps"]])
         ax2.plot(np.arange(1, len(cum) + 1), cum, color=c, lw=1.8, label=lab)
         ax2.plot(len(cum), cum[-1], "x" if tr is b else "o", color=c, ms=5.5, mew=1.6)
@@ -347,7 +347,7 @@ def make_fig2() -> dict:
              bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none", alpha=0.88))
 
     h = [Line2D([0], [0], color=STATE_COLORS[s], lw=1.8, marker="o", ms=3.5) for s in ("navigate", "cone_probe", "boundary_follow")]
-    l = ["navigate", "cone_probe", "boundary_follow"]
+    l = ["Navigate", "Probe", "Wall follow"]
     fig.legend(h, l, loc="lower right", bbox_to_anchor=(0.99, 0.01), ncol=3, fontsize=7.2, handletextpad=0.35, columnspacing=0.9)
     save(fig, "fig2_method")
     return sig_stats
@@ -360,7 +360,7 @@ def make_fig3():
     labels = ["test_a\n(50)", "test_b\n(50)", "test_c\n(50)", "Pooled\n(150)"]
     x = np.arange(len(groups))
     w = 0.35
-    for idx, (m, c, lab) in enumerate([("baseline", REACT, "Reactive baseline"), ("kpb", KPB, "KPB v2.0 (ours)")]):
+    for idx, (m, c, lab) in enumerate([("baseline", REACT, "Reactive baseline"), ("kpb", KPB, "KPB (ours)")]):
         vals = [summ(m, g)["spl_mean"] for g in groups]
         lo = [summ(m, g)["spl_ci_low"] for g in groups]
         hi = [summ(m, g)["spl_ci_high"] for g in groups]
@@ -418,7 +418,7 @@ def make_fig4() -> list[dict]:
           for r in read_csv(RES / "analysis_primary_150" / "collision_breakdown.csv")}
     x = np.arange(len(bins))
     w = 0.37
-    for idx, (m, c, lab) in enumerate([("baseline", REACT, "Reactive baseline"), ("kpb", KPB, "KPB v2.0")]):
+    for idx, (m, c, lab) in enumerate([("baseline", REACT, "Reactive baseline"), ("kpb", KPB, "KPB")]):
         v = [cb[(m, b)] for b in raw_bins]
         xs = x + (idx - 0.5) * w
         ax1.bar(xs, v, w * 0.9, color=c, label=lab, zorder=2)
@@ -451,8 +451,8 @@ def make_fig4() -> list[dict]:
         ("kpb_no_channeling", "Gap steering"),
         ("kpb_no_pledge_loop", "Loop escape"),
         ("kpb_no_pledge_unwind", "Pledge exit"),
-        ("kpb_no_nav_graze", "Graze reflex"),
-        ("kpb_no_aimd", "AIMD wall stride"),
+        ("kpb_no_nav_graze", "Glancing-hit turn"),
+        ("kpb_no_aimd", "Adaptive stride"),
     ]
     rng = random.Random(20261112)
     rows = []
@@ -484,10 +484,10 @@ def make_fig4() -> list[dict]:
     ax2.set_yticklabels([r["label"] for r in rows][::-1], fontsize=7.6)
     ax2.axvline(0, color=GRAY, lw=0.8)
     ax2.set_xlim(-0.080, 0.008)
-    ax2.set_xlabel("SPL change when removed (v1 dev600, n = 600)")
+    ax2.set_xlabel("SPL change when removed (n = 600)")
     ax2.tick_params(axis="y", length=0)
     ax2.spines["left"].set_visible(False)
-    ax2.set_title("(b) v1 dev ablation (cohort × scene CI)", loc="left", pad=16)
+    ax2.set_title("(b) Dev-set ablation (paired 95% CI)", loc="left", pad=16)
     save(fig, "fig4_mechanism")
     return rows
 
@@ -530,7 +530,7 @@ def make_fig5():
         ax.text(0.0, -0.04, sub, transform=ax.transAxes, ha="left", va="top", fontsize=6.6, color=sub_col, linespacing=1.18)
 
     h = [Line2D([0], [0], color=STATE_COLORS[s], lw=1.7) for s in ("navigate", "cone_probe", "boundary_follow")]
-    l = ["KPB: navigate", "KPB: probe", "KPB: follow wall"]
+    l = ["KPB: navigate", "KPB: probe", "KPB: wall follow"]
     h += [
         Line2D([0], [0], **react_style),
         Line2D([0], [0], **oracle_style),
