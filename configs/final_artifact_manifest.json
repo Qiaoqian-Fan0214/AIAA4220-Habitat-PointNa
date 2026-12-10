@@ -1,10 +1,10 @@
 {
   "project": "AIAA4220 Habitat PointNav \u2014 Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)",
-  "created_utc": "2026-12-09T18:42:19.229580+00:00",
+  "created_utc": "2026-12-10T03:14:27.969690+00:00",
   "pretest_original_commit": "39cc5b0d5424f9c745b71894d51ee9f02124cc62",
   "frozen_kpb_v1_commit": "5297263",
   "frozen_kpb_v2_commit": "ddbcc2e",
-  "pre_packaging_commit": "38d7f65b6877827182e1f7da40bcef65b0246f0f",
+  "pre_packaging_commit": "f61b4aac7594251e1cdb57f1582afad6ba93929a",
   "release_tag": "v2.0-final",
   "scope": "AIAA 4220 Track 5 Habitat PointNav codebase: unmodified reactive baseline vs. frozen Dimensionless Kinesthetic Pledge-Bug (KPB v2.0), unit tests, frozen configs, 500 held-out & unseen-building evaluation episodes, dev600 ablations, zero-retune stress tests, 300 compressed 2-float replay traces, unseen apartment_1 failure renders, 48 s silent demo video, and 6-page written report.",
   "file_count_excluding_checksum_manifests": 487,
@@ -18,8 +18,8 @@
       "sha256": "25a463729831b44411df70a7b9d0f72b4e7b91118d2684973e6c66d915ecd9ac"
     },
     "README.md": {
-      "bytes": 8578,
-      "sha256": "b1a5a4f54f70acd58e3143b1bf9167bfcfa726bcd51635aec8d14d3643331ed8"
+      "bytes": 8746,
+      "sha256": "621eaf0c854ae3effe867b6a387cb4ff46b69d0458624ff4484bf10fd206a27f"
     },
     "configs/candidates/turn120_walk12.json": {
       "bytes": 206,
@@ -99,15 +99,15 @@
     },
     "deliverables/report.docx": {
       "bytes": 811688,
-      "sha256": "46c2c4b2d273667ff8584c63d8d8ac2f37df979ba8e9aa230612c3c63ee1a755"
+      "sha256": "295da0bd3ec8ff69078dc085d4b6c3f79de4d2eaaa73349941c87d971cfa2609"
     },
     "deliverables/report.pdf": {
-      "bytes": 1207186,
-      "sha256": "220cb040a1cea92cbef7baf75c2a1703509a44cdb3f150ca790b0d2ed2dc2a01"
+      "bytes": 1207182,
+      "sha256": "1d869e0e0b268b65d9d7a92daa74ec1cebfc1ddbd67dbee26493130c5807d09a"
     },
     "docs/VERIFICATION_REPORT.md": {
-      "bytes": 4009,
-      "sha256": "b759ea94ebf18e0ef9429cc0aef5ce486f70b819a9f4565b4d103a8cb694a36e"
+      "bytes": 4008,
+      "sha256": "d5394ea156fa7986555830975f3fced99f34179fa8df9e422cd25952365dc68a"
     },
     "pyproject.toml": {
       "bytes": 399,

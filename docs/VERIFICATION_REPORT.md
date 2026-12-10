@@ -1,6 +1,6 @@
 # Verification and Audit Log — KPB v2.0
 
-**Repository:** https://github.com/Qiaoqian-Fan0214/AIAA4220-Habitat-PointNav (`main`, tag `v2.0-final`)  
+**Repository:** https://github.com/Qiaoqian-Fan0214/AIAA4220-Habitat-PointNa (`main`, tag `v2.0-final`)  
 **Frozen algorithm commit:** `ddbcc2e`  
 **Pinned Habitat runtime:** Python `3.9.23`, `habitat-sim==0.3.3`, `habitat-lab==0.3.3` (`cdbb4880519505adf45fba0f0c0c3a3fd18a2a55`), Intel Xeon Platinum 8336C + NVIDIA A800-SXM4-80GB.
 

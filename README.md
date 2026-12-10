@@ -2,7 +2,7 @@
 
 **Team:** Yifan Zhao (50012821), Leyi Wu, Jinjie Zhang (50013112)  
 **Course:** AIAA 4220 Embodied AI, Fall 2026 — Final Simulation Project (Track 5: Habitat)  
-**Repository:** https://github.com/Qiaoqian-Fan0214/AIAA4220-Habitat-PointNav
+**Repository:** https://github.com/Qiaoqian-Fan0214/AIAA4220-Habitat-PointNa
 
 This repository compares the course reactive PointNav baseline against **Dimensionless Kinesthetic Pledge-Bug (KPB v2.0)** under Habitat's unmodified two-float `pointgoal_with_gps_compass` observation `(r_t, theta_t)` with zero policy training and a 500-action episode budget.
 
@@ -44,6 +44,8 @@ Parameter selection and scaling checks used disjoint Habitat `train`-split devel
 
 *\*Bootstrap ceiling collapse at 100% success does not imply zero failure risk.*
 
+![Primary 150 SPL and Paired Gains](results/report_figures/fig3_primary.png)
+
 ### Held-Out Generalization and Zero-Retune Stress Tests
 
 Same frozen `configs/kpb_v2_selected.json` with zero retuning (noise stress uses single-draw Gaussian perturbations on `r` and `theta`):
@@ -62,6 +64,8 @@ Same frozen `configs/kpb_v2_selected.json` with zero retuning (noise stress uses
 | Depth ref. (3-bin of 256×256, Primary 150) | ReactiveDepth: 56.7% / 0.560 / 95.2 | KPB-Depth: 99.3% / 0.911 / 7.3 | +0.352 |
 
 Across all 500 held-out and unseen episodes, KPB v2.0 has **0 binary Success regressions** vs. baseline (148 baseline failures rescued; 68 baseline-solved episodes incur minor SPL overhead from probing/detours).
+
+![Representative Success and Failure Trajectories](results/report_figures/fig5_cases.png)
 
 *Note:* Archived raw CSVs and unit tests also retain legacy comparator columns (`recovery` / `CollisionRecoveryController`) for backwards compatibility with `scripts/verify_all.py` and `scripts/reproduce.sh`.
 
